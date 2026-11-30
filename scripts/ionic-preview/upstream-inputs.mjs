@@ -127,7 +127,7 @@ export async function installDistributionNotices(work, assets, revision) {
   const notices = [
     'WebView Native UI component reference',
     '',
-    'Articles and live examples are compiled from Ionic Docs (Apache-2.0).',
+    'The component directory, artwork, articles and live examples come from Ionic Docs (Apache-2.0).',
     'Source: https://github.com/ionic-team/ionic-docs/tree/' + revision,
     'Japanese articles: https://github.com/ionic-team/ionic-docs/tree/' + japaneseDocsRef,
     'Japanese API definitions: https://github.com/ionic-jp/ionic-docs/blob/' +

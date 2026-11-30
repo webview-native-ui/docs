@@ -21,6 +21,7 @@ export async function exportPortalComponents(work, output, ref) {
   const assets = 'projects/docs/public/assets/ionic-components';
   await mkdir(assets, { recursive: true });
   await cp(join(work, 'LICENSE'), join(assets, 'LICENSE'));
+  await exportDirectory(work, assets);
   const demos = await exportArticles(work, output, ref);
   const japaneseDemos = await exportArticles(work, join(output, 'ja'), japaneseDocsRef, 'ja');
   for (const file of japaneseDemos) demos.add(file);
@@ -50,6 +51,44 @@ export async function exportPortalComponents(work, output, ref) {
     );
   }
   await normalizeDemoImports(join(assets, 'usage/v9'));
+}
+
+// Keep the overview cards in sync with the same pinned MDX as the articles.
+export async function exportDirectory(work, assets) {
+  await mkdir(join(assets, 'icons'), { recursive: true });
+  for (const locale of ['en', 'ja']) {
+    const folder = locale === 'ja' ? 'i18n/ja/docusaurus-plugin-content-docs/current' : 'docs';
+    const mdx = await readFile(join(work, folder, 'components.mdx'), 'utf8');
+    const $ = load(mdx);
+    const cards = [];
+    for (const card of $('docscard').toArray()) {
+      const element = $(card);
+      const href = element.attr('href');
+      const image = element.attr('img') ?? element.attr('icon');
+      if (!/^api\/[a-z-]+$/.test(href) || !/^\/icons\/[a-z-]+\.png$/.test(image))
+        throw Error('Unexpected component card: ' + href);
+      await cp(join(work, 'static', image), join(assets, image));
+      cards.push({
+        title: element.attr('header'),
+        slug: href.slice(4),
+        image,
+        featured: element.attr('img') !== undefined,
+        description: element.text().trim().replace(/\s+/g, ' '),
+      });
+    }
+    const intro = mdx.match(/^(.+)\[API Index\]\(api.mdx\)(.*)$/m);
+    const title = mdx.match(/^title: (.+)$/m)?.[1];
+    if (!cards.length || !intro || !title) throw Error('Missing component directory: ' + locale);
+    const target = join(
+      'projects/docs/src/app/generated/ionic-components',
+      locale === 'ja' ? 'ja' : '',
+    );
+    await mkdir(target, { recursive: true });
+    await writeFile(
+      join(target, 'directory.json'),
+      JSON.stringify({ title, before: intro[1], after: intro[2], cards }),
+    );
+  }
 }
 
 export async function exportArticles(work, output, ref, locale = 'en') {

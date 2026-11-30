@@ -1,4 +1,4 @@
-import { afterNextRender, Component, inject, Injector, output } from '@angular/core';
+import { afterNextRender, Component, inject, LOCALE_ID, Injector, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { catalog } from '../generated/ionic-components/catalog';
 
@@ -14,6 +14,8 @@ import { catalog } from '../generated/ionic-components/catalog';
       <div class="project-navigation-title"><p>Components</p></div>
     </div>
     <nav class="project-navigation-pages" aria-label="Components">
+      <a routerLink="/components" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}"
+        ariaCurrentWhenActive="page">{{ indexTitle }}</a>
       @for (item of catalog; track item.slug) {
         <a #link [routerLink]="['/components', item.slug]" routerLinkActive="is-active"
           ariaCurrentWhenActive="page" (isActiveChange)="reveal($event, link)">{{ item.title }}</a>
@@ -22,6 +24,7 @@ import { catalog } from '../generated/ionic-components/catalog';
   `,
 })
 export class IonicComponentsNavigation {
+  readonly indexTitle = inject(LOCALE_ID).split('-')[0] === 'ja' ? 'UIコンポーネント' : 'UI Components';
   readonly catalog = catalog;
   readonly back = output<void>();
   readonly #injector = inject(Injector);

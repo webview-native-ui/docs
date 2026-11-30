@@ -4,6 +4,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catalog, revision } from '../generated/ionic-components/catalog';
 import { catalog as japaneseCatalog, revision as japaneseRevision } from '../generated/ionic-components/ja/catalog';
+import directory from '../generated/ionic-components/directory.json';
+import japaneseDirectory from '../generated/ionic-components/ja/directory.json';
 import { localizedPublicPath } from '../locale-path';
 import { IonicComponentDemo, type IonicDemo } from './ionic-component-demo';
 import { SeoService } from './seo.service';
@@ -52,9 +54,24 @@ type Block = ArticleTabs | IonicDemo | {kind:'html';html:string} | {kind:'headin
         </article>
       </div>
     } @else {
-      <div class="directory"><header class="setup-header"><ng-container [ngTemplateOutlet]="sourceNote" /><h1>Components</h1></header>
+      <div class="directory" [attr.lang]="articleLocale"><header class="setup-header">
+        <ng-container [ngTemplateOutlet]="sourceNote" />
+        <h1>{{ directory.title }}</h1>
+        <p>{{ directory.before }}<a routerLink="/components" fragment="api-index">API Index</a>{{ directory.after }}</p>
+        </header>
+        <ul class="component-cards">
+          @for (card of directory.cards; track card.slug) {
+            <li [class.featured]="card.featured">
+              <a [routerLink]="['/components', card.slug]">
+                <img [src]="'/assets/ionic-components'+card.image" alt="" />
+                <div><h2>{{ card.title }}</h2><p>{{ card.description }}</p></div>
+              </a>
+            </li>
+          }
+        </ul>
+        <h2 id="api-index">API Index</h2>
         <input type="search" i18n-aria-label="@@filterIonicComponents" aria-label="Filter components" i18n-placeholder="@@filterIonicComponents" placeholder="Filter components" [value]="query()" (input)="query.set($any($event.target).value)"/>
-        <ul>@for (item of filtered(); track item.slug) {<li><a [routerLink]="['/components',item.slug]">{{ item.title }}</a></li>}</ul>
+        <ul class="api-list">@for (item of filtered(); track item.slug) {<li><a [routerLink]="['/components',item.slug]">{{ item.title }}</a></li>}</ul>
       </div>
     }
   `,
@@ -62,6 +79,7 @@ type Block = ArticleTabs | IonicDemo | {kind:'html';html:string} | {kind:'headin
 export class IonicComponentsPage {
   readonly #locale = inject(LOCALE_ID);
   readonly articleLocale = this.#locale.split('-')[0] === 'ja' ? 'ja' : 'en';
+  readonly directory = this.articleLocale === 'ja' ? japaneseDirectory : directory;
   readonly catalog = this.articleLocale === 'ja' ? japaneseCatalog : catalog;
   readonly contentsLabel = $localize`:@@onThisPage:On this page`;
   readonly query = signal('');
@@ -92,6 +110,6 @@ export class IonicComponentsPage {
   });
   readonly #seo = inject(SeoService);
   constructor() {
-    effect(()=>this.#seo.setPage({title:this.entry()?.title ?? 'Components',description:this.entry()?.description ?? 'Ionic components with iOS and Material Design theme previews.',path:'/components'+(this.entry()?'/'+this.entry()!.slug:'')}));
+    effect(()=>this.#seo.setPage({title:this.entry()?.title ?? this.directory.title,description:this.entry()?.description ?? 'Ionic components with iOS and Material Design theme previews.',path:'/components'+(this.entry()?'/'+this.entry()!.slug:'')}));
   }
 }
