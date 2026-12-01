@@ -1,6 +1,6 @@
 ---
 title: "Ionic-Overlays"
-sourceRevision: "66f553b125b64f13775438f6547593ceafc32bb6d3487cc6a9647e8251db1378"
+sourceRevision: "41d31027302afd3d1102af693adae6b78d3f7c94305b4881ef48262167959213"
 ---
 # Native UI mit Ionic-Overlays überdecken
 
@@ -22,7 +22,7 @@ import { enableSupportIonicOverlays } from '@webview-native-ui/engine/ionic';
 enableSupportIonicOverlays();
 ```
 
-Plugin-Maintainer können dieses Snippet in ihre Anleitungen zur Anwendungseinrichtung aufnehmen oder es innerhalb eines bestehenden JS-Initialisierers aufrufen. `@rdlabo/capacitor-native-ui` ruft denselben Initialisierer bereits intern auf; seine Nutzer benötigen keinen zusätzlichen Aufruf. Anwendungen ohne Ionic lassen ihn weg. Eine native Registrierung allein installiert keine Ionic-Ereignislistener.
+Plugin-Maintainer können dieses Snippet in ihre Anleitungen zur Anwendungseinrichtung aufnehmen oder es innerhalb eines bestehenden JS-Initialisierers aufrufen. `@webview-native-ui/capacitor-plugin` ruft denselben Initialisierer bereits intern auf; seine Nutzer benötigen keinen zusätzlichen Aufruf. Anwendungen ohne Ionic lassen ihn weg. Eine native Registrierung allein installiert keine Ionic-Ereignislistener.
 
 ## Abdeckung und Lebensdauer
 
@@ -32,7 +32,7 @@ Standardmäßig werden die Lebenszyklusereignisse von Modal, Popover, Alert, Act
 
 Alert bezeichnet hier Ionics `ion-alert`. Dieser Adapter fängt `window.alert()` nicht ab, erkennt HTML-`<dialog>` nicht automatisch und beobachtet keine nativen Dialoge. Eigene Web-Overlays können Lebenszyklusereignisse über das unten beschriebene `additional` bereitstellen.
 
-Ein Popover in einem nativen Fenster unterscheidet sich von einem in der WebView gerenderten Popover: Sein DOM-Platzhalter darf nicht als überdeckendes Web-Overlay behandelt werden. Das Plugin `@rdlabo/capacitor-native-ui` meldet dem Monitor diese native Darstellungszuständigkeit. Schlägt die native Darstellung fehl, gibt es diese Zuständigkeit frei, und der Monitor nimmt die gewöhnliche Web-Overlay-Abdeckung wieder auf. Diese Ausnahme hängt von einer expliziten Integration ab; sie wird nicht allein aus dem DOM des Popovers abgeleitet.
+Ein Popover in einem nativen Fenster unterscheidet sich von einem in der WebView gerenderten Popover: Sein DOM-Platzhalter darf nicht als überdeckendes Web-Overlay behandelt werden. Das Plugin `@webview-native-ui/capacitor-plugin` meldet dem Monitor diese native Darstellungszuständigkeit. Schlägt die native Darstellung fehl, gibt es diese Zuständigkeit frei, und der Monitor nimmt die gewöhnliche Web-Overlay-Abdeckung wieder auf. Diese Ausnahme hängt von einer expliziten Integration ab; sie wird nicht allein aus dem DOM des Popovers abgeleitet.
 
 ## Ungewöhnliche Layouts anpassen
 

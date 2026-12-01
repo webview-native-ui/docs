@@ -1,5 +1,5 @@
 ---
-sourceRevision: "c5b40760a44685746f9a2a9a06f5afacc0133ba6e65cadb8943e7be9d747d3c1"
+sourceRevision: "3d9cdf6921c1c187a0a76004aa608a2d818d1828b1bd1dd1c689b53da7492e8e"
 title: Android Dynamic Color
 ---
 
@@ -14,7 +14,7 @@ Les couleurs dynamiques sont une API prise en charge, à activer explicitement. 
 Installez le plugin comme dépendance directe de l’application, synchronisez, puis recompilez l’application Android. Mettre à jour uniquement JavaScript ne peut pas ajouter de méthode native à un APK installé.
 
 ```sh
-npm install @rdlabo/capacitor-native-ui
+npm install @webview-native-ui/capacitor-plugin@next
 npx cap sync android
 npx cap run android
 ```
@@ -29,7 +29,7 @@ import {
   type DynamicColorScheme,
   type MaterialColorScheme,
   type MaterialColorRole,
-} from '@rdlabo/capacitor-native-ui';
+} from '@webview-native-ui/capacitor-plugin';
 ```
 
 Le getter natif et les exports racine sont inclus dans la version 2.1.3. Les installations plus anciennes, comme 2.1.1, nécessitent une mise à jour et une recompilation native. Ce guide décrit l’API du code source actuel ; le retrait de la désignation expérimentale prend effet dans la version contenant ce changement. N’utilisez pas l’ancien sous-chemin de plugin `/dynamic-colors`.
@@ -100,7 +100,7 @@ Avec un contrôleur personnalisé, regroupez les lectures simultanées et conser
 Le plugin acquiert les couleurs ; le thème gère la conversion et le cycle de vie CSS. Aucun appel à `enableNativeUI()` ni autre configuration de projection n’est nécessaire.
 
 ```ts
-import { getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
+import { getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 
 const theme = await enableDynamicColors({

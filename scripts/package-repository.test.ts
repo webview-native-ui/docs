@@ -216,12 +216,13 @@ test('resolves independently released packages at repository roots without chang
   });
   for (const [name, directory, ref] of [
     ['ionic-theme-ios27', '', `v${packagePins['@rdlabo/ionic-theme-ios27']}`],
-    ['capacitor-native-ui', '', `v${packagePins['@rdlabo/capacitor-native-ui']}`],
+    ['capacitor-native-ui', '', `v${packagePins['@webview-native-ui/capacitor-plugin']}`],
     ['ionic-theme-ios26', '', `ios26-v${packagePins['@rdlabo/ionic-theme-ios26']}`],
   ]) {
     const project = {
       repositoryUrl: `https://github.com/webview-native-ui/${name === 'capacitor-native-ui' ? 'capacitor-plugin' : 'ionic-theme-ios27'}`,
-      packageName: `@rdlabo/${name}`,
+      packageName:
+        name === 'capacitor-native-ui' ? '@webview-native-ui/capacitor-plugin' : `@rdlabo/${name}`,
       sourceDirectory: name,
       releaseTagPrefix: name === 'ionic-theme-ios26' ? 'ios26-v' : 'v',
     };
@@ -249,8 +250,9 @@ test('repository splits preserve reviewed historical guides and their versioned 
     repositoryUrl: 'https://github.com/webview-native-ui/capacitor-plugin',
     englishDocsRepositoryUrl: 'https://github.com/webview-native-ui/ionic-theme-ios27',
     englishDocsRef: '503a6fa7bfe77f0dbe556367948de95a8169b2f7',
-    packageName: '@rdlabo/capacitor-native-ui',
+    packageName: '@webview-native-ui/capacitor-plugin',
     sourceDirectory: 'capacitor-native-ui',
+    englishDocsAssetsRef: '503a6fa7bfe77f0dbe556367948de95a8169b2f7',
     releaseTagPrefix: 'ios27-v',
   };
   const guide = await fetchEnglishProjectMarkdown(project, 'setup.md');
@@ -267,9 +269,7 @@ test('repository splits preserve reviewed historical guides and their versioned 
   );
   assert.match(
     guide.content,
-    new RegExp(
-      `/ionic-theme-ios27/ios27-v${packagePins['@rdlabo/capacitor-native-ui']}/screenshots/example\\.png`,
-    ),
+    new RegExp(`/ionic-theme-ios27/${project.englishDocsAssetsRef}/screenshots/example\\.png`),
   );
   requests.length = 0;
   await fetchEnglishProjectMarkdown(
@@ -285,7 +285,7 @@ test('repository splits preserve reviewed historical guides and their versioned 
 test('keeps Native UI extension examples at their historical release and links to current MD3 docs', async () => {
   const project = {
     repositoryUrl: 'https://github.com/webview-native-ui/capacitor-plugin',
-    packageName: '@rdlabo/capacitor-native-ui',
+    packageName: '@webview-native-ui/capacitor-plugin',
   };
   const examples = [
     'demo/ios/App/App/NativeMiniPlayer.swift',

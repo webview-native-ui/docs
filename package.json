@@ -73,29 +73,28 @@
     "@angular/cli": "^22.1.5",
     "@angular/compiler-cli": "^22.1.3",
     "@angular/localize": "^22.1.3",
-    "@capacitor/core": "8.6.0",
+    "@capacitor/core": "9.0.0",
     "@capacitor/docgen": "0.3.1",
     "@cloudflare/workers-types": "^5.20260919.1",
-    "@erkamyaman/capacitor-foldable": "8.5.1",
+    "@erkamyaman/capacitor-foldable": "9.0.1",
     "@eslint/js": "^10.0.1",
     "@ionic/angular": "9.0.0",
     "@ionic/core": "8.8.19",
-    "@rdlabo/capacitor-native-ui": "2.1.12",
     "@rdlabo/eslint-plugin-rules": "22.1.1",
     "@rdlabo/ionic-theme-ios26": "9.5.0",
-    "@rdlabo/ionic-theme-ios27": "2.2.0",
+    "@rdlabo/ionic-theme-ios27": "2.2.0-beta.pr381.sha043de2ab18c9",
     "@rdlabo/ionic-theme-md3": "9.3.0",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/express": "^5.0.1",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^20.17.19",
     "@types/turndown": "^5.0.6",
+    "@webview-native-ui/capacitor-plugin": "9.0.0-0",
     "@webview-native-ui/cordova-plugin": "0.1.7",
     "@webview-native-ui/engine": "1.0.11",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "angular-eslint": "22.1.0",
-    "cf-workers-native": "0.1.8",
     "esbuild": "0.28.1",
     "eslint": "^10.9.1",
     "jsdom": "^28.0.0",
@@ -110,5 +109,10 @@
     "typescript-eslint": "8.68.0",
     "vitest": "^4.0.8",
     "wrangler": "4.123.0"
+  },
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
   }
 }

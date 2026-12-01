@@ -8,7 +8,7 @@ Vertical Bars は Native UI のデフォルト構成に含まれます。Web レ
 
 Ionic やテーマ CSS を使わず、既存の Web アプリにネイティブボタンを追加します。ラベル、状態、クリックハンドラーは通常の HTML 要素に維持します。標準ボタンに独自の Swift 登録は不要です。
 
-iOS プロジェクトを持つ Capacitor 8 アプリ、Xcode 26 以降、iOS 26 以降のデバイス・シミュレーターを使います。ブラウザーと Android は Web コントロールを維持します。独自の Android ネイティブ内容には [Kotlin/Compose 拡張](native-ui-extensions.md#2b-register-compose-content-on-android)を使用してください。
+iOS プロジェクトを持つ Capacitor 9 アプリ、Xcode 26 以降、iOS 26 以降のデバイス・シミュレーターを使います。ブラウザーと Android は Web コントロールを維持します。独自の Android ネイティブ内容には [Kotlin/Compose 拡張](native-ui-extensions.md#2b-register-compose-content-on-android)を使用してください。
 
 まず[投影の仕組み](../README.md#how-projection-works)を参照してください。HTML 要素をソースとして維持し、ネイティブコントロールや Web プロキシが表示を担当します。
 
@@ -23,10 +23,10 @@ iOS プロジェクトを持つ Capacitor 8 アプリ、Xcode 26 以降、iOS 26
 既存の Capacitor 環境を維持し、Native UI と Foldable を一緒に追加します。
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-`/core` には `@capacitor/core` が必要ですが Ionic 依存はありません。現在ブラウザー専用の場合は、ネイティブコントロールの実行前に Capacitor 8 iOS プロジェクトを設定してください。
+`/core` には `@capacitor/core` が必要ですが Ionic 依存はありません。現在ブラウザー専用の場合は、ネイティブコントロールの実行前に Capacitor 9 iOS プロジェクトを設定してください。
 
 ## 2. ソースコントロールを指定する
 
@@ -64,7 +64,7 @@ npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
 ## 3. コントロールのマウント後に起動する
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
 
 const shell = await enableNativeUI({
   root: document.querySelector<HTMLElement>('#app')!,
@@ -75,7 +75,7 @@ const shell = await enableNativeUI({
 
 ### Vertical Bars のデバイス配置
 
-標準の導入手順1には Foldable が含まれます。レイアウト API には Foldable 8.5 以降のバージョン8が必要です。手順3のランタイムは `verticalBars.placement` なしで再利用します。Native UI はデバイスの edge を使うため、固定の `edge: 'trailing'` は leading のレールを拒否する可能性があります。
+標準の導入手順1には Foldable が含まれます。レイアウト API には Foldable 9.xが必要です。手順3のランタイムは `verticalBars.placement` なしで再利用します。Native UI はデバイスの edge を使うため、固定の `edge: 'trailing'` は leading のレールを拒否する可能性があります。
 
 [アプリ所有の CSS 向け連携](vertical-bars.md#with-application-owned-css-or-without-ionic)に従います。
 
@@ -114,7 +114,7 @@ Ionic も使うアプリで明示的ソースと登録拡張だけを投影す�
 ブラウザーのみのレイアウト確認では、一時的に手順 3 の起動とデバイス購読の代わりに固定の Web レールを使います。固定配置を標準のデバイス設定へコピーしないでください。ソースルートとホストのマウント後に一度呼び、所有元の破棄時に `await shell.destroy()` を呼びます。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
 
 const shell = await enableNativeUI({
   root: document.querySelector<HTMLElement>('#app')!,

@@ -294,7 +294,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         section: sections.configuration,
         slug: 'configuration/ionic-overlays',
         file: 'configuration/ionic-overlays.md',
-        updatedAt: { en: '2026-11-01', ja: '2026-11-01', fr: '2026-11-01', de: '2026-11-01' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {
@@ -401,10 +401,9 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     packageName: '@rdlabo/ionic-theme-ios27',
     releaseTagPrefix: 'ios27-v',
     repositoryUrl: 'https://github.com/webview-native-ui/ionic-theme-ios27',
-    englishDocsRef: '1d619957d87155ad9b0d555c49a727b9de20409f',
+    englishDocsRef: '043de2ab18c9648fd39fc51e9beb7b7867e636b0',
     englishDocsAssetsRef: 'c70beb9d1e5b39de696b2b2c47a3d9bc5ffcdfbe',
-    releaseNotesUrl:
-      'https://github.com/webview-native-ui/ionic-theme-ios27/releases/tag/ios27-v2.2.0',
+    releaseNotesUrl: 'https://github.com/webview-native-ui/ionic-theme-ios27/pull/381',
     demoUrl: 'https://ionic-theme-ios27.rdlabo.dev/',
     category: 'frontend-tools',
     icon: 'theme',
@@ -427,7 +426,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         slug: 'readme',
         file: 'readme.md',
         localEnglishSource: true,
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {
@@ -476,14 +475,14 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         slug: 'cordova',
         file: 'cordova.md',
         localEnglishSource: true,
-        updatedAt: { en: '2026-11-18', ja: '2026-11-18', fr: '2026-11-18', de: '2026-11-18' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Adaptive themes', 'テーマの自動切り替え'),
         section: sections.usage,
         slug: 'adaptive-themes',
         file: 'adaptive-themes.md',
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Add Native UI', 'Native UIの追加'),
@@ -496,7 +495,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
           '%E4%BB%BB%E6%84%8F%3A-vertical-bars': '2.-enable-native-controls',
           'facultatif-%3A-vertical-bars': '2.-enable-native-controls',
         },
-        updatedAt: { en: '2026-11-12', ja: '2026-11-12', fr: '2026-11-12', de: '2026-11-12' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Using ion-item-group', 'ion-item-groupの使用方法'),
@@ -538,7 +537,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         section: sections.usage,
         slug: 'vertical-bars-layout',
         file: 'vertical-bars-layout.md',
-        updatedAt: { en: '2026-11-09', ja: '2026-11-09', fr: '2026-11-09', de: '2026-11-09' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Theme migration', 'テーマの移行'),
@@ -547,7 +546,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         file: 'migration.md',
         localEnglishSource: true,
         headingAliases: { 'optional-simplify-the-setup': 'optional%3A-simplify-the-setup' },
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
     ],
   },
@@ -558,10 +557,10 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     sourceDirectory: 'capacitor-native-ui',
     name: 'Capacitor Native UI',
     shortName: 'Capacitor Native UI',
-    packageName: '@rdlabo/capacitor-native-ui',
+    packageName: '@webview-native-ui/capacitor-plugin',
     repositoryUrl: 'https://github.com/webview-native-ui/capacitor-plugin',
-    englishDocsRef: '4d85694de9cc9749e2d116f3227a906def7824a6',
-    releaseNotesUrl: 'https://github.com/webview-native-ui/capacitor-plugin/releases/tag/v2.1.12',
+    englishDocsRef: 'fc95d85f5f85fccc9dd9f3e04843f55c4e2b0500',
+    releaseNotesUrl: 'https://github.com/webview-native-ui/capacitor-plugin/releases/tag/v9.0.0-0',
     demoUrl: 'https://ionic-theme-ios27.rdlabo.dev/',
     category: 'plugins',
     icon: 'app',
@@ -593,7 +592,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
           'choose-what-to-build': 'individual-guides',
           'android-dynamic-colors': '2.-use-dynamic-color',
         },
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {
@@ -616,7 +615,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
           'individual-options': 'next-steps',
           '4-build-sync-and-run': '4.-build%2C-sync%2C-and-run',
         },
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {
@@ -633,7 +632,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
           'react-vue-and-other-application-owners': 'react%2C-vue-and-other-frameworks',
           'react%2C-vue-and-other-application-owners': 'react%2C-vue-and-other-frameworks',
         },
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Native UI without Ionic', 'Ionicを使わないNative UI'),
@@ -641,7 +640,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         slug: 'framework-independent',
         file: 'framework-independent.md',
         headingAliases: { '2-mark-source-controls': '2.-mark-source-controls' },
-        updatedAt: { en: '2026-11-19', ja: '2026-11-19', fr: '2026-11-19', de: '2026-11-19' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {
@@ -661,21 +660,21 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
           'keep-ionics-default-animation': "keep-ionic's-default-animation",
           'use-the-themes-ios-animation': "use-the-theme's-ios-animation",
         },
-        updatedAt: { en: '2026-11-19', ja: '2026-11-19', fr: '2026-11-19', de: '2026-11-19' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Native UI', 'Native UI'),
         section: sections.reference,
         slug: 'native-ui',
         file: 'native-ui.md',
-        updatedAt: { en: '2026-11-17', ja: '2026-11-17', fr: '2026-11-17', de: '2026-11-17' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Configuration', '設定'),
         section: sections.reference,
         slug: 'configuration',
         file: 'configuration.md',
-        updatedAt: { en: '2026-11-17', ja: '2026-11-17', fr: '2026-11-17', de: '2026-11-17' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Light and dark appearance', 'ライト／ダーク表示'),
@@ -694,14 +693,14 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         section: sections.usage,
         slug: 'dynamic-colors',
         file: 'dynamic-colors.md',
-        updatedAt: { en: '2026-11-09', ja: '2026-11-09', fr: '2026-11-09', de: '2026-11-09' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Vertical Bars', 'Vertical Bars'),
         section: sections.usage,
         slug: 'vertical-bars',
         file: 'vertical-bars.md',
-        updatedAt: { en: '2026-11-19', ja: '2026-11-19', fr: '2026-11-19', de: '2026-11-19' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text(
@@ -711,11 +710,12 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         section: sections.usage,
         slug: 'native-ui-extensions',
         file: 'native-ui-extensions.md',
+        localEnglishSource: true,
         headingAliases: {
           '2a-register-a-swiftui-view-on-ios': '2a.-register-a-swiftui-view-on-ios',
           '2b-register-compose-content-on-android': '2b.-register-compose-content-on-android',
         },
-        updatedAt: { en: '2026-11-09', ja: '2026-11-09', fr: '2026-11-09', de: '2026-11-09' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {
@@ -732,7 +732,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
             'native-scroll-tracking-on-ios-(experimental)',
           'example-mini-player': 'example%3A-mini-player',
         },
-        updatedAt: { en: '2026-11-18', ja: '2026-11-18', fr: '2026-11-18', de: '2026-11-18' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: text('Migration', '移行'),
@@ -743,7 +743,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
           '2-replace-native-imports': '2.-replace-native-imports',
           '3-sync-the-native-project': '3.-sync-the-native-project',
         },
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
     ],
   },
@@ -1017,7 +1017,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         section: sections.usage,
         slug: 'dynamic-colors',
         file: 'dynamic-colors.md',
-        updatedAt: { en: '2026-11-17', ja: '2026-11-17', fr: '2026-11-17', de: '2026-11-17' },
+        updatedAt: { en: '2026-12-01', ja: '2026-12-01', fr: '2026-12-01', de: '2026-12-01' },
       },
       {
         title: {

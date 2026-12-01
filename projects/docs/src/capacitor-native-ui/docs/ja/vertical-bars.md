@@ -23,7 +23,7 @@ Vertical Bars と iPhone Duo 対応は 2.0.0 から安定版です。
 Native UI と必須のデバイス状態プラグイン Foldable をアプリの直接依存に追加します。
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Ionic は[標準設定](ionic-vertical-bars.md)に従います。レール CSS、ナビゲーションを設定し、Foldable の初期配置と `layoutChange` を接続してから単一ランタイムを起動します。[後述の連携](#use-with-capacitor-foldable)は既存ランタイムとアプリ所有 CSS も扱います。Web アセットをビルドし、`npx cap sync ios` 後にネイティブアプリを再ビルドします。
@@ -44,7 +44,7 @@ Web の余白、レール配置、フォールバックのスタイルはアプ�
 
 標準の Vertical Bars 構成には [`@erkamyaman/capacitor-foldable`](https://github.com/erkamyaman/capacitor-foldable) が必要です。Native UI とともにインストールし、デバイス配置を Web レイアウトへ接続します。Native UI 自体が Foldable を自動購読するわけではありません。
 
-配置の例には **Foldable 8.5 以降のバージョン8**が必要です。`layoutChange` は、edge と inset が同じままでも予約領域の変更を通知します。古いバージョンなら `npm install @erkamyaman/capacitor-foldable@^8.5` で更新し、ネイティブアプリを同期・再ビルドします。
+配置の例には **Foldable 9.x**が必要です。`layoutChange` は、edge と inset が同じままでも予約領域の変更を通知します。古いバージョンなら `npm install @erkamyaman/capacitor-foldable@^9` で更新し、ネイティブアプリを同期・再ビルドします。
 
 | 所有者 | 責務 |
 | --- | --- |
@@ -58,9 +58,9 @@ Web の余白、レール配置、フォールバックのスタイルはアプ�
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const applyLayout = async () => {
   setVerticalBarsLayout(await resolveVerticalBarsLayout(Foldable));
@@ -108,7 +108,7 @@ SwiftUI の面はシステムレール内でクリップ・ヒットテストさ
 ネイティブポップオーバーは、受理されたネイティブ Vertical Bars の `ion-button` をアンカーにする場合だけです。単独ランタイムでも使え、Native UI 全体は不要です。起動時に明示的に有効にします（`popover` の既定値は `false`）。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const rail = await enableNativeUI({
   ionic: { verticalBars: { popover: true } },

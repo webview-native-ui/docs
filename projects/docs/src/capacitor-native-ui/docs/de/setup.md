@@ -1,21 +1,23 @@
 ---
 title: "Native UI in einer Ionic-App einrichten"
-sourceRevision: "27561a11a6125111875bc9bc277ac829aa9c566cf1f28c9ededdb9ac3312f212"
+sourceRevision: "120b981b6627892fea144b4c1eb22f9b1ee4a10d5f2f5219ccb09224de1f3b90"
 ---
 
 # Native UI in einer Ionic-App einrichten
 
-Diese Anleitung gilt für Ionic-Apps mit Capacitor 8 und dem iOS-27-Theme. Um Ihr Theme beizubehalten, folgen Sie der [Anleitung für bestehende Themes](ionic-vertical-bars.md).
+Diese Anleitung gilt für Ionic-Apps mit Capacitor 9 und dem iOS-27-Theme. Um Ihr Theme beizubehalten, folgen Sie der [Anleitung für bestehende Themes](ionic-vertical-bars.md).
 
 Installieren Sie die Pakete, konfigurieren Sie das Theme und starten Sie Native UI. Gewöhnliche Bedienelemente und **Vertical Bars sind standardmäßig aktiviert**; das Gerät bestimmt, ob eine native Rail verfügbar ist.
+
+Für Apps mit `@rdlabo/capacitor-native-ui` — [Zum neuen npm-Paket wechseln](migration.md#move-to-the-new-npm-package).
 
 ## 1. Pakete installieren
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
-Verwenden Sie eine bestehende Ionic-App mit Capacitor 8 und einem iOS-Projekt. Die Standardeinrichtung verwendet das iOS-27-Theme-Preset und Foldable 8.5 oder neuer innerhalb von Version 8.
+Verwenden Sie eine bestehende Ionic-App mit Capacitor 9 und einem iOS-Projekt. Die Standardeinrichtung verwendet das iOS-27-Theme-Preset und Foldable 9.x.
 
 ## 2. Theme konfigurieren
 
@@ -49,7 +51,7 @@ Das Stylesheet enthält das Rail-Layout und die systemabhängige Dunkelpalette. 
 Starten Sie nach dem Einbinden der App-Shell die standardmäßige Runtime:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 await enableNativeUI();
 ```
@@ -59,7 +61,7 @@ Zur Standardeinrichtung gehört auch diese Layoutverbindung nach dem Rendern von
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {

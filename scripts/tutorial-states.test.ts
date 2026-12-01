@@ -154,24 +154,23 @@ test('an Android-only setup does not add or remove the iOS verification hook', (
     }
 });
 
-test('Kotlin-unconfigured Android projects acquire one version definition and retain other build configuration', () => {
+test('Capacitor 9 Android projects use the built-in Kotlin and matching Compose compiler', () => {
   for (const locale of locales)
     for (const newApplication of [false, true]) {
-      const initial = initialTutorialFiles('angular', { kotlinConfigured: false, newApplication });
+      const initial = initialTutorialFiles('angular', { newApplication });
       assert.doesNotMatch(initial['android/build.gradle'], /ext.kotlin_version/);
       const setup = applyTutorial('standard-setup', 'angular', initial, { locale }).files;
       const state = applyTutorial('extensions', 'angular', setup, {
         locale,
-        kotlinConfigured: false,
         newApplication,
       });
-      assert.equal(
-        (state.files['android/build.gradle'].match(/ext.kotlin_version/g) ?? []).length,
-        1,
+      assert.doesNotMatch(
+        state.files['android/build.gradle'],
+        /kotlin-gradle-plugin|ext.kotlin_version/,
       );
-      assert.match(state.files['android/build.gradle'], /kotlin-gradle-plugin/);
-      assert.match(state.files['android/build.gradle'], /compose-compiler-gradle-plugin/);
-      assert.match(state.files['android/build.gradle'], /com.android.tools.build:gradle/);
+      assert.match(state.files['android/build.gradle'], /compose-compiler-gradle-plugin:2\.2\.10/);
+      assert.match(state.files['android/build.gradle'], /com.android.tools.build:gradle:9\.4\.1/);
+      assert.doesNotMatch(state.files['android/app/build.gradle'], /kotlin-android/);
       assert.match(
         state.files['android/app/src/main/java/com/example/app/App.kt'],
         /NativeUI.register/,

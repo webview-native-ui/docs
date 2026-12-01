@@ -1,5 +1,5 @@
 ---
-sourceRevision: "b777edf9c4ac73b09bcfd66a3f8feb0bcef8e817ed5f08927f0a6ccbd90693a5"
+sourceRevision: "6efdee7ba4ee270fa37f45cd27aac4bb4bb23441a30bf7a694e8b5e0cbbf54c7"
 title: Référence des extensions Native UI
 ---
 
@@ -46,7 +46,7 @@ Cette fonction utilise la hiérarchie interne des vues overflow de WebKit sans n
 
 | `placement` | Comportement |
 | ---------------------- | ------------------------------------------------------------------------------------- |
-| Omis ou `'element'` | Héberge le contenu natif dans le cadre Web de l’élément source sur iOS 26+ ou Android API 24+. |
+| Omis ou `'element'` | Héberge le contenu natif dans le cadre Web de l’élément source sur iOS 26+ ou Android API 26+. |
 | `'tab-accessory'` | Attache la View à l’accessoire d’onglets SwiftUI système d’une barre projetée sur iOS 26.1+. |
 
 Les extensions sont indépendantes de `controls` et `ionic.auto`, y compris avec `enableVerticalControlArea()`. L’application contrôle leur présentation : retournez `null` du lecteur pour laisser une source Web, puis appelez `markForCheck()` lorsque cette condition change. Les accessoires nécessitent toujours leur hôte d’onglets natif compatible.

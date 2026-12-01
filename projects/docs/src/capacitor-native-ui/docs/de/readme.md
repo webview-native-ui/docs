@@ -1,11 +1,13 @@
 ---
 title: "Capacitor Native UI"
-sourceRevision: "dd556626c1b6cd34d162abfab4838a6b31ac8436c3f49c0a02a91c799d68719c"
+sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4cc"
 ---
 
 # Capacitor Native UI
 
-Capacitor Native UI bietet native Steuerelemente, Gerätefarben und eigene native Inhalte für WebView-Anwendungen.
+`@webview-native-ui/capacitor-plugin` bietet native Steuerelemente, Gerätefarben und eigene native Inhalte für WebView-Anwendungen.
+
+Capacitor-8-Apps verwenden `@rdlabo/capacitor-native-ui@2`. Der [Migrationsleitfaden](migration.md#move-to-the-new-npm-package) erklärt den Wechsel von `@rdlabo/capacitor-native-ui` und die strikte Peer-Auflösung.
 
 
 Folgen Sie für eine Ionic-App mit iOS Native UI und Android Dynamic Color der [WebView Native UI Standardeinrichtung](https://webview-native-ui.com/standard-setup).
@@ -38,7 +40,7 @@ Rendern Sie eigene SwiftUI- oder Android-Compose-Inhalte über [anwendungslokale
 
 ## Anforderungen
 
-Der native Start erfordert Capacitor 8 und ein iOS- oder Android-Projekt. Android-Erweiterungen benötigen API 24+ und Kotlin/Compose. Gewöhnliches natives Rendering erfordert iOS 26+ und Xcode 26+. Der Ionic-Adapter deklariert Ionic `>=8.8.1 <10` als kompatibel; automatisierte E2E-Validierung erfolgt mit Ionic 9. Der HTML-Adapter unter `/core` benötigt weder Ionic noch ein Theme-Paket. Für [Vertical Bars](/docs/vertical-bars) und [Erweiterungspositionierung](/docs/native-ui-extensions#content-and-placement-are-independent) gelten zusätzliche Geräteanforderungen.
+Der native Start erfordert Capacitor 9 und ein iOS- oder Android-Projekt. Android-Erweiterungen benötigen API 26+ und Kotlin/Compose. Gewöhnliches natives Rendering erfordert iOS 26+ und Xcode 26+. Der Ionic-Adapter deklariert Ionic `>=8.8.1 <10` als kompatibel; automatisierte E2E-Validierung erfolgt mit Ionic 9. Der HTML-Adapter unter `/core` benötigt weder Ionic noch ein Theme-Paket. Für [Vertical Bars](/docs/vertical-bars) und [Erweiterungspositionierung](/docs/native-ui-extensions#content-and-placement-are-independent) gelten zusätzliche Geräteanforderungen.
 
 Für Standardbedienelemente folgen Sie der Einrichtungsanleitung für Ihr Markup; Ionic- und HTML-Adapter verwenden unterschiedliche Importe. Für eigene native Inhalte beginnen Sie direkt mit der [Erweiterungsanleitung](/docs/native-ui-extensions).
 
@@ -76,7 +78,7 @@ npm run build
 npm pack --ignore-scripts --pack-destination /tmp
 ```
 
-Führen Sie von einem migrierten Theme-Checkout aus `npm run test:native-candidate -- /tmp/rdlabo-capacitor-native-ui-VERSION.tgz --e2e` aus. Der Befehl erstellt eine isolierte Kopie, installiert das Archiv für Theme und Demo und führt anschließend Paketprüfungen, Integrations-Unit-Tests, den Produktionsbuild und Browsertests aus. Ergänzen Sie `--simulator=UDID`, um die bestehenden Simulator-Suiten auszuführen. Der ursprüngliche Checkout und seine Lockdateien bleiben unverändert; die temporäre Kopie bleibt zur Diagnose verfügbar.
+Führen Sie von einem migrierten Theme-Checkout aus `npm run test:native-candidate -- /tmp/webview-native-ui-capacitor-plugin-VERSION.tgz --e2e` aus. Der Befehl erstellt eine isolierte Kopie, installiert das Archiv für Theme und Demo und führt anschließend Paketprüfungen, Integrations-Unit-Tests, den Produktionsbuild und Browsertests aus. Ergänzen Sie `--simulator=UDID`, um die bestehenden Simulator-Suiten auszuführen. Der ursprüngliche Checkout und seine Lockdateien bleiben unverändert; die temporäre Kopie bleibt zur Diagnose verfügbar.
 
 ## Releases
 
@@ -84,7 +86,7 @@ Das Plugin hat eine vom Theme unabhängige Version. Führen Sie bei erteilter Ve
 
 Fixieren Sie Engine in beiden npm-Manifesten, `Package.swift`, dem Podspec und der Android-Gradle-Abhängigkeit auf dieselbe exakte Version und aktualisieren Sie die Lockdatei gemeinsam. Ein variabler npm-Bereich kann eine neuere Engine als die nativen Abhängigkeiten auflösen und die Installation scheitern lassen.
 
-Konfigurieren Sie vor dem ersten Release den npm Trusted Publisher für `webview-native-ui/capacitor-plugin`, Workflow `release.yml` und Umgebung `npm`. Konfigurieren Sie die Reviewer-Richtlinie dieser GitHub-Umgebung nach Bedarf. Bereits veröffentlichte Versionen können nicht erneut veröffentlicht werden; wählen Sie für das erste Release aus diesem Repository eine neue Version.
+Konfigurieren Sie vor dem ersten Release den npm Trusted Publisher für das Paket `@webview-native-ui/capacitor-plugin` im Repository `webview-native-ui/capacitor-plugin`, Workflow `release.yml` und Umgebung `npm`. Konfigurieren Sie die Reviewer-Richtlinie dieser GitHub-Umgebung nach Bedarf. Bereits veröffentlichte Versionen können nicht erneut veröffentlicht werden; wählen Sie für das erste Release aus diesem Repository eine neue Version.
 
 Dieses Repository wurde aus Commit `1831bde5` von `webview-native-ui/ionic-theme-ios27` extrahiert. Die ältere Historie verbleibt im ursprünglichen Repository.
 
@@ -100,6 +102,6 @@ Capacitor-Migrationen laufen vom Stammverzeichnis dieses Repositorys aus. `packa
 
 Fügen Sie `https://github.com/webview-native-ui/capacitor-plugin.git` in Xcode hinzu und wählen Sie das Produkt `NativeUICore`, um `import NativeUICore` ohne Verknüpfung des Capacitor-Adapters zu verwenden. Beide Produkte teilen die Release-Tags des Repositorys; SwiftPM kann beim Auflösen der Paketabhängigkeiten trotzdem Capacitor abrufen.
 
-Capacitor-Apps verwenden weiterhin das Produkt `RdlaboCapacitorNativeUi` und `import NativeUIPlugin`. Dieses Modul exportiert Core erneut, sodass bestehende `NativeUI.register`-Aufrufe denselben Registrierungszustand wie der Adapter verwenden. Das Root-Manifest verwaltet beide Targets; es gibt kein separates verschachteltes Swift-Paket.
+Capacitor-Apps verwenden weiterhin das Produkt `WebviewNativeUiCapacitorPlugin` und `import NativeUIPlugin`. Dieses Modul exportiert Core erneut, sodass bestehende `NativeUI.register`-Aufrufe denselben Registrierungszustand wie der Adapter verwenden. Das Root-Manifest verwaltet beide Targets; es gibt kein separates verschachteltes Swift-Paket.
 
-CocoaPods kompiliert den Adapter und die gemeinsamen Quellen weiterhin in den bestehenden Plugin-Pod. Diese Änderung veröffentlicht keinen eigenständigen Core-Pod und implementiert keinen Cordova-Adapter.
+CocoaPods (`WebviewNativeUiCapacitorPlugin`) kompiliert den Adapter und die gemeinsamen Quellen weiterhin in den bestehenden Plugin-Pod. Diese Änderung veröffentlicht keinen eigenständigen Core-Pod und implementiert keinen Cordova-Adapter.

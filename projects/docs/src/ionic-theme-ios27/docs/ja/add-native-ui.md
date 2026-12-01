@@ -14,24 +14,24 @@ Capacitor アプリで `@rdlabo/ionic-theme-ios27` を使用していますか�
 
 ## 1. ネイティブプラグインをインストールする
 
-このガイドは iOS プロジェクトを備えた Capacitor 8 アプリを前提としています。Cordova では別の [Cordova のセットアップ](cordova.md)に従ってください。Web テーマだけを使う場合は Capacitor なしで利用できます。iOS のネイティブコントロールを追加する場合は、先にネイティブプロジェクトをセットアップします。対応する Ionic、iOS、Xcode のバージョンは [Native UI の要件](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#requirements)を参照してください。
+このガイドは iOS プロジェクトを備えた Capacitor 9 アプリを前提としています。Cordova では別の [Cordova のセットアップ](cordova.md)に従ってください。Web テーマだけを使う場合は Capacitor なしで利用できます。iOS のネイティブコントロールを追加する場合は、先にネイティブプロジェクトをセットアップします。対応する Ionic、iOS、Xcode のバージョンは [Native UI の要件](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#requirements)を参照してください。
 
 テーマと Native UI は独立してバージョン管理されます。テーマが宣言する peer dependency と互換性のある Native UI をインストールし、Foldable をアプリの別の依存関係としてインストールします。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-Vertical Bars の配置を含む[テーマ設定](setup.md)のスタイルシートを維持します。Foldable はバージョン8の8.5以降を使います。Capacitor の標準のプラグイン検出には直接依存が必要です。テーマ経由でインストールされるだけではネイティブプラグインは登録されません。
+Vertical Bars の配置を含む[テーマ設定](setup.md)のスタイルシートを維持します。Foldable は9.xを使います。Capacitor の標準のプラグイン検出には直接依存が必要です。テーマ経由でインストールされるだけではネイティブプラグインは登録されません。
 
 ## 2. ネイティブコントロールを有効にする
 
 `ion-app` の描画後に一度実行します。通常のコントロールと Vertical Bars はデフォルトで有効です。デバイスの変更を購読してから初期配置を反映します。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 await enableNativeUI();

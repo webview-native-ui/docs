@@ -308,7 +308,7 @@ test('separates iOS 26 and iOS 27 documentation, source branches, and screenshot
     assert.equal(project.demoUrl, 'https://ionic-theme-ios27.rdlabo.dev/');
     assert.equal(
       project.releaseNotesUrl,
-      `https://github.com/webview-native-ui/ionic-theme-ios27/releases/tag/ios27-v${project.version}`,
+      'https://github.com/webview-native-ui/ionic-theme-ios27/pull/381',
     );
     assert.ok((project.overviewHtml.match(/<img /g) ?? []).length > 0);
     assert.doesNotMatch(project.overviewHtml, /&lt;img|src="\.\//);
@@ -340,8 +340,8 @@ test('publishes separate theme and Native UI guides with current package APIs', 
     [ionicThemeIos27Ja, nativeUiJa, '/ja'],
   ] as const) {
     assert.equal(theme.version, installedVersion('@rdlabo/ionic-theme-ios27'));
-    assert.equal(native.version, installedVersion('@rdlabo/capacitor-native-ui'));
-    assert.equal(native.packageName, '@rdlabo/capacitor-native-ui');
+    assert.equal(native.version, installedVersion('@webview-native-ui/capacitor-plugin'));
+    assert.equal(native.packageName, '@webview-native-ui/capacitor-plugin');
     assert.equal(native.repositoryUrl, 'https://github.com/webview-native-ui/capacitor-plugin');
     if (!prefix) {
       const definition = projectDefinitions.find(
@@ -381,7 +381,7 @@ test('publishes separate theme and Native UI guides with current package APIs', 
     );
     assert.match(
       native.pages.find((page) => page.slug === 'framework-independent')!.html,
-      /@rdlabo\/capacitor-native-ui\/core/,
+      /@webview-native-ui\/capacitor-plugin\/core/,
     );
     for (const project of [theme, native]) {
       for (const guide of project.pages) {
@@ -761,7 +761,7 @@ test('task examples change the Web UI and keep a single startup', async () => {
   let realController: Awaited<ReturnType<typeof enableDynamicColors>> | undefined;
   const preferenceModules: Record<string, unknown> = {
     '@capacitor/core': { Capacitor: { getPlatform: () => 'web' } },
-    '@rdlabo/capacitor-native-ui': {
+    '@webview-native-ui/capacitor-plugin': {
       getDynamicColorScheme: () => readGate ?? Promise.resolve(nativeScheme()),
       addDynamicColorListener: async (listener: () => void) => {
         invalidate = listener;
@@ -779,7 +779,7 @@ test('task examples change the Web UI and keep a single startup', async () => {
       },
     },
     '@erkamyaman/capacitor-foldable': { Foldable: {} },
-    '@rdlabo/capacitor-native-ui/integration': {},
+    '@webview-native-ui/capacitor-plugin/integration': {},
     '@rdlabo/ionic-theme-ios27': {},
   };
   const appearanceStartup = applyTutorial('appearance', 'angular', setupState.files).files[
@@ -1005,8 +1005,8 @@ test('task examples change the Web UI and keep a single startup', async () => {
         },
       },
     },
-    '@rdlabo/capacitor-native-ui': {
-      ...(preferenceModules['@rdlabo/capacitor-native-ui'] as object),
+    '@webview-native-ui/capacitor-plugin': {
+      ...(preferenceModules['@webview-native-ui/capacitor-plugin'] as object),
       enableNativeUI: async () => ({}),
     },
     '@rdlabo/ionic-theme-md3/dynamic-colors': {
@@ -1018,7 +1018,9 @@ test('task examples change the Web UI and keep a single startup', async () => {
     '@erkamyaman/capacitor-foldable': {
       Foldable: { addListener: async () => ({ remove: async () => undefined }) },
     },
-    '@rdlabo/capacitor-native-ui/integration': { resolveVerticalBarsLayout: async () => ({}) },
+    '@webview-native-ui/capacitor-plugin/integration': {
+      resolveVerticalBarsLayout: async () => ({}),
+    },
     '@rdlabo/ionic-theme-ios27': { setVerticalBarsLayout: () => undefined },
   };
   const iosExports = {} as typeof prefExports;
@@ -1171,7 +1173,7 @@ test('task examples change the Web UI and keep a single startup', async () => {
       const appliedLayouts: unknown[] = [];
       const modules: Record<string, unknown> = {
         '@capacitor/core': { Capacitor: { getPlatform: () => platform } },
-        '@rdlabo/capacitor-native-ui': {
+        '@webview-native-ui/capacitor-plugin': {
           enableNativeUI: (options?: { extensions?: unknown[] }) => {
             assert.equal(
               options?.extensions?.[0],
@@ -1192,7 +1194,7 @@ test('task examples change the Web UI and keep a single startup', async () => {
             },
           },
         },
-        '@rdlabo/capacitor-native-ui/integration': {
+        '@webview-native-ui/capacitor-plugin/integration': {
           resolveVerticalBarsLayout: () => Promise.resolve({ ...layout }),
         },
         '@rdlabo/ionic-theme-ios27': {

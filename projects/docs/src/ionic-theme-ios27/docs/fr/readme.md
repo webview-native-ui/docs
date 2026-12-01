@@ -1,6 +1,6 @@
 ---
 title: "Premiers pas"
-sourceRevision: "7340ece4c80437455dcad07cad5def0cdb3b564fba7a8717de8392e9719df36f"
+sourceRevision: "d9b84b84e1894a274320c2d9901a66b9b662357b8241589e6a82a1bbfadbcc67"
 ---
 
 Appliquez Liquid Glass et les animations d’iOS 27 aux composants Ionic.
@@ -48,14 +48,14 @@ Utilisez la [configuration](/docs/configuration) pour les réglages individuels 
 
 ## Périmètre des dépôts
 
-Le plugin Capacitor est maintenu dans [webview-native-ui/capacitor-plugin](https://github.com/webview-native-ui/capacitor-plugin). Ce dépôt gère le thème Ionic, la démo combinée, les captures du navigateur et les tests d’intégration sur simulateur. La démo installe `@rdlabo/capacitor-native-ui` depuis npm ; les publications du thème ne publient pas le plugin et n’en modifient pas la version.
+Le plugin Capacitor est maintenu dans [webview-native-ui/capacitor-plugin](https://github.com/webview-native-ui/capacitor-plugin). Ce dépôt gère le thème Ionic, la démo combinée, les captures du navigateur et les tests d’intégration sur simulateur. La démo installe `@webview-native-ui/capacitor-plugin` depuis npm ; les publications du thème ne publient pas le plugin et n’en modifient pas la version.
 
 Si votre application utilise le thème iOS, installez-le séparément. Consultez [Configurer le thème avec Cordova](cordova.md).
 
 Pour vérifier une archive de plugin non publiée avec la démo réelle, exécutez :
 
 ```sh
-npm run test:native-candidate -- /absolute/path/rdlabo-capacitor-native-ui-VERSION.tgz --e2e
+npm run test:native-candidate -- /absolute/path/webview-native-ui-capacitor-plugin-VERSION.tgz --e2e
 ```
 
 Cette commande crée un checkout temporaire isolé sans modifier vos manifestes ni fichiers de verrouillage. Ajoutez `--shard=1/2` avec `--e2e` pour exécuter un shard Playwright ; exécutez tous les shards pour couvrir la suite complète. Chaque shard conserve les vérifications de package, les tests unitaires et le build de production. Ajoutez `--simulator=UDID` pour les suites sur simulateur d’interface native, de recherche et de bords. Les diagnostics et la démo temporaire sont conservés au chemin affiché. Les tests unitaires propres au plugin et les tests de bibliothèque native se trouvent dans son dépôt. Sa CI teste chaque archive candidate avec la branche main de ce dépôt.

@@ -20,7 +20,7 @@ Pass `ios27ThemeConfig` to your existing Ionic initializer to enable page transi
 
 If using JavaScript helpers, import them from the theme package. In your Web bundler, map the exact module name
 
-`@rdlabo/capacitor-native-ui/integration` → `@webview-native-ui/cordova-plugin/integration`
+`@webview-native-ui/capacitor-plugin/integration` → `@webview-native-ui/cordova-plugin/integration`
 
 ```ts
 // vite.config.ts

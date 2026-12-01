@@ -19,7 +19,6 @@ interface Baselines {
   native: {
     files: Record<string, string>;
     newApplicationFiles?: Record<string, string>;
-    kotlinUnconfiguredFiles?: Record<string, string>;
   };
   common?: { files: Record<string, string> };
   legacy: { files: Record<string, string> };
@@ -31,13 +30,12 @@ export function tutorialBaselines(): Baselines {
 }
 export function initialTutorialFiles(
   framework: TutorialFramework,
-  options: { newApplication?: boolean; kotlinConfigured?: boolean } = {},
+  options: { newApplication?: boolean } = {},
 ): Record<string, string> {
   const source = tutorialBaselines();
   return {
     ...source.frameworks[framework].files,
     ...(options.newApplication ? source.native.newApplicationFiles : source.native.files),
-    ...(options.kotlinConfigured === false ? source.native.kotlinUnconfiguredFiles : {}),
     ...source.common?.files,
   };
 }
@@ -60,7 +58,6 @@ export function applyTutorial(
     locale?: string;
     extensions?: boolean;
     newApplication?: boolean;
-    kotlinConfigured?: boolean;
     diagnostics?: boolean;
   } = {},
 ): { files: Record<string, string>; changes: AppliedTutorialChange[] } {
@@ -74,7 +71,6 @@ function applyNamedDiffs(
   options: {
     extensions?: boolean;
     newApplication?: boolean;
-    kotlinConfigured?: boolean;
     diagnostics?: boolean;
   },
 ): { files: Record<string, string>; changes: AppliedTutorialChange[] } {
@@ -91,8 +87,6 @@ function applyNamedDiffs(
     const path = block.filename;
     if (otherPaths.has(path) && !ownPaths.has(path)) continue;
     if (block.variant === 'new Application' && !options.newApplication) continue;
-    if (block.variant === 'Kotlin configured' && options.kotlinConfigured === false) continue;
-    if (block.variant === 'Kotlin not configured' && options.kotlinConfigured !== false) continue;
     if (block.variant === 'iOS verification' && options.diagnostics === false) continue;
     if (options.newApplication && path.endsWith('/App.kt') && !block.variant) continue;
     if (block.variant === 'extensions' && !options.extensions) continue;

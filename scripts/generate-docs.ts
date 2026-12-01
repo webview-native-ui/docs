@@ -30,6 +30,7 @@ import { prepareDocgenMarkdown, restoreDocgenInlineCode } from './docgen-inline-
 import {
   fetchEnglishProjectMarkdown,
   fetchEnglishProjectReadme,
+  packageSourceRef,
   repositorySourceLabel,
   repositoryRawUrl,
 } from './package-repository';
@@ -549,7 +550,7 @@ async function generateProject(
       body: rewriteRepositoryResourceLinks(
         splitReadme ? splitReadme.readme : preparedBody,
         project.englishDocsRepositoryUrl ?? project.repositoryUrl,
-        `${project.releaseTagPrefix ?? 'v'}${packageJson.version}`,
+        packageSourceRef(project, packageJson.version),
         new Set([...pageSlugs.values()]),
       ),
       useFrontMatterTitle: !resolved.fromPackage,

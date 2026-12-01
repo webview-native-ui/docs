@@ -9,12 +9,12 @@ title: 設定
 アプリのDOMがマウントされた後に `enableNativeUI()` を一度呼び出します。Ionicと明示的に指定したHTMLコントロールは、標準のSwiftレンダラーを共有します。テーマは任意です。Webレイアウト、セーフエリア、余白はアプリまたはテーマが管理します。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
 
-Ionicを使わない場合は、同じAPIを `@rdlabo/capacitor-native-ui/core` からimportします。このエントリーポイントでは、Ionicの任意のポップオーバー連携は読み込まれません。[プレーンHTML](framework-independent.md)を参照してください。
+Ionicを使わない場合は、同じAPIを `@webview-native-ui/capacitor-plugin/core` からimportします。このエントリーポイントでは、Ionicの任意のポップオーバー連携は読み込まれません。[プレーンHTML](framework-independent.md)を参照してください。
 
 ## プラットフォームごとの動作
 
@@ -248,8 +248,10 @@ WebViewの開発者コンソールを開き、`[Native UI]` で絞り込みま�
 
 SwiftPM は Engine を自動解決します。既存の CocoaPods アプリでは、導入済み Native UI が必要とする Engine のバージョンをインストールします。
 
+先に[移行手順](migration.md#move-to-the-new-npm-package)に従い、アプリの `package.json` に Engine の override を追加します。
+
 ```sh
-npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@rdlabo/capacitor-native-ui/package.json').dependencies['@webview-native-ui/engine']")"
+npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"
 ```
 
 `ios/App/Podfile` の既存アプリターゲットで、生成される `def capacitor_pods` ブロックの外へ Engine を追加します。
@@ -269,7 +271,7 @@ end
 iOS 26以降では`experimentalInPlaceFilteringEnabled`の既定値は`true`です。コールド起動時のGlassキャプチャに対し、**Appleの非公開API**を使う実験的な回避策を有効にします。Capacitorプラグインの起動APIから無効化するには次を使います。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const ui = await enableNativeUI({ experimentalInPlaceFilteringEnabled: false });
 ```

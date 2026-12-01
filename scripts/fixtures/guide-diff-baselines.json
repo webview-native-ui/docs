@@ -58,19 +58,16 @@
   "native": {
     "files": {
       "ios/App/App/AppDelegate.swift": "import UIKit\nimport Capacitor\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n    var window: UIWindow?\n    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {\n        return true\n    }\n}\n",
-      "android/build.gradle": "buildscript {\n  ext.kotlin_version = '2.2.20'\n  dependencies {\n    classpath 'com.android.tools.build:gradle:8.13.0'\n  }\n}\n",
+      "android/build.gradle": "buildscript {\n  dependencies {\n    classpath 'com.android.tools.build:gradle:9.4.1'\n  }\n}\n",
       "android/app/build.gradle": "apply plugin: 'com.android.application'\n\nandroid {\n    namespace 'com.example.app'\n    defaultConfig { applicationId 'com.example.app' }\n}\n",
       "android/app/src/main/java/com/example/app/App.kt": "package com.example.app\n\nimport android.app.Application\n\nclass App : Application() {\n    override fun onCreate() {\n        super.onCreate()\n    }\n}\n",
       "android/app/src/main/AndroidManifest.xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <application android:label=\"My app\" android:name=\".App\">\n        <activity android:name=\".MainActivity\" />\n    </application>\n</manifest>\n"
     },
     "newApplicationFiles": {
       "ios/App/App/AppDelegate.swift": "import UIKit\nimport Capacitor\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n    var window: UIWindow?\n    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {\n        return true\n    }\n}\n",
-      "android/build.gradle": "buildscript {\n  ext.kotlin_version = '2.2.20'\n  dependencies {\n    classpath 'com.android.tools.build:gradle:8.13.0'\n  }\n}\n",
+      "android/build.gradle": "buildscript {\n  dependencies {\n    classpath 'com.android.tools.build:gradle:9.4.1'\n  }\n}\n",
       "android/app/build.gradle": "apply plugin: 'com.android.application'\n\nandroid {\n    namespace 'com.example.app'\n    defaultConfig { applicationId 'com.example.app' }\n}\n",
       "android/app/src/main/AndroidManifest.xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <application android:label=\"My app\">\n        <activity android:name=\".MainActivity\" />\n    </application>\n</manifest>\n"
-    },
-    "kotlinUnconfiguredFiles": {
-      "android/build.gradle": "buildscript {\n  dependencies {\n    classpath 'com.android.tools.build:gradle:8.13.0'\n  }\n}\n"
     }
   },
   "note": "Illustrative existing files. Documentation edits preserve unshown application code; optional guides start after setup verification hooks are removed.",

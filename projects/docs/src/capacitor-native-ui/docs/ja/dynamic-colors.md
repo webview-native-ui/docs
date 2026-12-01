@@ -14,7 +14,7 @@ Android端末のMaterial Youパレットを読み取り、Web画面の配色に�
 プラグインをアプリの直接依存としてインストールし、同期してから Android アプリを再ビルドします。JavaScript だけを更新しても、インストール済み APK にネイティブメソッドは追加されません。
 
 ```sh
-npm install @rdlabo/capacitor-native-ui
+npm install @webview-native-ui/capacitor-plugin@next
 npx cap sync android
 npx cap run android
 ```
@@ -29,7 +29,7 @@ import {
   type DynamicColorScheme,
   type MaterialColorScheme,
   type MaterialColorRole,
-} from '@rdlabo/capacitor-native-ui';
+} from '@webview-native-ui/capacitor-plugin';
 ```
 
 ネイティブの取得メソッドとルートのエクスポートは 2.1.3 に含まれます。2.1.1 など古いインストールでは、更新とネイティブの再ビルドが必要です。このガイドは現在のソース API を説明します。実験的という指定の解除は、この変更を含むリリースから有効になります。以前のプラグインサブパス `/dynamic-colors` は使わないでください。
@@ -100,7 +100,7 @@ await handle.remove();
 プラグインは色の取得を担当し、テーマは変換と CSS のライフサイクルを管理します。`enableNativeUI()` の呼び出しや、他の投影設定は不要です。
 
 ```ts
-import { getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
+import { getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 
 const theme = await enableDynamicColors({

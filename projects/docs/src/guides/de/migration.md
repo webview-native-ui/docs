@@ -1,6 +1,6 @@
 ---
 title: 'Zur empfohlenen Konfiguration wechseln'
-sourceRevision: '0b3b1fd5d4b6c09c3e577c41aeb23c69815275559949b73d7d9a600a914aa5c8'
+sourceRevision: '91359828c39448369138e6f13839f03ca3d630dcf6714881eeec8c4928473841'
 ---
 
 # Zur empfohlenen Konfiguration wechseln
@@ -9,20 +9,23 @@ Bisher mussten Apps jedes Paket einzeln konfigurieren. Diese Anleitung zeigt, wi
 
 ## 1. Die installierten Pakete erfassen
 
-Ermitteln Sie in Ihrer App mit Ionic 9 und Capacitor 8 die installierten Themes und Plugins für die Aktualisierung in Schritt 2. Für Cordova gilt die [Anleitung zum Cordova-Plugin](/projects/cordova-native-ui/docs/readme).
+Verwenden Sie Node.js ab Version 24 und eine [Capacitor-9-App](https://capacitorjs.com/docs/updating/9-0) für iOS ab 16 oder Android ab API 26 (compileSdk 37). Installieren Sie das Plugin über `next` und das iOS-27-Theme über `beta`. Ersetzen Sie in bestehenden Apps das alte Paket und seine Importe. Engine 1.0.11 deklariert Capacitor 8 als Peer-Abhängigkeit. Setzen Sie bei strikter npm-Auflösung zuerst den [Override in der App](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package).
+
+Ermitteln Sie in Ihrer App mit Ionic 9 und Capacitor 9 die installierten Themes und Plugins für die Aktualisierung in Schritt 2. Für Cordova gilt die [Anleitung zum Cordova-Plugin](/projects/cordova-native-ui/docs/readme).
 
 ```sh
-npm ls @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm ls @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
 ## 2. Die verwendeten Pakete aktualisieren
 
 Aktualisieren Sie anhand der Liste nur verwendete Pakete. Der Sammelbefehl gilt nur für diese Kombination. Danach sind Abhängigkeiten und Lockfile aktualisiert, bestehende Quellanbindung noch unverändert.
 
-Aktualisieren Sie für Ionic + Capacitor diese Pakete gemeinsam und behalten Sie Foldable-Hauptversion 8 bei. Aktualisieren Sie bei einer Theme-App nur das installierte Theme. Behalten Sie die Lockdatei und führen Sie nicht sämtliche Varianten aus.
+Aktualisieren Sie für Ionic + Capacitor diese Pakete gemeinsam und behalten Sie Foldable-Hauptversion 9 bei. Aktualisieren Sie bei einer Theme-App nur das installierte Theme. Behalten Sie die Lockdatei und führen Sie nicht sämtliche Varianten aus.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@latest   @rdlabo/ionic-theme-md3@latest @rdlabo/capacitor-native-ui@latest   @erkamyaman/capacitor-foldable@8
+npm uninstall @rdlabo/capacitor-native-ui
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Wenn Ihre App die integrierte Native UI einer älteren Version des iOS-27-Themes verwendet, folgen Sie der [Migrationsanleitung des Pakets](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation).
@@ -58,9 +61,10 @@ Ohne vorhandene Geräte-Layout-Anbindung überspringen Sie diesen Schritt.
 <!-- prettier-ignore -->
 ```diff:src/native-ui.ts
 @@
- import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+- import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
  import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
  import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
  export async function startLegacyUI(): Promise<void> {

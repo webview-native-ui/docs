@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars mit Ihrem bestehenden Theme"
-sourceRevision: "28810afe694403f9b0a7a5a3f5db8eaf512302c7a3741e22f9c363a66758319c"
+sourceRevision: "6e73079c0718939cf98906e63f16d8d3d4a5515b617e9682951e7377a63b5622"
 headingAliases:
   '4.-erstellen%2C-synchronisieren-und-auf-iphone-duo-ausf%C3%BChren': '4.-erstellen%2C-synchronisieren-und-unter-ios-ausf%C3%BChren'
 ---
@@ -14,7 +14,7 @@ Die [Funktionsweise der Projektion](../README.md#how-projection-works) erläuter
 | Ihre App | Einstieg | Ergänzung |
 | --- | --- | --- |
 | Ionic-Komponenten mit eigenem Theme, Ionic-Standardstilen oder einem anderen Theme | [Ionic-Einrichtung unten](#try-it-in-your-existing-ionic-app) | Foldable-Geräteplatzierung, eigenständiges Rail-CSS und Ionic-Native-UI-Adapter. Bestehendes Theme beibehalten. |
-| Keine Ionic-Komponenten (reines HTML, React, Vue, Angular usw.) | [HTML-Einrichtung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent), dann die [Geräte-Rail-Einrichtung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent#device-placement-for-vertical-bars) | `@rdlabo/capacitor-native-ui/core` und Foldable. Ihre App stellt das Rail-Layout bereit; kein Theme-Paket. |
+| Keine Ionic-Komponenten (reines HTML, React, Vue, Angular usw.) | [HTML-Einrichtung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent), dann die [Geräte-Rail-Einrichtung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent#device-placement-for-vertical-bars) | `@webview-native-ui/capacitor-plugin/core` und Foldable. Ihre App stellt das Rail-Layout bereit; kein Theme-Paket. |
 | Bereits iOS-27-Theme und Native UI im Einsatz | [Geräteplatzierung verbinden](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable) | Bestehende Runtime weiterverwenden. Keine weitere starten. |
 
 **Ohne Ionic folgen Sie statt der folgenden Schritte der HTML-Anleitung.** Sie benötigen weder `@rdlabo/ionic-theme-ios27` noch `vertical-bars.css`, `ion-app` oder Ionic-Navigationsanimationen. Explizit markierte HTML-Schaltflächen und Zurückschaltflächen werden unterstützt; beliebige HTML-Tabs werden nicht automatisch konvertiert. Eine Browservorschau benötigt einen anwendungsgestalteten `webHost`; native Seitenleistendarstellung benötigt zusätzlich unterstützte iOS-Hardware und -Software.
@@ -27,10 +27,10 @@ Unterstützung für iPhone Duo und Vertical Bars sind ab Version 2.0.0 stabil.
 
 ### 1. Das eigenständige Stylesheet installieren und laden
 
-Beginnen Sie mit Ihrer bestehenden Ionic-App (Ionic `>=9 <10`, Capacitor 8). Bestehende Foldable-Installationen müssen die [Gerätelayout-API-Anforderung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable) erfüllen: Version 8.5 oder neuer innerhalb von Version 8. Installieren Sie Native UI, das Layout-Stylesheet-Paket und das erforderliche Gerätezustands-Plugin zusammen:
+Beginnen Sie mit Ihrer bestehenden Ionic-App (Ionic `>=9 <10`, Capacitor 9). Bestehende Foldable-Installationen müssen die [Gerätelayout-API-Anforderung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable) erfüllen: Version 9.x. Installieren Sie Native UI, das Layout-Stylesheet-Paket und das erforderliche Gerätezustands-Plugin zusammen:
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Behalten Sie Ihre vorhandenen Theme-Imports bei. Ergänzen Sie in Ihrer globalen Sass-Datei Folgendes:

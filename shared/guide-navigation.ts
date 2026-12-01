@@ -147,10 +147,10 @@ export const GUIDE_COPY = {
     de: 'Sonstiges',
   },
   standardAudience: {
-    en: 'For Ionic 9 + Capacitor 8',
-    ja: '対象：Ionic 9 + Capacitor 8',
-    fr: 'Pour Ionic 9 + Capacitor 8',
-    de: 'Für Ionic 9 + Capacitor 8',
+    en: 'For Ionic 9 + Capacitor 9',
+    ja: '対象：Ionic 9 + Capacitor 9',
+    fr: 'Pour Ionic 9 + Capacitor 9',
+    de: 'Für Ionic 9 + Capacitor 9',
   },
   title: {
     en: 'WebView Native UI',
@@ -177,10 +177,10 @@ export const GUIDE_COPY = {
     de: 'Die Ionic-App einrichten',
   },
   startDescription: {
-    en: 'For an existing Ionic app with Capacitor 8. Follow the steps to install iOS 26/27 and MD3, configure the app, then run and verify Native UI, Dynamic Color, and Vertical Bars.',
-    ja: 'Ionic 9とCapacitor 8を使うアプリに、iOS向けテーマとAndroid向けのMaterial Design 3を導入します。ビルド後、対象端末でiOSのネイティブコントロールやAndroidの端末配色を確認します。',
-    fr: 'Pour une application Ionic existante avec Capacitor 8. Suivez les étapes pour installer iOS 26/27 et MD3, configurer l’application, puis exécuter et vérifier Native UI, Dynamic Color et Vertical Bars.',
-    de: 'Für eine vorhandene Ionic-App mit Capacitor 8. Die Schritte führen durch Installation von iOS 26/27 und MD3, App-Konfiguration sowie Start und Prüfung von Native UI, Dynamic Color und Vertical Bars.',
+    en: 'For an existing Ionic app with Capacitor 9. Follow the steps to install iOS 26/27 and MD3, configure the app, then run and verify Native UI, Dynamic Color, and Vertical Bars.',
+    ja: 'Ionic 9とCapacitor 9を使うアプリに、iOS向けテーマとAndroid向けのMaterial Design 3を導入します。ビルド後、対象端末でiOSのネイティブコントロールやAndroidの端末配色を確認します。',
+    fr: 'Pour une application Ionic existante avec Capacitor 9. Suivez les étapes pour installer iOS 26/27 et MD3, configurer l’application, puis exécuter et vérifier Native UI, Dynamic Color et Vertical Bars.',
+    de: 'Für eine vorhandene Ionic-App mit Capacitor 9. Die Schritte führen durch Installation von iOS 26/27 und MD3, App-Konfiguration sowie Start und Prüfung von Native UI, Dynamic Color und Vertical Bars.',
   },
   guide: {
     en: 'Guide',

@@ -1,6 +1,6 @@
 ---
 title: '推奨構成に移行する'
-sourceRevision: '0b3b1fd5d4b6c09c3e577c41aeb23c69815275559949b73d7d9a600a914aa5c8'
+sourceRevision: '91359828c39448369138e6f13839f03ca3d630dcf6714881eeec8c4928473841'
 headingAliases:
   '4.-%E5%A4%96%E8%A6%B3%E3%81%AE%E6%96%B9%E9%87%9D%E3%82%92%E4%BF%9D%E3%81%A3%E3%81%A6%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E3%82%92%E6%95%B4%E7%90%86%E3%81%99%E3%82%8B': '3.-%E9%85%8D%E8%89%B2%E3%82%92%E4%BF%9D%E3%81%A3%E3%81%A6%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%92%E6%95%B4%E7%90%86%E3%81%99%E3%82%8B'
 ---
@@ -11,18 +11,21 @@ headingAliases:
 
 ## 1. 使用中のパッケージを確認する
 
-Ionic 9・Capacitor 8 のアプリで、手順2の更新対象となるテーマとプラグインを確認します。Cordova アプリは [Cordova プラグインのガイド](/projects/cordova-native-ui/docs/readme)を参照してください。
+Node.js 24 以降と [Capacitor 9 のアプリ](https://capacitorjs.com/docs/updating/9-0)を使用します。iOS は 16 以上、Android は API 26 以上（compileSdk 37）が必要です。プラグインは `next`、iOS 27 テーマは `beta` から導入します。既存アプリでは旧パッケージと import を置き換えてください。Engine 1.0.11 の peer は Capacitor 8 を指定しているため、npm の厳密な依存解決を使う場合は先に[アプリ側の override](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package)を設定します。
+
+Ionic 9・Capacitor 9 のアプリで、手順2の更新対象となるテーマとプラグインを確認します。Cordova アプリは [Cordova プラグインのガイド](/projects/cordova-native-ui/docs/readme)を参照してください。
 
 ```sh
-npm ls @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm ls @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
 ## 2. 利用するパッケージを更新する
 
-次のコマンドには、手順1で見つかったパッケージだけを含めてください。Foldableは8.xを使い、更新したlockfileも保存します。
+次のコマンドには、手順1で見つかったパッケージだけを含めてください。Foldableは9.xを使い、更新したlockfileも保存します。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@latest   @rdlabo/ionic-theme-md3@latest @rdlabo/capacitor-native-ui@latest   @erkamyaman/capacitor-foldable@8
+npm uninstall @rdlabo/capacitor-native-ui
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 旧iOS 27テーマに内蔵されたNative UIを使っている場合は、[パッケージの移行ガイド](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation)に従ってください。
@@ -56,9 +59,10 @@ src/native-ui.ts で Foldable.getBarPlacement() を検索してください。�
 <!-- prettier-ignore -->
 ```diff:src/native-ui.ts
 @@
- import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+- import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
  import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
  import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
  export async function startLegacyUI(): Promise<void> {

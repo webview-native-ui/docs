@@ -1,6 +1,6 @@
 ---
 title: "Native UI"
-sourceRevision: "38d10d5c47c607c1f1c617622d1d724f41a8e12ceb4e8203955b4cce30f6972d"
+sourceRevision: "ae25871eb1b7abd5bd4bd35d8d356be02b2075238d0f069bd2823c7cfbd1750e"
 ---
 
 # Native UI
@@ -18,14 +18,14 @@ Sie verwenden bereits das iOS-Theme? Folgen Sie [Native UI zum Theme hinzufügen
 Installieren Sie das native Paket als direkte Anwendungsabhängigkeit, damit Capacitor es erkennen kann:
 
 ```bash
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 npx cap sync ios
 ```
 
 Verwenden Sie zuerst die [Standardeinrichtung](setup.md). Theme-Preset, Geräteservice und einziger Startaufruf enthalten Vertical Bars standardmäßig. Das Folgende ist die Runtime-API-Referenz und kein weiterer Startaufruf:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
@@ -33,7 +33,7 @@ const shell = await enableNativeUI();
 `enableNativeUI()` liest auch den wirksamen oberen linken Eckenradius der WebView und wendet ihn auf Seitenübergänge an. Um nur den Übergang zu konfigurieren, ohne native Bedienelemente zu aktivieren, rufen Sie Folgendes auf:
 
 ```ts
-import { configureNativeTransition } from '@rdlabo/capacitor-native-ui';
+import { configureNativeTransition } from '@webview-native-ui/capacitor-plugin';
 
 await configureNativeTransition();
 ```
@@ -59,12 +59,12 @@ Die Snapshot-Vorbereitung verwendet mit Engine 1.0.7 dieselbe Einstellung. Bei s
 | Plugin installiert oder aktualisiert | `npx cap sync ios` ausführen und native App neu erstellen. |
 | SPM oder CocoaPods | Bestehenden Abhängigkeitsmanager behalten; beide werden unterstützt. |
 | Optionale Migration von CocoaPods zu SPM | `npx cap spm-migration-assistant` ausführen und das generierte `CapApp-SPM`-Paket mit dem App-Target in Xcode verknüpfen. |
-| Gewöhnliches natives Glas | Erfordert Xcode 26+, Capacitor 8 und iOS 26+. |
+| Gewöhnliches natives Glas | Erfordert Xcode 26+, Capacitor 9 und iOS 26+. |
 | Web, Android, SSR oder älteres iOS | Web-Implementierung beibehalten. |
 
 Weder Registrierung je Seite noch Komponentenliste, nativer Callback oder Swift-View-Controller sind erforderlich.
 
-Diese Funktion muss ausdrücklich aktiviert werden. Der gewöhnliche Theme-Einstiegspunkt `@rdlabo/ionic-theme-ios27` importiert Capacitor nicht. Native Laufzeiteinstiegspunkte benötigen `@capacitor/core`, auch in Browser-Builds. Capacitor-Sync erkennt und erstellt native Quellen weiterhin, wenn `@rdlabo/capacitor-native-ui` eine direkte Abhängigkeit eines Capacitor-Projekts ist, selbst wenn die Anwendung `enableNativeUI()` nicht aufruft.
+Diese Funktion muss ausdrücklich aktiviert werden. Der gewöhnliche Theme-Einstiegspunkt `@rdlabo/ionic-theme-ios27` importiert Capacitor nicht. Native Laufzeiteinstiegspunkte benötigen `@capacitor/core`, auch in Browser-Builds. Capacitor-Sync erkennt und erstellt native Quellen weiterhin, wenn `@webview-native-ui/capacitor-plugin` eine direkte Abhängigkeit eines Capacitor-Projekts ist, selbst wenn die Anwendung `enableNativeUI()` nicht aufruft.
 
 Die native helle/dunkle Darstellung wird aus dem berechneten Stil jedes Quellelements aufgelöst. Theme-Vererbung, Priorität, laufende Aktualisierungen und gemeinsames Vertical Bars-Verhalten beschreibt [Helle und dunkle Darstellung](appearance.md).
 
@@ -417,7 +417,7 @@ try {
 }
 ```
 
-Verwenden Sie für einen nicht interaktiven Hintergrund unter einem benutzerdefinierten Overlay `shell.suspend({ covered: true })`, um vorbereitete native Bilder wiederzuverwenden. Dies funktioniert mit HTML-Quellen ohne Ionic oder Theme-CSS. Bilder behalten die Abmessungen der nativen Aufnahme und ihren Versatz zum Quell-DOM bei; sie ändern nicht die Größe der Bedienelemente der Anwendung. Nachfolgende Verschiebungen und Skalierungen wendet der Browser gemeinsam mit der Quelle an. Setzen Sie nach dem Schließen des Overlays fort, um die aktive Native UI wiederherzustellen. Im Darstellungspfad werden keine Bilder aufgenommen; bei fehlenden Bildern oder nicht unterstützten nativen Binärdateien bleibt der bestehende Web-Fallback erhalten. App-lokale Compose-Erweiterungen unter Android verwenden denselben Übergang ab API 26, einschließlich durchscheinender Inhalte, die mit ihrem Hintergrund aufgenommen werden; API 24–25 behalten den Web-Fallback für abgedeckte Flächen bei. Verwenden Sie einfaches `suspend()`, sobald Web-Bedienelemente interaktiv bleiben müssen, auch bei der Navigation. Eine einfache Aussetzung hat Vorrang vor einer verschachtelten Aussetzung mit Abdeckung.
+Verwenden Sie für einen nicht interaktiven Hintergrund unter einem benutzerdefinierten Overlay `shell.suspend({ covered: true })`, um vorbereitete native Bilder wiederzuverwenden. Dies funktioniert mit HTML-Quellen ohne Ionic oder Theme-CSS. Bilder behalten die Abmessungen der nativen Aufnahme und ihren Versatz zum Quell-DOM bei; sie ändern nicht die Größe der Bedienelemente der Anwendung. Nachfolgende Verschiebungen und Skalierungen wendet der Browser gemeinsam mit der Quelle an. Setzen Sie nach dem Schließen des Overlays fort, um die aktive Native UI wiederherzustellen. Im Darstellungspfad werden keine Bilder aufgenommen; bei fehlenden Bildern oder nicht unterstützten nativen Binärdateien bleibt der bestehende Web-Fallback erhalten. App-lokale Compose-Erweiterungen unter Android verwenden denselben Übergang ab API 26, einschließlich durchscheinender Inhalte, die mit ihrem Hintergrund aufgenommen werden. Verwenden Sie einfaches `suspend()`, sobald Web-Bedienelemente interaktiv bleiben müssen, auch bei der Navigation. Eine einfache Aussetzung hat Vorrang vor einer verschachtelten Aussetzung mit Abdeckung.
 
 Unterbrechungen können verschachtelt werden, und `resume()` ist idempotent. Die native Projektion wird erst fortgesetzt, wenn sämtliche aktiven Unterbrechungen freigegeben sind. Dabei wird das aktuelle DOM anstelle eines veralteten Snapshots verwendet.
 
@@ -427,7 +427,7 @@ Natives Material und Aussehen der Bedienelemente folgen der laufenden iOS-Versio
 
 Die Unterstützung für iPhone Duo einschließlich eigenständiger Vertical Bars ist ab Version 2.0.0 stabil.
 
-Der eigenständige Vertical-Control-Area-Einstiegspunkt (`@rdlabo/capacitor-native-ui/vertical-bars`) funktioniert mit einem von der Anwendung bereitgestellten Web-Layout. Das Theme-Paket bietet ein [eigenständiges Rail-Stylesheet](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout), `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css`, das ohne vollständiges iOS-27-Erscheinungsbild verwendet werden kann. Rufen Sie für diesen Anwendungsfall `enableNativeUI({ controls: 'verticalOnly' })` auf; seine Standardauswahl zielt auf Bedienelemente im vertikalen Bereich. Apps, die bereits `enableNativeUI()` aufrufen, sollten diese einzelne Runtime behalten, statt beide zu starten. [Gerätelayout und Split Panes](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout) beschreibt die vollständige Einrichtung einschließlich Scharnierhaltung und Split-Pane-Layout für Apps, die diese Shell überhaupt nicht verwenden.
+Der eigenständige Vertical-Control-Area-Einstiegspunkt (`@webview-native-ui/capacitor-plugin/vertical-bars`) funktioniert mit einem von der Anwendung bereitgestellten Web-Layout. Das Theme-Paket bietet ein [eigenständiges Rail-Stylesheet](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout), `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css`, das ohne vollständiges iOS-27-Erscheinungsbild verwendet werden kann. Rufen Sie für diesen Anwendungsfall `enableNativeUI({ controls: 'verticalOnly' })` auf; seine Standardauswahl zielt auf Bedienelemente im vertikalen Bereich. Apps, die bereits `enableNativeUI()` aufrufen, sollten diese einzelne Runtime behalten, statt beide zu starten. [Gerätelayout und Split Panes](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout) beschreibt die vollständige Einrichtung einschließlich Scharnierhaltung und Split-Pane-Layout für Apps, die diese Shell überhaupt nicht verwenden.
 
 Vertical Bars verwendet eine SwiftUI-`TabView` und Werkzeugleiste in der Systemseitenleiste. Ionic bleibt Quelle für Beschriftungen, Symbole, Auswahl-/Deaktivierungszustand und Aktionen. Seitenleistenlayout, nativen Fallback und unterstützte Overlays beschreibt [Vertical Bars](vertical-bars.md).
 

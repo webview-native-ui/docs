@@ -4,17 +4,19 @@ title: Ionic アプリで Native UI をセットアップする
 
 # Ionic アプリで Native UI をセットアップする
 
-この手順はCapacitor 8とiOS 27テーマを使うIonicアプリ向けです。今のテーマを使い続ける場合は[既存テーマへの導入](ionic-vertical-bars.md)を参照してください。
+この手順はCapacitor 9とiOS 27テーマを使うIonicアプリ向けです。今のテーマを使い続ける場合は[既存テーマへの導入](ionic-vertical-bars.md)を参照してください。
 
 パッケージを導入し、テーマを設定して、Native UI を起動します。通常のコントロールと **Vertical Bars はデフォルトで有効**です。ネイティブレールを利用できるかどうかはデバイスが決定します。
+
+`@rdlabo/capacitor-native-ui` を使用中の場合は、[新しい npm パッケージへの移行手順](migration.md#move-to-the-new-npm-package)を参照してください。
 
 ## 1. パッケージをインストールする
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
-Capacitor 8 と iOS プロジェクトを持つ既存の Ionic アプリを使います。標準構成は iOS 27 テーマのプリセットと、Foldable 8.5 以降のバージョン8を使用します。
+Capacitor 9 と iOS プロジェクトを持つ既存の Ionic アプリを使います。標準構成は iOS 27 テーマのプリセットと、Foldable 9.xを使用します。
 
 ## 2. テーマを設定する
 
@@ -48,7 +50,7 @@ const ionicConfig = {
 アプリのシェルがマウントされた後に、デフォルトのランタイムを起動します。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 await enableNativeUI();
 ```
@@ -58,7 +60,7 @@ await enableNativeUI();
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {

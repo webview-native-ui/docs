@@ -21,7 +21,7 @@ Ionic の基本 CSS を維持し、現在のダークモード設定に合うプ
 
 JavaScript ヘルパーはテーマからインポートします。ヘルパーを使う場合は、Web バンドラーで次のモジュールを完全一致で置き換え、テーマと Cordova が同じ Native UI の状態を参照するようにします。
 
-`@rdlabo/capacitor-native-ui/integration` → `@webview-native-ui/cordova-plugin/integration`
+`@webview-native-ui/capacitor-plugin/integration` → `@webview-native-ui/cordova-plugin/integration`
 
 ```ts
 // vite.config.ts

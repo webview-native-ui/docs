@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars-Layout"
-sourceRevision: "916b926c605374fb20a296eb4c8d591f00f9d4857ed9cb8e4e686f61d41d4491"
+sourceRevision: "5e1fe96575ad287d3713e01d244bf89eb7c5f3e495efdcd657453a3ea9c0e43c"
 ---
 
 # Vertical Bars-Layout
@@ -8,7 +8,7 @@ sourceRevision: "916b926c605374fb20a296eb4c8d591f00f9d4857ed9cb8e4e686f61d41d449
 Dieses optionale Theme-Stylesheet übernimmt Web-Abstände und Positionierung um eine vertikale Seitenleiste. Es lässt sich mit Ihrem bestehenden Theme verwenden, ohne die vollständige iOS-27-Darstellung zu laden. Natives Rendering und Zustandssynchronisierung stellt separat [Capacitor Native UI](/capacitor-native-ui/docs/vertical-bars) bereit.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
 ```scss
@@ -49,7 +49,7 @@ Ermitteln Sie die Gerätewerte in der vorhandenen initialen Layoutbehandlung und
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const metrics = await resolveVerticalBarsLayout(Foldable);
@@ -108,7 +108,7 @@ Die Standardbefehle zur Einrichtung von Theme und Native UI installieren Foldabl
 npx cap sync
 ```
 
-Verwenden Sie für die iOS-27.1-APIs des iPhone Duo Capacitor 8.5 oder neuer und Xcode 27.1 oder neuer. Foldable liefert in der Standardeinrichtung Position und Faltstellung. Für die Browsersimulation lässt sich sein Abonnement vorübergehend durch feste Layoutwerte ersetzen. Importieren Sie `ionic-tabs.css` des Plugins nicht zusammen mit der Seitenleistenprojektion dieses Pakets; beide würden dieselben Tabs verschieben.
+Verwenden Sie für die iOS-27.1-APIs des iPhone Duo Capacitor 9 oder neuer und Xcode 27.1 oder neuer. Foldable liefert in der Standardeinrichtung Position und Faltstellung. Für die Browsersimulation lässt sich sein Abonnement vorübergehend durch feste Layoutwerte ersetzen. Importieren Sie `ionic-tabs.css` des Plugins nicht zusammen mit der Seitenleistenprojektion dieses Pakets; beide würden dieselben Tabs verschieben.
 
 Übergeben Sie den Gerätezustand nach dem Einbinden von `ion-app` an `applyFoldStateClasses`. Die Anwendung verwaltet Abonnements und deren Bereinigung. Für das von der Scharnierstellung gesteuerte Layout ist keine Projektionslaufzeit erforderlich.
 

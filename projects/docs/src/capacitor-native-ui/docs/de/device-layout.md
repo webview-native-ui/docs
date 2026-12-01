@@ -1,6 +1,6 @@
 ---
 title: "Anwendungsstart und Gerätelayout"
-sourceRevision: "0daef9b9b205c8ca6d5eb604459f7f856fa549d2659b03adc687ba15d0f7bd29"
+sourceRevision: "e50c0aea133a453d987b3f94707d605d5be993556193101f1c17bdc0a8ac08a9"
 ---
 
 # Anwendungsstart und Gerätelayout
@@ -13,7 +13,7 @@ Abonnieren Sie nach dem Rendern von `ion-app` zuerst `layoutChange` und lesen Si
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {
@@ -25,7 +25,7 @@ void Foldable.addListener('layoutChange', () => void updateLayout().catch(consol
   .catch(console.error);
 ```
 
-Verwenden Sie Foldable ab 8.5 innerhalb von Version 8. Der Resolver liefert `edge`, `inset` und `toolbarTop` in CSS-Pixeln des Viewports. Das Theme wendet die Werte auf das Web-Layout an; ein null-Rand stellt das normale Layout wieder her. Native UI übernimmt die Projektion der Steuerelemente separat.
+Verwenden Sie Foldable 9.x. Der Resolver liefert `edge`, `inset` und `toolbarTop` in CSS-Pixeln des Viewports. Das Theme wendet die Werte auf das Web-Layout an; ein null-Rand stellt das normale Layout wieder her. Native UI übernimmt die Projektion der Steuerelemente separat.
 
 ## Angular-Bootstrap
 
@@ -33,7 +33,7 @@ Starten Sie Native UI in `src/main.ts` nach dem Angular-Bootstrap:
 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
 
@@ -51,7 +51,7 @@ Platzieren Sie den obigen Layoutcode im vorhandenen `afterNextRender`-Callback d
 Starten Sie Native UI einmal nach dem Rendern der App-Shell und verbinden Sie den obigen Layoutcode:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 void enableNativeUI().catch(console.error);
 ```

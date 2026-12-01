@@ -1,6 +1,6 @@
 ---
 title: "Superpositions Ionic"
-sourceRevision: "66f553b125b64f13775438f6547593ceafc32bb6d3487cc6a9647e8251db1378"
+sourceRevision: "41d31027302afd3d1102af693adae6b78d3f7c94305b4881ef48262167959213"
 ---
 # Couvrir l’interface native avec les superpositions Ionic
 
@@ -22,7 +22,7 @@ import { enableSupportIonicOverlays } from '@webview-native-ui/engine/ionic';
 enableSupportIonicOverlays();
 ```
 
-Les mainteneurs de plugins peuvent inclure cet extrait dans les instructions de configuration de l’application ou l’appeler dans un initialiseur JS existant. `@rdlabo/capacitor-native-ui` appelle déjà le même initialiseur en interne ; ses utilisateurs n’ont aucun appel supplémentaire à ajouter. Les applications sans Ionic l’omettent. L’enregistrement natif seul n’installe pas les écouteurs d’événements Ionic.
+Les mainteneurs de plugins peuvent inclure cet extrait dans les instructions de configuration de l’application ou l’appeler dans un initialiseur JS existant. `@webview-native-ui/capacitor-plugin` appelle déjà le même initialiseur en interne ; ses utilisateurs n’ont aucun appel supplémentaire à ajouter. Les applications sans Ionic l’omettent. L’enregistrement natif seul n’installe pas les écouteurs d’événements Ionic.
 
 ## Couverture et durée de vie
 
@@ -32,7 +32,7 @@ Par défaut, il couvre les événements de cycle de vie de Modal, Popover, Alert
 
 Ici, Alert désigne le composant Ionic `ion-alert`. Cet adaptateur n’intercepte pas `window.alert()`, ne détecte pas automatiquement le `<dialog>` HTML et n’observe pas les boîtes de dialogue natives. Les superpositions Web personnalisées peuvent fournir des événements de cycle de vie via `additional`, ci-dessous.
 
-Un popover affiché dans une fenêtre native diffère d’un popover rendu dans la WebView : son emplacement réservé dans le DOM ne doit pas être traité comme une superposition Web couvrante. Le plugin `@rdlabo/capacitor-native-ui` signale au moniteur cette prise en charge native de la présentation. Si sa présentation native échoue, il libère cette propriété et le moniteur reprend la couverture Web habituelle. Cette exception repose sur une intégration explicite ; elle n’est pas déduite du seul DOM du popover.
+Un popover affiché dans une fenêtre native diffère d’un popover rendu dans la WebView : son emplacement réservé dans le DOM ne doit pas être traité comme une superposition Web couvrante. Le plugin `@webview-native-ui/capacitor-plugin` signale au moniteur cette prise en charge native de la présentation. Si sa présentation native échoue, il libère cette propriété et le moniteur reprend la couverture Web habituelle. Cette exception repose sur une intégration explicite ; elle n’est pas déduite du seul DOM du popover.
 
 ## Personnaliser les mises en page inhabituelles
 

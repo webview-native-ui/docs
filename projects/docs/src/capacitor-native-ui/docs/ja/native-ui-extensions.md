@@ -2,7 +2,6 @@
 title: アプリ内の Native UI 拡張（実験的）
 ---
 
-# アプリ内の Native UI 拡張（実験的）
 
 > **実験的:** 拡張 API、ネイティブ登録インターフェース、動作は今後のリリースで変更される場合があります。`element` と `tab-accessory` 配置を含む SwiftUI と Kotlin/Compose の両方に適用されます。
 
@@ -12,25 +11,25 @@ title: アプリ内の Native UI 拡張（実験的）
 
 ## 始める前に
 
-既存の Capacitor 8 アプリで、未導入ならプラグインをインストールします。
+既存の Capacitor 9 アプリで、未導入ならプラグインをインストールします。
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 対応するネイティブプラットフォームを選びます。
 
-- **Android:** Capacitor Android プロジェクトと API 24 以降のデバイス・エミュレーターを使います。手順 1、[Kotlin/Compose の登録](#2b-register-compose-content-on-android)、手順 3–4 に進みます。iOS プロジェクト、Xcode、Ionic、テーマパッケージは不要です。
+- **Android:** Capacitor Android プロジェクトと API 26 以降のデバイス・エミュレーターを使います。手順 1、[Kotlin/Compose の登録](#2b-register-compose-content-on-android)、手順 3–4 に進みます。iOS プロジェクト、Xcode、Ionic、テーマパッケージは不要です。
 - **iOS:** Capacitor iOS プロジェクト、Xcode 26 以降、iOS 26 以降のデバイス・シミュレーターを使います。手順 1、[SwiftUI の登録](#2a-register-a-swiftui-view-on-ios)、手順 3–4 に進みます。標準コントロールも投影する場合は [Ionic 設定](setup.md)または [HTML 設定](framework-independent.md)に従ってください。
 - **両方:** 手順 1 の DOM リーダーを共有し、各プラットフォームで同じ名前にネイティブコンテンツを登録します。
 
-以下の TypeScript 例は Ionic エントリーを使います。Ionic を使わない場合は `defineNativeUI` と `enableNativeUI` の両方を `@rdlabo/capacitor-native-ui/core` からインポートします。
+以下の TypeScript 例は Ionic エントリーを使います。Ionic を使わない場合は `defineNativeUI` と `enableNativeUI` の両方を `@webview-native-ui/capacitor-plugin/core` からインポートします。
 
 ## 1. DOM リーダーを定義する
 
 ```ts
 // src/native-ui/counter.ts
-import { defineNativeUI } from '@rdlabo/capacitor-native-ui';
+import { defineNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 export const counter = defineNativeUI({
   name: 'app.counter',
@@ -70,7 +69,7 @@ Shell が DOM 変更を監視し、新しい props をネイティブへ送信�
 
 CocoaPods プロジェクトでは、まず [Engine の Podfile 設定](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/setup#4-build-sync-and-run)を完了してください。SwiftPM は Engine を自動で解決します。
 
-プラグインの導入後に `npx cap sync ios` を実行し、アプリの Xcode ターゲットに Swift ファイルを追加します。`@rdlabo/capacitor-native-ui` が提供する `NativeUIPlugin` モジュールをインポートします。既存の SPM または CocoaPods 連携は維持してください。
+プラグインの導入後に `npx cap sync ios` を実行し、アプリの Xcode ターゲットに Swift ファイルを追加します。`@webview-native-ui/capacitor-plugin` が提供する `NativeUIPlugin` モジュールをインポートします。既存の SPM または CocoaPods 連携は維持してください。
 
 ```swift
 import SwiftUI
@@ -118,16 +117,13 @@ JavaScript が Shell を有効にする前に、`application(_:didFinishLaunchin
 
 Android は **element 拡張のみ**に対応します。明示的に指定したボタンを含め、標準の Ionic・HTML コントロールは Web に残ります。ネイティブ Vertical Bars と `tab-accessory` は iOS の機能です。Android では Web サイドレールと element 拡張を併用できます。同じ DOM リーダー、props、操作対象、`markForCheck()` が両方で使えます。
 
-導入後に `npx cap sync android` を実行し、Android アプリで Kotlin を使います。ルートの `build.gradle` の `buildscript.dependencies` に Kotlin と Compose コンパイラープラグインを追加し、アプリと同じ Kotlin バージョンを使います（プラグインの既定値は `2.2.20`）。未定義ならルートの `buildscript` に `ext.kotlin_version = '2.2.20'` を定義します。
+実行するコマンド `npx cap sync android`. Android の同期後、ルートのビルドファイルに Compose コンパイラーを追加します。Capacitor 9 の AGP 9.4.1 は Kotlin 2.2.10 を内蔵しています。
 
 ```groovy
-classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
+classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10"
 ```
 
-`app/build.gradle` で `kotlin-android` と `org.jetbrains.kotlin.plugin.compose` を適用し、`android { buildFeatures { compose true } }` を有効にします。Native UI の依存関係は Compose UI と Foundation を公開します。Material を使う拡張では依存関係を追加してください。
-
-JavaScript が Shell を有効にする前に、メインスレッドの `Application.onCreate()` から一度登録します。`AndroidManifest.xml` の `<application>` に `android:name=".App"` を設定した `Application` サブクラスを使用し、Activity の再生成ごとの登録は避けてください。
+`app/build.gradle` で `org.jetbrains.kotlin.plugin.compose` を適用し、`android { buildFeatures { compose = true } }` を設定します。Native UI は Compose UI と Foundation を提供します。Material を使う場合は依存に追加してください。
 
 ```kotlin
 import android.app.Application
@@ -197,7 +193,7 @@ Shell はソース DOM の矩形から Compose ホストの位置とサイズを
 ## 3. ローカル定義で有効にする
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { counter } from './native-ui/counter';
 
 const shell = await enableNativeUI({ ionic: { auto: false }, extensions: [counter] });

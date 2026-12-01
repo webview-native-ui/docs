@@ -1,6 +1,6 @@
 ---
 title: "Ajouter Native UI à votre thème"
-sourceRevision: "c96f45ac9a6826b673cdac04e1df2b27f0ee77fa8f41e403da57047a28d10da1"
+sourceRevision: "8b348aea5ad212e2fb90e51c3eee79c8c7ba4c712e5f49dafdbf047f9b0c741e"
 ---
 
 # Ajouter Native UI à votre thème
@@ -15,26 +15,26 @@ Consultez le [fonctionnement de la projection](../../capacitor-native-ui/docs/na
 
 ## 1. Installer le plugin natif
 
-Ce guide suppose une application Capacitor 8 avec un projet iOS. Pour Cordova, suivez la [configuration Cordova](cordova.md) distincte. Le thème Web seul peut être utilisé sans Capacitor ; l’ajout de contrôles iOS natifs nécessite d’abord la création de ce projet natif. Consultez les [prérequis de Native UI](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#requirements) pour les versions d’Ionic, d’iOS et de Xcode prises en charge.
+Ce guide suppose une application Capacitor 9 avec un projet iOS. Pour Cordova, suivez la [configuration Cordova](cordova.md) distincte. Le thème Web seul peut être utilisé sans Capacitor ; l’ajout de contrôles iOS natifs nécessite d’abord la création de ce projet natif. Consultez les [prérequis de Native UI](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#requirements) pour les versions d’Ionic, d’iOS et de Xcode prises en charge.
 
 Le thème et Native UI sont versionnés indépendamment. Installez une version de Native UI compatible avec la dépendance pair déclarée par le thème, ainsi que Foldable comme dépendance distincte de l’application :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 La découverte standard des plugins Capacitor nécessite une dépendance directe ; la copie installée uniquement par le thème n’enregistre pas le plugin natif.
 
-Conservez la feuille de style de la [configuration du thème](setup.md), qui comprend la disposition Vertical Bars. Utilisez Foldable 8.5 ou ultérieur dans la version majeure 8.
+Conservez la feuille de style de la [configuration du thème](setup.md), qui comprend la disposition Vertical Bars. Utilisez Foldable 9.x.
 
 ## 2. Activer les contrôles natifs
 
 Exécutez ce code une fois après le rendu de `ion-app`. Les contrôles ordinaires et Vertical Bars sont activés par défaut. Abonnez-vous aux changements avant d’appliquer la disposition initiale :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 await enableNativeUI();

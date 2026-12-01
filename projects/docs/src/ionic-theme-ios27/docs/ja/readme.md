@@ -48,14 +48,14 @@ Cordovaでも、まずIonicの初期化に `ios27ThemeConfig` を渡し、その
 
 ## リポジトリの責務
 
-Capacitor プラグインは [webview-native-ui/capacitor-plugin](https://github.com/webview-native-ui/capacitor-plugin) で保守します。このリポジトリはテーマ、統合デモ、ブラウザー撮影とシミュレーター連携テストを管理します。デモは npm の `@rdlabo/capacitor-native-ui` を使用し、テーマのリリースでプラグインの公開や版の変更は行いません。
+Capacitor プラグインは [webview-native-ui/capacitor-plugin](https://github.com/webview-native-ui/capacitor-plugin) で保守します。このリポジトリはテーマ、統合デモ、ブラウザー撮影とシミュレーター連携テストを管理します。デモは npm の `@webview-native-ui/capacitor-plugin` を使用し、テーマのリリースでプラグインの公開や版の変更は行いません。
 
 iOS テーマを使うアプリは、テーマを別途インストールします。手順は [Cordova のテーマ設定](cordova.md)を参照してください。
 
 未公開のプラグインアーカイブを実際のデモで検証する場合:
 
 ```sh
-npm run test:native-candidate -- /absolute/path/rdlabo-capacitor-native-ui-VERSION.tgz --e2e
+npm run test:native-candidate -- /absolute/path/webview-native-ui-capacitor-plugin-VERSION.tgz --e2e
 ```
 
 隔離した一時チェックアウトを作成し、既存の manifest と lockfile は変更しません。`--e2e` と一緒に `--shard=1/2` を渡すと Playwright の1シャードを実行します。全体を検証するには全シャードを実行してください。各シャードでパッケージ検証、unit test、本番ビルドを維持します。`--simulator=UDID` は Native UI・検索・edge のシミュレーター検証を追加します。診断情報と一時デモは表示された場所に残ります。プラグイン単体とネイティブライブラリのテストはプラグイン側で管理し、その CI は候補をこのリポジトリの main と組み合わせて検証します。

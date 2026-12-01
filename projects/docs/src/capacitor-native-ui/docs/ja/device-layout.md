@@ -12,7 +12,7 @@ title: "アプリの起動とデバイス配置"
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {
@@ -24,7 +24,7 @@ void Foldable.addListener('layoutChange', () => void updateLayout().catch(consol
   .catch(console.error);
 ```
 
-Foldable 8.5 以降のバージョン8を使います。リゾルバーは `edge`、`inset`、`toolbarTop` をビューポートの CSS ピクセルで返します。テーマが Web レイアウトへ適用し、edge が null の場合は通常配置に戻します。Native UI は別途コントロールの投影を担当します。
+Foldable 9.xを使います。リゾルバーは `edge`、`inset`、`toolbarTop` をビューポートの CSS ピクセルで返します。テーマが Web レイアウトへ適用し、edge が null の場合は通常配置に戻します。Native UI は別途コントロールの投影を担当します。
 
 ## Angular bootstrap
 
@@ -32,7 +32,7 @@ Foldable 8.5 以降のバージョン8を使います。リゾルバーは `edge
 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
 
@@ -50,7 +50,7 @@ void bootstrapApplication(AppComponent, appConfig)
 アプリのシェル描画後に Native UI を一度起動し、上の配置コードを接続します。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 void enableNativeUI().catch(console.error);
 ```

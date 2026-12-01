@@ -1,6 +1,6 @@
 ---
 title: "Configuration Cordova"
-sourceRevision: "07b45f9b135f41690d411c8e630f95c0d7be1090936d7401b69a22fa33298403"
+sourceRevision: "e7aabfaf7b837e6447b5d855aec2e5d20925765b53ffcea082e5cd15fad74f23"
 ---
 
 Installez le thème dans le projet Web après avoir suivi [la configuration Cordova](/cordova-native-ui/docs/readme).
@@ -21,7 +21,7 @@ Passez `ios27ThemeConfig` à l’initialisation Ionic existante pour activer les
 
 Si vous utilisez les helpers JavaScript, importez-les depuis le thème. Dans le bundler Web, associez le nom de module exact
 
-`@rdlabo/capacitor-native-ui/integration` → `@webview-native-ui/cordova-plugin/integration`
+`@webview-native-ui/capacitor-plugin/integration` → `@webview-native-ui/cordova-plugin/integration`
 
 ```ts
 // vite.config.ts

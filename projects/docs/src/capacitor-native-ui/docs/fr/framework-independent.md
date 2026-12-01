@@ -1,13 +1,13 @@
 ---
 title: "Native UI sans Ionic"
-sourceRevision: "b18ea16763d835d0b0594e139d42a0f54653075fcd62a817180bbd6d4dd80221"
+sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928a"
 ---
 
 # Native UI sans Ionic
 
 Ajoutez des boutons natifs à une application Web existante sans Ionic ni CSS du thème. Conservez libellés, état et gestionnaires de clic sur des éléments HTML ordinaires. Les boutons standard n’exigent aucun enregistrement Swift personnalisé.
 
-Utilisez une application Capacitor 8 avec un projet iOS, Xcode 26+ et un appareil ou simulateur iOS 26+. Les navigateurs et Android conservent les contrôles Web. Pour du contenu Android natif personnalisé, utilisez les [extensions Kotlin/Compose](native-ui-extensions.md#2b-register-compose-content-on-android).
+Utilisez une application Capacitor 9 avec un projet iOS, Xcode 26+ et un appareil ou simulateur iOS 26+. Les navigateurs et Android conservent les contrôles Web. Pour du contenu Android natif personnalisé, utilisez les [extensions Kotlin/Compose](native-ui-extensions.md#2b-register-compose-content-on-android).
 
 Commencez par le [fonctionnement de la projection](../README.md#how-projection-works) : l’élément HTML reste la source tandis que les contrôles natifs ou mandataires Web assurent sa présentation.
 
@@ -22,10 +22,10 @@ Pour Vertical Bars dans une application utilisant `ion-tabs`, `ion-toolbar` ou d
 Conservez votre installation Capacitor existante et ajoutez Native UI et Foldable ensemble :
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-Le point d’entrée `/core` nécessite `@capacitor/core`, sans dépendance Ionic. Pour une application actuellement limitée au navigateur, configurez son projet Capacitor 8 iOS avant d’exécuter des contrôles natifs.
+Le point d’entrée `/core` nécessite `@capacitor/core`, sans dépendance Ionic. Pour une application actuellement limitée au navigateur, configurez son projet Capacitor 9 iOS avant d’exécuter des contrôles natifs.
 
 ## 2. Marquer les contrôles sources
 
@@ -63,7 +63,7 @@ Les actions natives et mandataires Web cliquent sur l’élément original. Un `
 ## 3. Démarrer après le montage des contrôles
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
 
 const shell = await enableNativeUI({
   root: document.querySelector<HTMLElement>('#app')!,
@@ -80,7 +80,7 @@ Réutilisez le runtime de l’étape 3 **sans `verticalBars.placement`**. Native
 
 Suivez l’[intégration Foldable](vertical-bars.md#with-application-owned-css-or-without-ionic) :
 
-1. Utilisez Foldable 8.5 ou ultérieur dans la version majeure 8. Au démarrage de l’application, abonnez-vous à `layoutChange` **avant** la lecture initiale et résolvez chaque rapport avec `resolveVerticalBarsLayout(Foldable)` depuis `@rdlabo/capacitor-native-ui/integration`.
+1. Utilisez Foldable 9.x. Au démarrage de l’application, abonnez-vous à `layoutChange` **avant** la lecture initiale et résolvez chaque rapport avec `resolveVerticalBarsLayout(Foldable)` depuis `@webview-native-ui/capacitor-plugin/integration`.
 2. Appliquez les valeurs `edge`, `inset` **et `toolbarTop`** du résolveur via l’état de disposition et le CSS existants de l’application. Réservez le retrait du côté logique signalé et placez la barre d’outils du rail à l’origine signalée. Préservez vos propres valeurs par défaut pour les champs non définis ; n’inventez pas de dimensions d’appareil. Un changement d’écran peut modifier `toolbarTop` sans modifier le bord ou le retrait, d’où l’utilisation de `layoutChange` pour la connexion standard.
 3. Lorsque le bord est nul ou indisponible, rétablissez l’espacement ordinaire et appelez `shell.disableVerticalControlArea()` ; lorsqu’un bord revient, appelez `shell.enableVerticalControlArea()`. Sérialisez ces modifications avec les mises à jour de disposition de l’application.
 
@@ -115,7 +115,7 @@ Uniquement si votre application démonte ou remplace cette racine, conservez le 
 Pour prévisualiser la disposition uniquement dans le navigateur, utilisez temporairement ce rail Web fixe à la place de l’appel de l’étape 3 et de l’abonnement à l’appareil. Ne recopiez pas ce placement fixe dans la configuration standard de l’appareil. Appelez une seule fois après montage de la racine source et de l’hôte, puis `await shell.destroy()` à la destruction de leur propriétaire :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
 
 const shell = await enableNativeUI({
   root: document.querySelector<HTMLElement>('#app')!,

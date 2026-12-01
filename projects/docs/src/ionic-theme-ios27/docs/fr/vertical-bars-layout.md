@@ -1,6 +1,6 @@
 ---
 title: "Disposition Vertical Bars"
-sourceRevision: "916b926c605374fb20a296eb4c8d591f00f9d4857ed9cb8e4e686f61d41d4491"
+sourceRevision: "5e1fe96575ad287d3713e01d244bf89eb7c5f3e495efdcd657453a3ea9c0e43c"
 ---
 
 # Disposition Vertical Bars
@@ -8,7 +8,7 @@ sourceRevision: "916b926c605374fb20a296eb4c8d591f00f9d4857ed9cb8e4e686f61d41d449
 Cette feuille de style facultative du thème gère l’espacement et le positionnement Web autour d’un rail vertical. Elle peut accompagner votre thème existant sans charger toute l’apparence iOS 27. Le rendu natif et la synchronisation d’état sont fournis séparément par [Capacitor Native UI](/capacitor-native-ui/docs/vertical-bars).
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
 ```scss
@@ -49,7 +49,7 @@ Résolvez les dimensions de l’appareil dans le traitement initial de dispositi
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const metrics = await resolveVerticalBarsLayout(Foldable);
@@ -108,7 +108,7 @@ Les commandes standard d’installation du thème et de Native UI installent Fol
 npx cap sync
 ```
 
-Utilisez Capacitor 8.5 ou ultérieur et Xcode 27.1 ou ultérieur pour les API iOS 27.1 d’iPhone Duo. Foldable fournit placement et posture dans la configuration standard. La simulation dans le navigateur peut remplacer temporairement son abonnement par des valeurs fixes. N’importez pas `ionic-tabs.css` du plugin avec la projection de rail de ce package : les deux repositionneraient les mêmes onglets.
+Utilisez Capacitor 9 ou ultérieur et Xcode 27.1 ou ultérieur pour les API iOS 27.1 d’iPhone Duo. Foldable fournit placement et posture dans la configuration standard. La simulation dans le navigateur peut remplacer temporairement son abonnement par des valeurs fixes. N’importez pas `ionic-tabs.css` du plugin avec la projection de rail de ce package : les deux repositionneraient les mêmes onglets.
 
 Une fois `ion-app` monté, transmettez l’état de l’appareil à `applyFoldStateClasses`. L’application gère les abonnements et leur nettoyage. Aucun environnement de projection n’est nécessaire pour une disposition pilotée par la posture.
 

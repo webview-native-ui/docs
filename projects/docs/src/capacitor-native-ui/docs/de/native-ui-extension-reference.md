@@ -1,5 +1,5 @@
 ---
-sourceRevision: "b777edf9c4ac73b09bcfd66a3f8feb0bcef8e817ed5f08927f0a6ccbd90693a5"
+sourceRevision: "6efdee7ba4ee270fa37f45cd27aac4bb4bb23441a30bf7a694e8b5e0cbbf54c7"
 title: Referenz für Native-UI-Erweiterungen
 ---
 
@@ -46,7 +46,7 @@ Dies verwendet WebKits interne Overflow-View-Hierarchie ohne private Klassenname
 
 | `placement` | Verhalten |
 | --- | --- |
-| Ausgelassen oder `'element'` | Hostet native Inhalte im Web-Rahmen des Quellelements unter iOS 26+ oder Android API 24+. |
+| Ausgelassen oder `'element'` | Hostet native Inhalte im Web-Rahmen des Quellelements unter iOS 26+ oder Android API 26+. |
 | `'tab-accessory'` | Fügt die View dem SwiftUI-System-Tab-Zubehör einer projizierten Tab-Leiste unter iOS 26.1+ hinzu. |
 
 Erweiterungen sind von `controls` und `ionic.auto` unabhängig, auch mit `enableVerticalControlArea()`. Die Anwendung steuert ihre Darstellung: Geben Sie im Reader `null` zurück, wenn eine Quelle im Web bleiben soll, und rufen Sie bei Änderung dieser Bedingung `markForCheck()` auf. Zubehör benötigt weiterhin seinen unterstützten nativen Tab-Host.

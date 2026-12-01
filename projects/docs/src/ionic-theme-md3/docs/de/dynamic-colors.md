@@ -1,6 +1,6 @@
 ---
 title: Android Dynamic Color
-sourceRevision: "af8ad1eca1896f582ca5e4e5603a156d18031e7e17da39628701bef9270b699f"
+sourceRevision: "673b964a9b140c6feb69bcddda8f9cbb4174ec888563fb91ebd93ba735383345"
 ---
 
 # Android Dynamic Color
@@ -9,7 +9,7 @@ sourceRevision: "af8ad1eca1896f582ca5e4e5603a156d18031e7e17da39628701bef9270b699
 
 Dynamische Farben werden unterstützt und optional aktiviert. Android 12 und neuer liefern helle und dunkle Material-Farbschemata; dieses Paket konvertiert deren Rollen mit den Algorithmen des Ionic-Docs-Farbgenerators. Ältere Android-Versionen, iOS und Web verwenden die vorhandene Ionic-Palette und die Standardfarben der Komponenten. Siehe [Farbsystem](color-system.md): Ionic-Paletten allein reichen aus; native Material-Rollen verfeinern lediglich optionale CSS-Tokens.
 
-Importieren Sie die APIs `getDynamicColorScheme` und `addDynamicColorListener` aus dem Root-Einstiegspunkt von `@rdlabo/capacitor-native-ui`. Die Native UI-Projektion muss nicht aktiviert werden. Der Konvertierungshelfer des Themes bleibt unter `@rdlabo/ionic-theme-md3/dynamic-colors` verfügbar.
+Importieren Sie die APIs `getDynamicColorScheme` und `addDynamicColorListener` aus dem Root-Einstiegspunkt von `@webview-native-ui/capacitor-plugin`. Die Native UI-Projektion muss nicht aktiviert werden. Der Konvertierungshelfer des Themes bleibt unter `@rdlabo/ionic-theme-md3/dynamic-colors` verfügbar.
 
 ## Beispiel für Gerätefarben
 
@@ -22,7 +22,7 @@ Pixel 8a mit Android 17 und aktivierten optionalen Material You-Farben. Das Stan
 Installieren Sie das Theme und den nativen Anbieter in Ihrer Capacitor-Anwendung:
 
 ```sh
-npm install @rdlabo/ionic-theme-md3 @rdlabo/capacitor-native-ui
+npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@next
 npx cap sync android
 npx cap run android
 ```
@@ -38,7 +38,7 @@ Befolgen Sie die [Theme-Installation](../README.md) für die Reihenfolge der Ion
 Für Ionic Angular ist `@ionic/angular/css/palettes/dark.class.css` gleichwertig. Initialisieren Sie einmal beim Anwendungsstart im Browser, nachdem das DOM existiert. Dieser Helfer schreibt in ein Dokument und darf nicht während des Server-Renderings ausgeführt werden.
 
 ```ts
-import { getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
+import { getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 
 const theme = await enableDynamicColors({

@@ -1,9 +1,8 @@
 ---
 title: "App-lokale Native UI-Erweiterungen (experimentell)"
-sourceRevision: "8ed9efef934cec6179f6b54595742d650160dbcd0ffb482707d6b4b295f0b010"
+sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
 ---
 
-# App-lokale Native UI-Erweiterungen (experimentell)
 
 > **Experimentell:** Erweiterungs-API, native Registrierungsschnittstellen und Verhalten können sich in zukünftigen Releases ändern. Dies gilt für SwiftUI- und Kotlin-/Compose-Erweiterungen einschließlich der Positionen `element` und `tab-accessory`.
 
@@ -13,25 +12,25 @@ Erweiterungen verwenden dasselbe [Projektionsmodell](../README.md#how-projection
 
 ## Vorbereitungen
 
-Beginnen Sie mit einer bestehenden Capacitor-8-App und installieren Sie das Plugin, falls noch nicht geschehen:
+Beginnen Sie mit einer bestehenden Capacitor-9-App und installieren Sie das Plugin, falls noch nicht geschehen:
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Wählen Sie die zu unterstützende native Plattform:
 
-- **Android:** Verwenden Sie Ihr Capacitor-Android-Projekt und ein Gerät oder einen Emulator mit API 24+. Folgen Sie Schritt 1, der [Kotlin-/Compose-Registrierung](#2b-register-compose-content-on-android) und den Schritten 3–4. iOS-Projekt, Xcode, Ionic und Theme-Paket sind nicht erforderlich.
+- **Android:** Verwenden Sie Ihr Capacitor-Android-Projekt und ein Gerät oder einen Emulator mit API 26+. Folgen Sie Schritt 1, der [Kotlin-/Compose-Registrierung](#2b-register-compose-content-on-android) und den Schritten 3–4. iOS-Projekt, Xcode, Ionic und Theme-Paket sind nicht erforderlich.
 - **iOS:** Verwenden Sie Ihr Capacitor-iOS-Projekt, Xcode 26+ und ein iOS-26+-Gerät oder einen Simulator. Folgen Sie Schritt 1, der [SwiftUI-Registrierung](#2a-register-a-swiftui-view-on-ios) und den Schritten 3–4. Für zusätzliche Standardbedienelemente folgen Sie [Ionic-Einrichtung](setup.md) oder [HTML-Einrichtung](framework-independent.md).
 - **Beide:** Verwenden Sie den DOM-Reader aus Schritt 1 gemeinsam und registrieren Sie auf jeder Plattform native Inhalte unter demselben Namen.
 
-Die folgenden TypeScript-Beispiele verwenden den Ionic-Einstiegspunkt. Importieren Sie ohne Ionic sowohl `defineNativeUI` als auch `enableNativeUI` aus `@rdlabo/capacitor-native-ui/core`.
+Die folgenden TypeScript-Beispiele verwenden den Ionic-Einstiegspunkt. Importieren Sie ohne Ionic sowohl `defineNativeUI` als auch `enableNativeUI` aus `@webview-native-ui/capacitor-plugin/core`.
 
 ## 1. Einen DOM-Reader definieren
 
 ```ts
 // src/native-ui/counter.ts
-import { defineNativeUI } from '@rdlabo/capacitor-native-ui';
+import { defineNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 export const counter = defineNativeUI({
   name: 'app.counter',
@@ -71,7 +70,7 @@ Die Shell beobachtet DOM-Änderungen und sendet neue Props an den nativen Inhalt
 
 Führen Sie bei CocoaPods-Projekten zunächst die [Engine-Podfile-Einrichtung](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/setup#4-build-sync-and-run) durch. SwiftPM löst Engine automatisch auf.
 
-Führen Sie nach der Plugin-Installation `npx cap sync ios` aus und fügen Sie eine Swift-Datei zum Xcode-Target der Anwendung hinzu. Importieren Sie `NativeUIPlugin`, das von `@rdlabo/capacitor-native-ui` bereitgestellte Modul. Behalten Sie Ihre bestehende SPM- oder CocoaPods-Integration.
+Führen Sie nach der Plugin-Installation `npx cap sync ios` aus und fügen Sie eine Swift-Datei zum Xcode-Target der Anwendung hinzu. Importieren Sie `NativeUIPlugin`, das von `@webview-native-ui/capacitor-plugin` bereitgestellte Modul. Behalten Sie Ihre bestehende SPM- oder CocoaPods-Integration.
 
 ```swift
 import SwiftUI
@@ -119,16 +118,13 @@ Rufen Sie `registerAppNativeUI()` einmal aus `application(_:didFinishLaunchingWi
 
 Android unterstützt **nur Elementerweiterungen**. Standard-Ionic- und HTML-Bedienelemente bleiben im Web, einschließlich explizit markierter Schaltflächen. Native Vertical Bars und `tab-accessory` sind iOS-Funktionen; Android kann eine Web-Seitenleiste mit Elementerweiterungen kombinieren. Derselbe DOM-Reader, Props, Aktionsziele und `markForCheck()` funktionieren auf beiden Plattformen.
 
-Führen Sie nach der Plugin-Installation `npx cap sync android` aus. Verwenden Sie Kotlin in Ihrer Android-App. Ergänzen Sie im Stamm-`build.gradle` die Kotlin- und Compose-Compiler-Plugins unter `buildscript.dependencies`, mit derselben Kotlin-Version wie die App (Plugin-Standard: `2.2.20`). Definieren Sie im Stamm-`buildscript` `ext.kotlin_version = '2.2.20'`, falls noch nicht vorhanden:
+Führen Sie folgenden Befehl aus `npx cap sync android`. Ergänzen Sie nach der Android-Synchronisierung den Compose-Compiler in der Build-Datei des Stammprojekts. Capacitor 9 verwendet AGP 9.4.1 mit integriertem Kotlin 2.2.10.
 
 ```groovy
-classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
+classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10"
 ```
 
-Wenden Sie in `app/build.gradle` `kotlin-android` und `org.jetbrains.kotlin.plugin.compose` an und aktivieren Sie `android { buildFeatures { compose true } }`. Die Native UI-Abhängigkeit stellt Compose UI und Foundation bereit; ergänzen Sie Material-Abhängigkeiten selbst, wenn Ihre Erweiterung sie verwendet.
-
-Registrieren Sie einmal in `Application.onCreate()` auf dem Hauptthread, bevor JavaScript die Shell aktiviert. Verwenden Sie eine `Application`-Unterklasse, die mit `android:name=".App"` auf `<application>` in `AndroidManifest.xml` konfiguriert ist; registrieren Sie nicht bei jeder Neuerstellung der Activity.
+Wenden Sie in `app/build.gradle` das Plugin `org.jetbrains.kotlin.plugin.compose` an und aktivieren Sie `android { buildFeatures { compose = true } }`. Native UI stellt Compose UI und Foundation bereit. Ergänzen Sie Material, wenn Ihre Erweiterung es verwendet.
 
 ```kotlin
 import android.app.Application
@@ -198,7 +194,7 @@ Der Callback `decode` läuft vor dem Akzeptieren der Projektion. Wirft er einen 
 ## 3. Mit lokalen Definitionen aktivieren
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { counter } from './native-ui/counter';
 
 const shell = await enableNativeUI({ ionic: { auto: false }, extensions: [counter] });

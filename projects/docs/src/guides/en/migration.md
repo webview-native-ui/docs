@@ -4,20 +4,23 @@ Earlier versions required apps to configure each package separately. This guide 
 
 ## 1. Record the installed packages
 
-For an Ionic 9 and Capacitor 8 app, list the installed themes and plugins to select the packages to update in step 2. For Cordova, see the [Cordova plugin guide](/projects/cordova-native-ui/docs/readme).
+Use Node.js 24 or later and a [Capacitor 9 app](https://capacitorjs.com/docs/updating/9-0) with iOS 16+ or Android API 26+ (compileSdk 37). Install the plugin from `next` and the iOS 27 theme from `beta`. For an existing app, replace the old package and update its imports. Engine 1.0.11 declares a Capacitor 8 peer. For strict npm installs, apply the [app-level override](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package) first.
+
+For an Ionic 9 and Capacitor 9 app, list the installed themes and plugins to select the packages to update in step 2. For Cordova, see the [Cordova plugin guide](/projects/cordova-native-ui/docs/readme).
 
 ```sh
-npm ls @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm ls @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
 ## 2. Update the packages you use
 
 Using that inventory, update only the packages already used. The combined-install command is only for that configuration. This step ends with updated dependencies and lockfile; existing source wiring has not yet changed.
 
-For the combined Ionic + Capacitor app, update these packages together, keeping Foldable within major version 8. For a theme-only app, update only its installed theme instead. Keep the lockfile produced by npm. Do not change framework, theme, and native behavior by copying every alternative command.
+For the combined Ionic + Capacitor app, update these packages together, keeping Foldable within major version 9. For a theme-only app, update only its installed theme instead. Keep the lockfile produced by npm. Do not change framework, theme, and native behavior by copying every alternative command.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@latest   @rdlabo/ionic-theme-md3@latest @rdlabo/capacitor-native-ui@latest   @erkamyaman/capacitor-foldable@8
+npm uninstall @rdlabo/capacitor-native-ui
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 If your app uses the Native UI bundled with an older iOS 27 theme, follow the [package migration guide](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation).
@@ -53,9 +56,10 @@ Skip this step if the app has no device-layout integration.
 <!-- prettier-ignore -->
 ```diff:src/native-ui.ts
 @@
- import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+- import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
  import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
  import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
  export async function startLegacyUI(): Promise<void> {

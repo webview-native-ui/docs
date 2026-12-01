@@ -59,7 +59,9 @@ for (const [project, page] of [
           );
         } else if (!code.includes('import ') && code.includes('enableNativeUI(')) {
           // Appearance alternatives reuse the plugin import from the setup above.
-          examples.push("import { enableNativeUI } from '@rdlabo/capacitor-native-ui';\n" + code);
+          examples.push(
+            "import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';\n" + code,
+          );
         } else {
           examples.push(code);
         }

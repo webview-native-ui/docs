@@ -1,6 +1,6 @@
 ---
 title: "Theme-Migration"
-sourceRevision: "25e8cb7653b724a4371610ef0a83e923080786121eb266dded92b675046cfb49"
+sourceRevision: "3e96137e076073d55d585c13c3bf65270671fafdcbe17d2ebc75f376e47321a3"
 ---
 
 Diese Anleitung beschreibt das Update des iOS-27-Themes und der Capacitor-Integration. Installieren Sie das Theme für Cordova separat wie in der [Cordova-Anleitung](cordova.md) beschrieben.
@@ -80,13 +80,13 @@ Dieser Abschnitt beschreibt in der Theme- und der Native UI-Anleitung dasselbe U
 Aktualisieren Sie bei reinen Theme-Anwendungen das Theme:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@latest
+npm install @rdlabo/ionic-theme-ios27@beta
 ```
 
 Aktualisieren Sie bei Anwendungen mit Gerätegeometrie für die Seitenleiste oder Native UI alle drei Pakete einschließlich Foldable. Sie werden unabhängig versioniert; verwenden Sie gemäß der Peer-Abhängigkeit des Themes kompatible Versionen:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@latest @rdlabo/capacitor-native-ui@latest @erkamyaman/capacitor-foldable@latest
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Der folgende Resolver-Import liefert Layoutwerte, ohne die native Projektion zu aktivieren. Reine Theme-Anwendungen ohne geräteseitige Leiste können den Schritt zur Gerätegeometrie überspringen.
@@ -98,7 +98,7 @@ Wenn Ihre App `getBarPlacement()` direkt auf `setVerticalBarsLayout({ edge, inse
 ```diff
 - import { Foldable, type BarPlacement } from '@erkamyaman/capacitor-foldable';
 + import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
  import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 - const applyPlacement = ({ verticalBarEdge, inset }: BarPlacement) =>
@@ -138,8 +138,8 @@ Theme-Stile und gewöhnliche Theme-API-Importe werden weiterhin unterstützt. We
 
 | Bisheriger Import | Ersatz |
 | --- | --- |
-| `@rdlabo/ionic-theme-ios27/native` | `@rdlabo/capacitor-native-ui` |
-| `@rdlabo/ionic-theme-ios27/vertical-bars` | `@rdlabo/capacitor-native-ui/vertical-bars` |
+| `@rdlabo/ionic-theme-ios27/native` | `@webview-native-ui/capacitor-plugin` |
+| `@rdlabo/ionic-theme-ios27/vertical-bars` | `@webview-native-ui/capacitor-plugin/vertical-bars` |
 
 Fügen Sie das native Paket als direkte Anwendungsabhängigkeit hinzu, aktualisieren Sie Importe, erstellen Sie die Web-Assets erneut und führen Sie `npx cap sync ios` aus. Die [Native UI-Migrationsanleitung](/capacitor-native-ui/docs/migration) beschreibt Starteinstellungen aus 1.2.1 und Änderungen am nativen Projekt. Reine Theme-Apps benötigen weder nativen Start noch Plugin-Einrichtung.
 
@@ -148,7 +148,7 @@ Fügen Sie das native Paket als direkte Anwendungsabhängigkeit hinzu, aktualisi
 Installieren Sie Foldable im Rahmen der Standardeinrichtung neben dem Theme:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
 Ersetzen Sie die bisherigen Gerätelayout-APIs durch Foldable-Abonnements:
@@ -172,7 +172,7 @@ Für eine App mit `@rdlabo/ionic-theme-ios26` empfiehlt sich, dieses Paket zu be
 Behalten Sie das iOS-26-Paket bei und ergänzen Sie iOS 27. Das neue Theme benötigt `@ionic/core` ab 8.8.1 (Ionic 8 oder 9).
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
 ### 2. Die Styles adaptiv gestalten

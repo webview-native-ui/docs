@@ -45,7 +45,7 @@ const counter = defineNativeUI({
 
 | `placement` | 動作 |
 | ---------------------- | ------------------------------------------------------------------------------------- |
-| 省略または `'element'` | iOS 26 以降・Android API 24 以降でソース要素の Web フレーム内にネイティブ内容を配置。 |
+| 省略または `'element'` | iOS 26 以降・Android API 26 以降でソース要素の Web フレーム内にネイティブ内容を配置。 |
 | `'tab-accessory'` | iOS 26.1 以降で、投影タブバーのシステム SwiftUI タブアクセサリーに View を付加。 |
 
 拡張は `enableVerticalControlArea()` 使用時も `controls` と `ionic.auto` から独立しています。表示はアプリが制御し、Web に残す場合はリーダーから `null` を返し、条件変更時に `markForCheck()` を呼びます。アクセサリーには対応するネイティブタブホストが必要です。

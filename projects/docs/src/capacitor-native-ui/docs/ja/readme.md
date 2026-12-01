@@ -4,7 +4,9 @@ title: "Capacitor Native UI"
 
 # Capacitor Native UI
 
-Capacitor Native UI は、WebView アプリにネイティブコントロール、端末の配色、独自のネイティブコンテンツを提供します。
+`@webview-native-ui/capacitor-plugin` は、WebView アプリにネイティブコントロール、端末の配色、独自のネイティブコンテンツを提供します。
+
+Capacitor 8 のアプリは `@rdlabo/capacitor-native-ui@2` を使用します。旧パッケージ `@rdlabo/capacitor-native-ui` を利用中の場合や厳密な npm peer 解決を使う場合は、[移行手順](migration.md#move-to-the-new-npm-package)を確認してください。
 
 
 iOS Native UI と Android Dynamic Color をまとめた Ionic アプリの導入は、[WebView Native UI 標準導入](https://webview-native-ui.com/standard-setup)を参照してください。
@@ -37,7 +39,7 @@ Android の端末配色を取得し、テーマへ適用します。単独利用
 
 ## 要件
 
-ネイティブ起動には Capacitor 8 と iOS または Android プロジェクトが必要です。Android 拡張には API 24 以上と Kotlin／Compose が必要です。通常のネイティブ描画には iOS 26 以上と Xcode 26 以上が必要です。Ionic アダプターが宣言する対応範囲は Ionic `>=8.8.1 <10` で、自動 E2E 検証は Ionic 9 を対象としています。HTML 向けの `/core` アダプターでは Ionic もテーマパッケージも不要です。[Vertical Bars](/docs/vertical-bars)と[拡張の配置](/docs/native-ui-extensions#content-and-placement-are-independent)には追加のデバイス要件があります。
+ネイティブ起動には Capacitor 9 と iOS または Android プロジェクトが必要です。Android 拡張には API 26 以上と Kotlin／Compose が必要です。通常のネイティブ描画には iOS 26 以上と Xcode 26 以上が必要です。Ionic アダプターが宣言する対応範囲は Ionic `>=8.8.1 <10` で、自動 E2E 検証は Ionic 9 を対象としています。HTML 向けの `/core` アダプターでは Ionic もテーマパッケージも不要です。[Vertical Bars](/docs/vertical-bars)と[拡張の配置](/docs/native-ui-extensions#content-and-placement-are-independent)には追加のデバイス要件があります。
 
 標準コントロールでは、使用するマークアップ向けのセットアップガイドに従ってください。IonicとHTMLのアダプターはimportが異なります。独自のネイティブコンテンツでは、[拡張ガイド](/docs/native-ui-extensions)から始めてください。
 
@@ -75,7 +77,7 @@ npm run build
 npm pack --ignore-scripts --pack-destination /tmp
 ```
 
-移行済みのテーマのチェックアウトから、`npm run test:native-candidate -- /tmp/rdlabo-capacitor-native-ui-VERSION.tgz --e2e` を実行します。このコマンドは隔離したコピーを作成し、テーマとデモの両方にアーカイブをインストールして、パッケージ検証、連携ユニットテスト、本番ビルド、ブラウザーテストを実行します。既存のシミュレータースイートを実行するには `--simulator=UDID` を追加します。元のチェックアウトとロックファイルは維持され、一時コピーは診断用に残ります。
+移行済みのテーマのチェックアウトから、`npm run test:native-candidate -- /tmp/webview-native-ui-capacitor-plugin-VERSION.tgz --e2e` を実行します。このコマンドは隔離したコピーを作成し、テーマとデモの両方にアーカイブをインストールして、パッケージ検証、連携ユニットテスト、本番ビルド、ブラウザーテストを実行します。既存のシミュレータースイートを実行するには `--simulator=UDID` を追加します。元のチェックアウトとロックファイルは維持され、一時コピーは診断用に残ります。
 
 ## リリース
 
@@ -83,7 +85,7 @@ npm pack --ignore-scripts --pack-destination /tmp
 
 両方の npm マニフェスト、`Package.swift`、podspec、Android Gradle の依存関係で Engine を同一の厳密なバージョンに固定し、ロックファイルも一緒に更新します。npm の可変範囲は、ネイティブ依存関係より新しい Engine を解決し、インストールを壊すおそれがあります。
 
-初回リリースの前に、`webview-native-ui/capacitor-plugin`、ワークフロー `release.yml`、環境 `npm` に対する npm trusted publisher を設定します。必要に応じて、その GitHub 環境のレビュアーポリシーを設定してください。公開済みのバージョンは再公開できないため、このリポジトリからの初回リリースには新しいバージョンを選びます。
+初回リリースの前に、パッケージ `@webview-native-ui/capacitor-plugin` のリポジトリ `webview-native-ui/capacitor-plugin`、ワークフロー `release.yml`、環境 `npm` に対する npm trusted publisher を設定します。必要に応じて、その GitHub 環境のレビュアーポリシーを設定してください。公開済みのバージョンは再公開できないため、このリポジトリからの初回リリースには新しいバージョンを選びます。
 
 このリポジトリは `webview-native-ui/ionic-theme-ios27` のコミット `1831bde5` から分離されました。それ以前の履歴は元のリポジトリに残っています。
 
@@ -99,6 +101,6 @@ Capacitor の移行は、このリポジトリルートから実行します。`
 
 Xcode に `https://github.com/webview-native-ui/capacitor-plugin.git` を追加し、`NativeUICore` プロダクトを選ぶと、Capacitor アダプターをリンクせずに `import NativeUICore` を使えます。両プロダクトはリポジトリのリリースタグを共有します。SwiftPM はパッケージ依存関係の解決時に Capacitor を取得する場合があります。
 
-Capacitor アプリは引き続き `RdlaboCapacitorNativeUi` プロダクトと `import NativeUIPlugin` を使います。このモジュールは Core を再エクスポートするため、既存の `NativeUI.register` 呼び出しもアダプターと同じ登録状態を使います。ルートマニフェストが両ターゲットを管理し、別の入れ子の Swift パッケージはありません。
+Capacitor アプリは引き続き `WebviewNativeUiCapacitorPlugin` プロダクトと `import NativeUIPlugin` を使います。このモジュールは Core を再エクスポートするため、既存の `NativeUI.register` 呼び出しもアダプターと同じ登録状態を使います。ルートマニフェストが両ターゲットを管理し、別の入れ子の Swift パッケージはありません。
 
-CocoaPods は引き続きアダプターと共有ソースを既存のプラグイン pod へコンパイルします。この変更は、独立した Core pod の公開や Cordova アダプターの実装を行うものではありません。
+CocoaPods (`WebviewNativeUiCapacitorPlugin`) は引き続きアダプターと共有ソースを既存のプラグイン pod へコンパイルします。この変更は、独立した Core pod の公開や Cordova アダプターの実装を行うものではありません。

@@ -1,6 +1,6 @@
 ---
 title: "Configurer Native UI"
-sourceRevision: "fd44c90585e2e690d42be22189f47f45ba6d82a0372f666c074f879ba55d7628"
+sourceRevision: "67855a4a575832e35aa2824ae7bc41d08dce5eb4e979aa8f9fb1eec95941cb1f"
 ---
 
 # Configurer Native UI
@@ -10,12 +10,12 @@ Pour l’installation, utilisez la [configuration standard](setup.md) minimale :
 Appelez `enableNativeUI()` une seule fois après le montage du DOM de l’application. Les contrôles Ionic et HTML explicitement marqués partagent les moteurs Swift standard. Le thème est facultatif ; la disposition Web, les zones de sécurité et l’espacement relèvent de l’application ou du thème.
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
 
-Sans Ionic, importez la même API depuis `@rdlabo/capacitor-native-ui/core`. Ce point d’entrée ne charge pas l’intégration facultative des popovers Ionic. Consultez le [HTML simple](framework-independent.md).
+Sans Ionic, importez la même API depuis `@webview-native-ui/capacitor-plugin/core`. Ce point d’entrée ne charge pas l’intégration facultative des popovers Ionic. Consultez le [HTML simple](framework-independent.md).
 
 ## Comportement par plateforme
 
@@ -249,8 +249,10 @@ Consultez la [migration depuis 1.2.1](migration.md) pour la séparation des pack
 
 SwiftPM résout Engine automatiquement. Pour une application CocoaPods existante, installez la version d’Engine requise par votre package Native UI installé :
 
+Ajoutez d’abord la [surcharge Engine](migration.md#move-to-the-new-npm-package) au `package.json` de l’application.
+
 ```sh
-npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@rdlabo/capacitor-native-ui/package.json').dependencies['@webview-native-ui/engine']")"
+npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"
 ```
 
 Ajoutez Engine à la cible existante de l’application dans `ios/App/Podfile`, en dehors du bloc généré `def capacitor_pods` :
@@ -270,7 +272,7 @@ Adaptez le chemin à la structure du projet et réalignez les versions lors des 
 Sous iOS 26 et versions ultérieures, `experimentalInPlaceFilteringEnabled` vaut `true` par défaut. Il active un contournement expérimental utilisant une **API privée Apple** pour les captures Glass au démarrage à froid. Pour le désactiver via l’API de démarrage du plugin Capacitor :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const ui = await enableNativeUI({ experimentalInPlaceFilteringEnabled: false });
 ```

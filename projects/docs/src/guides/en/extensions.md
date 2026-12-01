@@ -109,7 +109,7 @@ The Web counter works. Create this new reader file; all lines are additions. Its
 
 <!-- prettier-ignore -->
 ```diff:src/native-ui/counter.ts
-+ import { defineNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { defineNativeUI } from '@webview-native-ui/capacitor-plugin';
 + 
 + export const counter = defineNativeUI({
 +   name: 'app.counter',
@@ -186,31 +186,16 @@ Choose this branch only for iOS. From the application directory run npx cap sync
 
 ## 3b. Register Compose on Android
 
-Choose this branch only for Android API 24+. After npx cap sync android in the app directory, apply the build-file diffs to the existing Gradle files. Keep the app’s Kotlin version instead of changing it to match this example. If an Application class is already registered, apply the default App.kt edit to that class and keep its onCreate code. Only if none exists, use the new Application alternative and its manifest diff instead; do not apply both alternatives. Replace com.example.app with the existing package. At the end, Compose and registration are configured, but JavaScript still needs step 4.
+Choose this branch only for Android API 26+. After npx cap sync android in the app directory, apply the build-file diffs to the existing Gradle files. If an Application class is already registered, apply the default App.kt edit to that class and keep its onCreate code. Only if none exists, use the new Application alternative and its manifest diff instead; do not apply both alternatives. Replace com.example.app with the existing package. At the end, Compose and registration are configured, but JavaScript still needs step 4.
 
-For the root build file, choose exactly one Kotlin variant. Kotlin configured keeps the version already defined by the app. Kotlin not configured adds the missing definition using the released plugin’s default, 2.2.20, for a Java-based app without Kotlin setup. Keep the existing Android plugin, repositories and application settings. Do not add a second copy of an already-present plugin dependency.
-
-<!-- prettier-ignore -->
-```diff:android/build.gradle (Kotlin configured)
-@@
-   ext.kotlin_version = '2.2.20'
-   dependencies {
-     classpath 'com.android.tools.build:gradle:8.13.0'
-+     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-+     classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
-   }
- }
-```
+After syncing Android, add the Compose compiler to the root build file. Capacitor 9 uses AGP 9.4.1 with built-in Kotlin 2.2.10.
 
 <!-- prettier-ignore -->
-```diff:android/build.gradle (Kotlin not configured)
+```diff:android/build.gradle
 @@
- buildscript {
-+   ext.kotlin_version = '2.2.20'
    dependencies {
-     classpath 'com.android.tools.build:gradle:8.13.0'
-+     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-+     classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
+     classpath 'com.android.tools.build:gradle:9.4.1'
++     classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10'
    }
  }
 ```
@@ -219,13 +204,12 @@ For the root build file, choose exactly one Kotlin variant. Kotlin configured ke
 ```diff:android/app/build.gradle
 @@
  apply plugin: 'com.android.application'
-+ apply plugin: 'kotlin-android'
 + apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
  android {
      namespace 'com.example.app'
 +     buildFeatures {
-+         compose true
++         compose = true
 +     }
      defaultConfig { applicationId 'com.example.app' }
  }

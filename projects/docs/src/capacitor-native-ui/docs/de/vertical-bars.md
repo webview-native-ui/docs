@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars"
-sourceRevision: "7224c1bc5d1e2887bdd56930e42989d22a7f7ee2e708f558bad1e456d01dc7b1"
+sourceRevision: "9119d5e5ced1f5c373d2c08224444c8e73c3cc25dcd6ae1ca9c94795564b3371"
 ---
 
 # Vertical Bars
@@ -24,7 +24,7 @@ Alle Standardwerte und die laufenden Methoden `rail.enableVerticalControlArea()`
 Installieren Sie Native UI und das benötigte Foldable-Gerätezustands-Plugin als direkte Anwendungsabhängigkeiten:
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Folgen Sie für Ionic der [Standardeinrichtung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars): Rail-CSS laden, Navigation konfigurieren und dann Foldables erstes Layout sowie `layoutChange`-Ereignisse verbinden, bevor Sie eine Runtime starten. Die [Integration unten](#use-with-capacitor-foldable) behandelt auch bestehende Runtimes und anwendungseigenes CSS. Erstellen Sie Ihre Web-Assets, führen Sie `npx cap sync ios` aus und erstellen Sie die native App erneut.
@@ -45,7 +45,7 @@ Das [eigenständige Rail-Stylesheet des Themes](https://webview-native-ui.com/pr
 
 [`@erkamyaman/capacitor-foldable`](https://github.com/erkamyaman/capacitor-foldable) ist in der Standardkonfiguration von Vertical Bars erforderlich. Installieren Sie es wie oben mit Native UI und verbinden Sie seine Geräteposition mit Ihrem Web-Layout. Native UI abonniert Foldable nicht automatisch.
 
-Die Platzierungsbeispiele benötigen Foldable **8.5 oder neuer innerhalb von Version 8**. Diese Version enthält `layoutChange`-Benachrichtigungen bei Änderungen reservierter Bereiche, selbst wenn Rail-Kante und Einzug gleich bleiben. Aktualisieren Sie eine ältere Installation mit `npm install @erkamyaman/capacitor-foldable@^8.5`, synchronisieren Sie anschließend und erstellen Sie die native App erneut.
+Die Platzierungsbeispiele benötigen Foldable **9.x**. Diese Version enthält `layoutChange`-Benachrichtigungen bei Änderungen reservierter Bereiche, selbst wenn Rail-Kante und Einzug gleich bleiben. Aktualisieren Sie eine ältere Installation mit `npm install @erkamyaman/capacitor-foldable@^9`, synchronisieren Sie anschließend und erstellen Sie die native App erneut.
 
 | Verantwortlicher | Zuständigkeit |
 | --- | --- |
@@ -59,9 +59,9 @@ Verbinden Sie nach dem Laden des [Seitenleisten-Stylesheets](../../theme-ios27/d
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const applyLayout = async () => {
   setVerticalBarsLayout(await resolveVerticalBarsLayout(Foldable));
@@ -109,7 +109,7 @@ Die SwiftUI-Oberfläche wird auf die System-Rail zugeschnitten und auf Trefferte
 Native Popover-Darstellung ist auf Popover beschränkt, die an akzeptierten nativen Vertical Bars-`ion-button`-Bedienelementen verankert sind. Sie ist mit der eigenständigen Vertical Bars-Laufzeit verfügbar; vollständige Native UI ist nicht erforderlich. Aktivieren Sie sie ausdrücklich beim Laufzeitstart (`popover` ist standardmäßig `false`):
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const rail = await enableNativeUI({
   ionic: { verticalBars: { popover: true } },

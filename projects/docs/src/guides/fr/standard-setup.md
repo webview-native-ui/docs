@@ -1,6 +1,6 @@
 ---
 title: 'Configurer une application Ionic'
-sourceRevision: 'a67ad0f183afb251096333b5a893f0b52af2159adc4999ccb9fdeea10c4cbcbb'
+sourceRevision: 'c48fd2e828c50b4602991a610f41458987665c6795e9215a9a58f878f18681d8'
 headingAliases:
   'avant-de-commencer': '1.-installer-les-paquets'
   'verify-installation': '5.-v%C3%A9rifier-l%E2%80%99int%C3%A9gration'
@@ -14,13 +14,15 @@ Configurez une application Ionic + Capacitor existante avec iOS 26 comme thème 
 
 ## 1. Installer les paquets
 
+Utilisez Node.js 24 ou ultérieur et une [application Capacitor 9](https://capacitorjs.com/docs/updating/9-0) ciblant iOS 16+ ou Android API 26+ (compileSdk 37). Installez le plugin depuis `next` et le thème iOS 27 depuis `beta`. Dans une application existante, remplacez l’ancien paquet et ses imports. Engine 1.0.11 déclare Capacitor 8 comme dépendance pair. En mode npm strict, appliquez d’abord la [surcharge dans l’application](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package).
+
 ```sh
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios26 \
-  @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 \
-  @erkamyaman/capacitor-foldable@8
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios26 \
+  @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3 \
+  @erkamyaman/capacitor-foldable@9
 ```
 
-Pour le positionnement des barres, utilisez Foldable 8.5 ou une version 8.x ultérieure.
+Pour le positionnement des barres, utilisez Foldable 9.x.
 
 ## 2. Configurer les deux thèmes
 
@@ -128,9 +130,9 @@ Les thèmes sont configurés. Créez le module partagé avec le diff entièremen
 <!-- prettier-ignore -->
 ```diff:src/native-ui.ts
 + import { Capacitor } from '@capacitor/core';
-+ import { enableNativeUI, getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI, getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 + import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 + import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 + import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 + 

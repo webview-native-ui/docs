@@ -1,16 +1,56 @@
 ---
 title: "Migration"
-sourceRevision: "929ea31df886c85d69c16cb9b3287e8544076c58dcc6005aa6e59017c2d3a361"
+sourceRevision: "3248918bf72e11521d24d63dee1b963534659b17d0d37b129aea71caddf2643d"
 ---
 
 # Migration
+
+## Passer au nouveau paquet npm
+
+Pour les applications Capacitor 8, conservez `@rdlabo/capacitor-native-ui@2`.
+
+Utilisez Node.js 24 ou ultérieur et une [application Capacitor 9](https://capacitorjs.com/docs/updating/9-0) ciblant iOS 16+ ou Android API 26+ (compileSdk 37).
+
+Après la migration vers Capacitor 9, installez la préversion de `@webview-native-ui/capacitor-plugin` et une version compatible du thème.
+
+Engine 1.0.11 déclare Capacitor 8 comme dépendance pair. npm affiche un avertissement en mode normal. En mode strict, ajoutez la surcharge suivante au `package.json` à la racine de l’application, qui doit dépendre directement de `@capacitor/core`.
+
+```json
+{
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
+  }
+}
+```
+
+1. Remplacez la dépendance et conservez le lockfile.
+
+   ```sh
+   npm uninstall @rdlabo/capacitor-native-ui
+   npm install @webview-native-ui/capacitor-plugin@next
+   ```
+
+2. Dans les imports, chargements différés et mocks, remplacez `@rdlabo/capacitor-native-ui/core` par `@webview-native-ui/capacitor-plugin/core`. Adaptez aussi la racine, `/integration` et `/vertical-bars`.
+
+3. Pour une liaison iOS manuelle, remplacez `RdlaboCapacitorNativeUi` par `WebviewNativeUiCapacitorPlugin` et utilisez le chemin `node_modules/@webview-native-ui/capacitor-plugin`. SwiftPM conserve `import NativeUIPlugin`. Avec CocoaPods, remplacez `import RdlaboCapacitorNativeUi` par `import WebviewNativeUiCapacitorPlugin` et [alignez le pod Engine](configuration.md#native-project-setup).
+
+4. Recompilez les ressources Web, synchronisez et reconstruisez les applications natives.
+
+   ```sh
+   npm run build
+   npx cap sync
+   ```
+
+Vérifiez que chaque plateforme affiche une seule fois `@webview-native-ui/capacitor-plugin`. Pour trouver une dépendance à l’ancien paquet, utilisez `npm explain @rdlabo/capacitor-native-ui`.
 
 ## Simplifier une configuration iOS existante
 
 Si vous avez copié un wrapper `mountNativeUI()` d’un ancien guide, supprimez-le ainsi que son raccordement de nettoyage. Après le rendu de la coque de l’application, appelez :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 await enableNativeUI();
 ```
@@ -34,7 +74,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 Pour les applications utilisant la géométrie du rail de l’appareil ou Native UI, mettez à jour les trois packages, y compris Foldable. Leurs versions sont indépendantes ; utilisez des versions compatibles selon la dépendance pair du thème :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@latest @rdlabo/capacitor-native-ui@latest @erkamyaman/capacitor-foldable@latest
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 L’import du résolveur ci-dessous fournit les valeurs de disposition sans activer la projection native. Les applications utilisant seulement le thème, sans rail de l’appareil, peuvent ignorer l’étape de géométrie.
@@ -46,7 +86,7 @@ Si votre application traduit directement `getBarPlacement()` en `setVerticalBars
 ```diff
 - import { Foldable, type BarPlacement } from '@erkamyaman/capacitor-foldable';
 + import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
  import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 - const applyPlacement = ({ verticalBarEdge, inset }: BarPlacement) =>
@@ -98,7 +138,7 @@ Le thème et les contrôles natifs résident désormais dans des packages distin
 | Comportement de l’application | Package à utiliser directement |
 | ------------------------------------------------------ | ----------------------------- |
 | Styles du thème, comportement Web Ionic et animations du thème | `@rdlabo/ionic-theme-ios27` |
-| Native UI ou Vertical Control Area autonome | `@rdlabo/capacitor-native-ui` |
+| Native UI ou Vertical Control Area autonome | `@webview-native-ui/capacitor-plugin` |
 | Styles du thème et contrôles natifs | Les deux packages |
 
 Le thème gère l’apparence et le comportement des éléments Web Ionic. Native UI projette les contrôles pris en charge dans des vues iOS natives et coordonne leur cycle de vie avec la navigation Web. Native UI fonctionne sans le thème iOS 27 ; son installation n’applique aucun style du thème. Les contrôles standard restent Web sur Android et dans les navigateurs ; Android peut afficher des [extensions Compose locales](native-ui-extensions.md#2b-register-compose-content-on-android).
@@ -112,29 +152,29 @@ Le thème et Native UI sont versionnés indépendamment. Si vous utilisez les de
 Pour une application utilisant seulement le thème, mettez à jour ce package. Conservez les imports et chemins CSS/Sass existants ; aucun démarrage natif ni configuration du plugin n’est nécessaire.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
 Pour une application utilisant le thème et les contrôles natifs, installez les deux comme dépendances directes :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-Pour des contrôles natifs avec votre apparence Web existante, suivez [Native UI seul](setup.md). Installez directement le package natif et conservez vos styles Web. Le plugin n’a plus besoin des variables du thème pour sélectionner les contrôles compatibles ; la disposition Web relève de l’application ou du thème. Le démarrage natif nécessite Capacitor 8. L’adaptateur Ionic nécessite Ionic 8.8.1 ou ultérieur dans les versions 8 ou 9 ; `/core` ne nécessite pas Ionic.
+Pour des contrôles natifs avec votre apparence Web existante, suivez [Native UI seul](setup.md). Installez directement le package natif et conservez vos styles Web. Le plugin n’a plus besoin des variables du thème pour sélectionner les contrôles compatibles ; la disposition Web relève de l’application ou du thème. Le démarrage natif nécessite Capacitor 9. L’adaptateur Ionic nécessite Ionic 8.8.1 ou ultérieur dans les versions 8 ou 9 ; `/core` ne nécessite pas Ionic.
 
 ### 2. Remplacer les imports natifs
 
 | Ancien import | Remplacement |
 | ----------------------------------------- | ------------------------------------------- |
-| `@rdlabo/ionic-theme-ios27/native` | `@rdlabo/capacitor-native-ui` |
-| `@rdlabo/ionic-theme-ios27/vertical-bars` | `@rdlabo/capacitor-native-ui/vertical-bars` |
+| `@rdlabo/ionic-theme-ios27/native` | `@webview-native-ui/capacitor-plugin` |
+| `@rdlabo/ionic-theme-ios27/vertical-bars` | `@webview-native-ui/capacitor-plugin/vertical-bars` |
 
 Mettez à jour les imports de valeurs et de types, y compris les imports différés, alias de test et configurations de bundler. Les anciens points d’entrée `/native` et `/vertical-bars` du thème ont été supprimés ; aucun alias de compatibilité n’existe.
 
 ```diff
 - import { enableNativeUIShell } from '@rdlabo/ionic-theme-ios27/native';
-+ import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 ```
 
 Conservez le balisage des contrôles ; vérifiez les [changements des options de démarrage](#startup-options), notamment les valeurs par défaut des objets `controls` partiels. Le point d’entrée ordinaire `@rdlabo/ionic-theme-ios27`, les chemins CSS/Sass et les imports d’animation restent inchangés. Pour les animations de navigation personnalisées, consultez les [instructions de l’adaptateur de transition](#native-ui-transition-adapter) ci-dessous.
@@ -147,13 +187,13 @@ Après mise à jour des dépendances et imports, recompilez les ressources Web a
 npx cap sync ios
 ```
 
-Le plugin Capacitor est désormais fourni par le package natif. Retirez les copies liées manuellement de l’ancien package Swift du thème pour que seul le nouveau fournisse le plugin. Le package/produit Swift et le pod CocoaPods sont maintenant `RdlaboCapacitorNativeUi` ; le module Swift est `NativeUIPlugin`. Le nom du pont Capacitor est désormais `NativeUI` en JavaScript, iOS et Android. Synchronisez chaque plateforme utilisée et recompilez l’application native. Une mise à jour OTA/Web seule ne peut pas migrer un binaire installé contenant seulement l’ancien plugin. Faites correspondre les versions JavaScript et natives.
+Le plugin Capacitor est désormais fourni par le package natif. Retirez les copies liées manuellement de l’ancien package Swift du thème pour que seul le nouveau fournisse le plugin. Le package/produit Swift et le pod CocoaPods sont maintenant `WebviewNativeUiCapacitorPlugin` ; le module Swift est `NativeUIPlugin`. Le nom du pont Capacitor est désormais `NativeUI` en JavaScript, iOS et Android. Synchronisez chaque plateforme utilisée et recompilez l’application native. Une mise à jour OTA/Web seule ne peut pas migrer un binaire installé contenant seulement l’ancien plugin. Faites correspondre les versions JavaScript et natives.
 
 Utilisez l’intégration générée par Capacitor pour la dépendance npm ; aucun clonage du dépôt ni package Swift lié manuellement n’est nécessaire.
 
 ### 4. Vérifier la migration
 
-- Vérifiez que les applications natives déclarent directement `@rdlabo/capacitor-native-ui`, puis compilez et confirmez l’absence d’imports des points d’entrée supprimés.
+- Vérifiez que les applications natives déclarent directement `@webview-native-ui/capacitor-plugin`, puis compilez et confirmez l’absence d’imports des points d’entrée supprimés.
 - Compilez et lancez l’application iOS après synchronisation. Vérifiez contrôles natifs, navigation/gestes de retour et restauration des contrôles Web après nettoyage.
 - Vérifiez la présentation Web dans le navigateur et sur Android selon les plateformes prises en charge, ainsi que l’apparence du thème.
 - Vérifiez que les types de contrôles précédemment désactivés le restent après expansion des réglages partiels de la préversion. Testez groupement, actions sélectionnées individuellement et retour dans les dispositions horizontale et verticale.
@@ -169,7 +209,7 @@ Le package séparé utilise partout les noms Native UI. Ces renommages sont inco
 | `IonicNativeUIShell` (export du plugin et enregistrement du pont) | `NativeUI` |
 | `withNativeUIShellTransition()` | `withNativeUITransition()` (toujours exporté par le thème) |
 | `IonicNativeUIShellPlugin` (module Swift/classe native) | `NativeUIPlugin` |
-| `RdlaboIonicThemeIos27` (package/produit SPM) | `RdlaboCapacitorNativeUi` |
+| `RdlaboIonicThemeIos27` (package/produit SPM) | `WebviewNativeUiCapacitorPlugin` |
 | `data-shell="disabled"` | `data-native-ui="disabled"` |
 | `.ios-theme-shell-disabled` | `.native-ui-disabled` |
 
@@ -222,7 +262,7 @@ Les anciens noms d’options sont supprimés, sans alias. Le point d’entrée a
 
 ```diff
 - import { enableNativeUIShell } from '@rdlabo/ionic-theme-ios27/native';
-+ import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 - const shell = await enableNativeUIShell({
 -   controls: { tabs: true },

@@ -1,13 +1,13 @@
 ---
 title: "Native UI ohne Ionic"
-sourceRevision: "b18ea16763d835d0b0594e139d42a0f54653075fcd62a817180bbd6d4dd80221"
+sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928a"
 ---
 
 # Native UI ohne Ionic
 
 Fügen Sie einer bestehenden Web-App native Schaltflächen ohne Ionic oder Theme-CSS hinzu. Belassen Sie Beschriftungen, Zustand und Klickhandler auf gewöhnlichen HTML-Elementen. Standardschaltflächen erfordern keine eigene Swift-Registrierung.
 
-Verwenden Sie eine Capacitor-8-App mit iOS-Projekt, Xcode 26+ und einem iOS-26+-Gerät oder Simulator. Browser und Android behalten Web-Bedienelemente. Für eigene native Android-Inhalte verwenden Sie [Kotlin-/Compose-Erweiterungen](native-ui-extensions.md#2b-register-compose-content-on-android).
+Verwenden Sie eine Capacitor-9-App mit iOS-Projekt, Xcode 26+ und einem iOS-26+-Gerät oder Simulator. Browser und Android behalten Web-Bedienelemente. Für eigene native Android-Inhalte verwenden Sie [Kotlin-/Compose-Erweiterungen](native-ui-extensions.md#2b-register-compose-content-on-android).
 
 Beginnen Sie mit der [Funktionsweise der Projektion](../README.md#how-projection-works): Das HTML-Element bleibt die Quelle, während native Bedienelemente oder Web-Proxys seine Darstellung übernehmen.
 
@@ -22,10 +22,10 @@ Für Vertical Bars in einer App mit `ion-tabs`, `ion-toolbar` oder anderen Ionic
 Behalten Sie Ihre bestehende Capacitor-Installation und ergänzen Sie Native UI sowie Foldable gemeinsam:
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-Der Einstiegspunkt `/core` benötigt `@capacitor/core`, aber keine Ionic-Abhängigkeiten. Falls dies derzeit eine reine Browseranwendung ist, konfigurieren Sie vor der Nutzung nativer Bedienelemente ihr Capacitor-8-iOS-Projekt.
+Der Einstiegspunkt `/core` benötigt `@capacitor/core`, aber keine Ionic-Abhängigkeiten. Falls dies derzeit eine reine Browseranwendung ist, konfigurieren Sie vor der Nutzung nativer Bedienelemente ihr Capacitor-9-iOS-Projekt.
 
 ## 2. Quellelemente markieren
 
@@ -63,7 +63,7 @@ Native Aktionen und Web-Proxy-Aktionen klicken auf das Originalelement. Ein gew�
 ## 3. Nach dem Einbinden der Bedienelemente starten
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
 
 const shell = await enableNativeUI({
   root: document.querySelector<HTMLElement>('#app')!,
@@ -80,7 +80,7 @@ Verwenden Sie die Laufzeit aus Schritt 3 **ohne `verticalBars.placement`**. Nati
 
 Folgen Sie der [Foldable-Integration](vertical-bars.md#with-application-owned-css-or-without-ionic):
 
-1. Verwenden Sie Foldable 8.5 oder neuer innerhalb von Version 8. Abonnieren Sie beim Anwendungsstart `layoutChange` **vor** dem ersten Abruf und lösen Sie jeden Bericht mit `resolveVerticalBarsLayout(Foldable)` aus `@rdlabo/capacitor-native-ui/integration` auf.
+1. Verwenden Sie Foldable 9.x. Abonnieren Sie beim Anwendungsstart `layoutChange` **vor** dem ersten Abruf und lösen Sie jeden Bericht mit `resolveVerticalBarsLayout(Foldable)` aus `@webview-native-ui/capacitor-plugin/integration` auf.
 2. Wenden Sie `edge`, `inset` **und `toolbarTop`** des Resolvers über den bestehenden Layoutzustand und das CSS Ihrer Anwendung an. Reservieren Sie den Einzug auf der gemeldeten logischen Seite und positionieren Sie die Rail-Werkzeugleiste am gemeldeten Ursprung. Behalten Sie für undefinierte Felder Ihre eigenen Standardwerte bei; erfinden Sie keine Geräteabmessungen. Eine Anzeigeänderung kann `toolbarTop` ändern, ohne Kante oder Einzug zu ändern. Deshalb verwendet die standardmäßige Verbindung `layoutChange`.
 3. Stellen Sie bei einer Kante von null oder einer nicht verfügbaren Kante gewöhnliche Abstände wieder her und rufen Sie `shell.disableVerticalControlArea()` auf; kehrt eine Kante zurück, rufen Sie `shell.enableVerticalControlArea()` auf. Serialisieren Sie diese Änderungen mit den Layoutaktualisierungen Ihrer Anwendung.
 
@@ -115,7 +115,7 @@ Nur wenn Ihre Anwendung diese Wurzel unmountet oder ersetzt, behalten Sie das Fo
 Verwenden Sie für eine reine Browser-Layoutvorschau vorübergehend diese feste Web-Seitenleiste statt des Startaufrufs aus Schritt 3 und des Geräteabonnements. Übernehmen Sie die feste Position nicht in die Standardgeräteeinrichtung. Rufen Sie sie einmal nach dem Einbinden von Quellstamm und Host auf und bei deren Bereinigung `await shell.destroy()`:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui/core';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin/core';
 
 const shell = await enableNativeUI({
   root: document.querySelector<HTMLElement>('#app')!,

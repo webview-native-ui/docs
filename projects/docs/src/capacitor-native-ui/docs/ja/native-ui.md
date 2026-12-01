@@ -15,14 +15,14 @@ iOSでは、対応するツールバーやタブバーのコントロールをUI
 Capacitor が検出できるよう、ネイティブパッケージをアプリの直接依存としてインストールします。
 
 ```bash
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 npx cap sync ios
 ```
 
 既存の Web スタイルを維持し、アプリの起動時に Native UI を一度だけ有効にします。iOS 27 テーマは任意です。
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
@@ -30,7 +30,7 @@ const shell = await enableNativeUI();
 `enableNativeUI()` は WebView の実効的な左上の角丸半径も取得して画面遷移に適用します。ネイティブコントロールを有効にせず、遷移だけを設定するには次を呼び出します。
 
 ```ts
-import { configureNativeTransition } from '@rdlabo/capacitor-native-ui';
+import { configureNativeTransition } from '@webview-native-ui/capacitor-plugin';
 
 await configureNativeTransition();
 ```
@@ -56,12 +56,12 @@ Engine 1.0.7ではキャプチャの準備にも同じ設定を使います。�
 | プラグインをインストール・更新したとき | `npx cap sync ios` を実行し、ネイティブアプリを再ビルドします。 |
 | SPM または CocoaPods | 既存の依存管理方法を維持します。両方に対応します。 |
 | 任意の CocoaPods から SPM への移行 | `npx cap spm-migration-assistant` を実行し、生成された `CapApp-SPM` を Xcode でアプリターゲットにリンクします。 |
-| 通常のネイティブガラス表示 | Xcode 26 以降、Capacitor 8、iOS 26 以降が必要です。 |
+| 通常のネイティブガラス表示 | Xcode 26 以降、Capacitor 9、iOS 26 以降が必要です。 |
 | Web、Android、SSR、古い iOS | Web 実装を維持します。 |
 
 ページごとの登録、コンポーネント一覧、ネイティブのコールバック、Swift のビューコントローラーは不要です。
 
-明示的に有効にする機能です。通常の `@rdlabo/ionic-theme-ios27` エントリーポイントは Capacitor をインポートしません。ネイティブランタイムのエントリーポイントにはブラウザービルドでも `@capacitor/core` が必要です。Capacitor プロジェクトの直接依存に `@rdlabo/capacitor-native-ui` があれば、アプリが `enableNativeUI()` を呼ばなくても Capacitor の同期でネイティブソースが検出・ビルドされます。
+明示的に有効にする機能です。通常の `@rdlabo/ionic-theme-ios27` エントリーポイントは Capacitor をインポートしません。ネイティブランタイムのエントリーポイントにはブラウザービルドでも `@capacitor/core` が必要です。Capacitor プロジェクトの直接依存に `@webview-native-ui/capacitor-plugin` があれば、アプリが `enableNativeUI()` を呼ばなくても Capacitor の同期でネイティブソースが検出・ビルドされます。
 
 ネイティブのライト・ダーク外観は各ソース要素の計算済みスタイルから解決します。テーマの継承、優先順位、動的更新、Vertical Bars の共有動作は[ライト・ダーク外観](appearance.md)を参照してください。
 
@@ -422,7 +422,7 @@ try {
 }
 ```
 
-カスタムオーバーレイで覆われた操作不能な背景には、`shell.suspend({ covered: true })` を使って準備済みのネイティブ画像を再利用します。Ionic やテーマ CSS のない HTML ソースでも利用できます。画像はネイティブキャプチャの寸法とソース DOM からのオフセットを維持し、アプリのコントロールのサイズは変更しません。その後の平行移動や拡大縮小は、ブラウザがソースと一緒に適用します。オーバーレイを閉じた後に再開すると、ライブの Native UI が復元されます。表示経路で画像のキャプチャは行いません。画像がない場合やネイティブバイナリが未対応の場合は、既存の Web フォールバックを維持します。Android のアプリ内 Compose 拡張でも API 26 以上で同じハンドオフを利用でき、背景と一緒にキャプチャした半透明コンテンツも含まれます。API 24–25 では覆われたサーフェスの Web フォールバックを維持します。ナビゲーションなど、Web コントロールを操作可能に保つ必要がある場合は、通常の `suspend()` を使ってください。通常の中断は、その中にネストされた covered 指定の中断より優先されます。
+カスタムオーバーレイで覆われた操作不能な背景には、`shell.suspend({ covered: true })` を使って準備済みのネイティブ画像を再利用します。Ionic やテーマ CSS のない HTML ソースでも利用できます。画像はネイティブキャプチャの寸法とソース DOM からのオフセットを維持し、アプリのコントロールのサイズは変更しません。その後の平行移動や拡大縮小は、ブラウザがソースと一緒に適用します。オーバーレイを閉じた後に再開すると、ライブの Native UI が復元されます。表示経路で画像のキャプチャは行いません。画像がない場合やネイティブバイナリが未対応の場合は、既存の Web フォールバックを維持します。Android のアプリ内 Compose 拡張でも API 26 以上で同じハンドオフを利用でき、背景と一緒にキャプチャした半透明コンテンツも含まれます。ナビゲーションなど、Web コントロールを操作可能に保つ必要がある場合は、通常の `suspend()` を使ってください。通常の中断は、その中にネストされた covered 指定の中断より優先されます。
 
 中断は入れ子にでき、`resume()` は冪等です。すべての中断を解放してから、古いスナップショットではなく現在の DOM を使ってネイティブ投影を再開します。
 
@@ -432,7 +432,7 @@ try {
 
 単独の Vertical Bars を含め、iPhone Duo 対応は 2.0.0 から安定版です。
 
-単独の Vertical Control Area エントリーポイント（`@rdlabo/capacitor-native-ui/vertical-bars`）はアプリが提供する Web レイアウトで動作します。テーマの[任意のレールスタイルシート](/ionic-theme-ios27/docs/vertical-bars-layout) `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css` は、iOS 27 の外観全体なしで利用できます。この用途では `enableNativeUI({ controls: 'verticalOnly' })` を呼び、縦領域に配置したコントロールを選択します。すでに `enableNativeUI()` を呼ぶアプリは両方を起動せず、単一ランタイムを維持してください。Shell を使わないアプリのヒンジ状態・分割ペインも含む設定は[デバイスレイアウトと分割ペイン](/ionic-theme-ios27/docs/vertical-bars-layout)を参照してください。
+単独の Vertical Control Area エントリーポイント（`@webview-native-ui/capacitor-plugin/vertical-bars`）はアプリが提供する Web レイアウトで動作します。テーマの[任意のレールスタイルシート](/ionic-theme-ios27/docs/vertical-bars-layout) `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css` は、iOS 27 の外観全体なしで利用できます。この用途では `enableNativeUI({ controls: 'verticalOnly' })` を呼び、縦領域に配置したコントロールを選択します。すでに `enableNativeUI()` を呼ぶアプリは両方を起動せず、単一ランタイムを維持してください。Shell を使わないアプリのヒンジ状態・分割ペインも含む設定は[デバイスレイアウトと分割ペイン](/ionic-theme-ios27/docs/vertical-bars-layout)を参照してください。
 
 Vertical Bars はシステムレール内で SwiftUI の `TabView` とツールバーを使います。ラベル、アイコン、選択・無効状態、操作の正は引き続き Ionic です。レールのレイアウト、ネイティブのフォールバック、対応オーバーレイは [Vertical Bars](vertical-bars.md)を参照してください。
 

@@ -1,6 +1,6 @@
 ---
 title: "Native UI zum Theme hinzufügen"
-sourceRevision: "c96f45ac9a6826b673cdac04e1df2b27f0ee77fa8f41e403da57047a28d10da1"
+sourceRevision: "8b348aea5ad212e2fb90e51c3eee79c8c7ba4c712e5f49dafdbf047f9b0c741e"
 ---
 
 # Native UI zum Theme hinzufügen
@@ -15,26 +15,26 @@ Unter [Funktionsweise der Projektion](../../capacitor-native-ui/docs/native-ui.m
 
 ## 1. Das native Plugin installieren
 
-Diese Anleitung setzt eine Capacitor-8-Anwendung mit iOS-Projekt voraus. Für Cordova folgen Sie der separaten [Cordova-Einrichtung](cordova.md). Das reine Web-Theme lässt sich ohne Capacitor nutzen; native iOS-Steuerelemente benötigen zuvor ein eingerichtetes natives Projekt. Die unterstützten Ionic-, iOS- und Xcode-Versionen finden Sie in den [Native UI-Voraussetzungen](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#requirements).
+Diese Anleitung setzt eine Capacitor-9-Anwendung mit iOS-Projekt voraus. Für Cordova folgen Sie der separaten [Cordova-Einrichtung](cordova.md). Das reine Web-Theme lässt sich ohne Capacitor nutzen; native iOS-Steuerelemente benötigen zuvor ein eingerichtetes natives Projekt. Die unterstützten Ionic-, iOS- und Xcode-Versionen finden Sie in den [Native UI-Voraussetzungen](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#requirements).
 
 Theme und Native UI werden unabhängig versioniert. Installieren Sie eine Native UI-Version, die mit der deklarierten Peer-Abhängigkeit des Themes kompatibel ist, sowie Foldable als separate Anwendungsabhängigkeit:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Capacitors standardmäßige Plugin-Erkennung benötigt eine direkte Abhängigkeit; die allein über das Theme installierte Kopie registriert das native Plugin nicht.
 
-Behalten Sie das Stylesheet aus der [Theme-Einrichtung](setup.md), das das Vertical-Bars-Layout enthält. Verwenden Sie Foldable 8.5 oder neuer innerhalb von Version 8.
+Behalten Sie das Stylesheet aus der [Theme-Einrichtung](setup.md), das das Vertical-Bars-Layout enthält. Verwenden Sie Foldable 9.x.
 
 ## 2. Native Bedienelemente aktivieren
 
 Führen Sie den Code einmal nach dem Rendern von `ion-app` aus. Normale Steuerelemente und Vertical Bars sind standardmäßig aktiviert. Abonnieren Sie Änderungen vor dem Anwenden des anfänglichen Layouts:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 await enableNativeUI();

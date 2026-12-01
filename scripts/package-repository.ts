@@ -52,19 +52,65 @@ export async function resolveEnglishSourceRef(project: {
   return version ? `${project.releaseTagPrefix ?? 'v'}${version}` : 'main';
 }
 
+export function packageSourceRef(
+  project: { releaseTagPrefix?: string; englishDocsRef?: string },
+  version: string,
+): string {
+  return version.includes('-beta.pr') && project.englishDocsRef
+    ? project.englishDocsRef
+    : `${project.releaseTagPrefix ?? 'v'}${version}`;
+}
+
 export async function pinPackageSourceLinks(
   project: {
     repositoryUrl: string;
     packageName: string;
     releaseTagPrefix?: string;
     englishDocsAssetsRef?: string;
+    englishDocsRef?: string;
   },
   content: string,
 ): Promise<string> {
   const version = await pinnedVersionFor(project.packageName);
   if (!version) return content;
 
-  const tag = `${project.releaseTagPrefix ?? 'v'}${version}`;
+  const tag = packageSourceRef(project, version);
+  // Published guides can predate the coordinated Capacitor 9 npm channels.
+  if (
+    [
+      '@webview-native-ui/capacitor-plugin',
+      '@rdlabo/ionic-theme-ios27',
+      '@rdlabo/ionic-theme-md3',
+      '@webview-native-ui/engine',
+    ].includes(project.packageName)
+  ) {
+    if (project.packageName !== '@webview-native-ui/capacitor-plugin') {
+      content = content.replaceAll(
+        '@rdlabo/capacitor-native-ui',
+        '@webview-native-ui/capacitor-plugin',
+      );
+    }
+    content = content.replace(/^([ \t]*npm install [^\n]+)$/gm, (command) => {
+      if (
+        !command.includes('@webview-native-ui/capacitor-plugin') &&
+        !command.includes('@erkamyaman/capacitor-foldable')
+      )
+        return command;
+      return command
+        .replace(
+          /@webview-native-ui\/capacitor-plugin(?:@latest)?(?=\s|$)/g,
+          '@webview-native-ui/capacitor-plugin@next',
+        )
+        .replace(
+          /@rdlabo\/ionic-theme-ios27(?:@latest)?(?=\s|$)/g,
+          '@rdlabo/ionic-theme-ios27@beta',
+        )
+        .replace(
+          /@erkamyaman\/capacitor-foldable(?:@latest)?(?=\s|$)/g,
+          '@erkamyaman/capacitor-foldable@9',
+        );
+    });
+  }
   const assetTag = project.englishDocsAssetsRef
     ? await resolveEnglishSourceRef({ ...project, englishDocsRef: project.englishDocsAssetsRef })
     : tag;
@@ -79,7 +125,7 @@ export async function pinPackageSourceLinks(
       : repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // These app-local extension examples remain in the last monorepo release.
   // The current theme repository no longer contains these extension example files.
-  if (project.packageName === '@rdlabo/capacitor-native-ui') {
+  if (project.packageName === '@webview-native-ui/capacitor-plugin') {
     content = content
       .replaceAll(
         'https://github.com/webview-native-ui/capacitor-plugin/blob/main/docs/native-ui-extension-reference.md',

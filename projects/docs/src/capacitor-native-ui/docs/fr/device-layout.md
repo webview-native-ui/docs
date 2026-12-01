@@ -1,6 +1,6 @@
 ---
 title: "Démarrage et disposition de l’appareil"
-sourceRevision: "0daef9b9b205c8ca6d5eb604459f7f856fa549d2659b03adc687ba15d0f7bd29"
+sourceRevision: "e50c0aea133a453d987b3f94707d605d5be993556193101f1c17bdc0a8ac08a9"
 ---
 
 # Démarrage et disposition de l’appareil
@@ -13,7 +13,7 @@ Après le rendu de `ion-app`, abonnez-vous à `layoutChange`, puis lisez la disp
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {
@@ -25,7 +25,7 @@ void Foldable.addListener('layoutChange', () => void updateLayout().catch(consol
   .catch(console.error);
 ```
 
-Utilisez Foldable 8.5 ou ultérieur dans la version 8. Le résolveur renvoie `edge`, `inset` et `toolbarTop` en pixels CSS du viewport. Le thème applique ces valeurs à la disposition Web ; un bord nul rétablit la disposition ordinaire. Native UI gère séparément la projection des contrôles.
+Utilisez Foldable 9.x. Le résolveur renvoie `edge`, `inset` et `toolbarTop` en pixels CSS du viewport. Le thème applique ces valeurs à la disposition Web ; un bord nul rétablit la disposition ordinaire. Native UI gère séparément la projection des contrôles.
 
 ## Amorçage Angular
 
@@ -33,7 +33,7 @@ Dans `src/main.ts`, démarrez Native UI après l’amorçage Angular :
 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
 
@@ -51,7 +51,7 @@ Placez le code de disposition ci-dessus dans le callback `afterNextRender` exist
 Après le rendu de la coque de l’application, démarrez Native UI une fois et raccordez le code de disposition ci-dessus :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 void enableNativeUI().catch(console.error);
 ```

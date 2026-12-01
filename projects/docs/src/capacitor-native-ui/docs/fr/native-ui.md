@@ -1,6 +1,6 @@
 ---
 title: "Native UI"
-sourceRevision: "38d10d5c47c607c1f1c617622d1d724f41a8e12ceb4e8203955b4cce30f6972d"
+sourceRevision: "ae25871eb1b7abd5bd4bd35d8d356be02b2075238d0f069bd2823c7cfbd1750e"
 ---
 
 # Native UI
@@ -18,14 +18,14 @@ Vous utilisez déjà le thème iOS ? Suivez [Ajouter Native UI à votre thème](
 Installez le package natif comme dépendance directe pour que Capacitor le découvre :
 
 ```bash
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 npx cap sync ios
 ```
 
 Commencez par la [configuration standard](setup.md). Son préréglage de thème, son service de l’appareil et son unique appel de démarrage comprennent Vertical Bars par défaut. Ce qui suit est la référence de l’API du runtime, pas un nouvel appel de démarrage :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const shell = await enableNativeUI();
 ```
@@ -33,7 +33,7 @@ const shell = await enableNativeUI();
 `enableNativeUI()` lit aussi le rayon effectif du coin supérieur gauche de la WebView et l’applique aux transitions. Pour configurer uniquement la transition sans activer les contrôles natifs, appelez :
 
 ```ts
-import { configureNativeTransition } from '@rdlabo/capacitor-native-ui';
+import { configureNativeTransition } from '@webview-native-ui/capacitor-plugin';
 
 await configureNativeTransition();
 ```
@@ -59,12 +59,12 @@ Avec Engine 1.0.7, la préparation des captures utilise le même réglage. Avec 
 | Plugin installé ou mis à jour | Exécutez `npx cap sync ios`, puis recompilez l’application native. |
 | SPM ou CocoaPods | Conservez le gestionnaire de dépendances existant ; les deux sont pris en charge. |
 | Migration facultative de CocoaPods vers SPM | Exécutez `npx cap spm-migration-assistant`, puis liez le package généré `CapApp-SPM` à la cible de l’application dans Xcode. |
-| Effet de verre natif ordinaire | Nécessite Xcode 26+, Capacitor 8 et iOS 26+. |
+| Effet de verre natif ordinaire | Nécessite Xcode 26+, Capacitor 9 et iOS 26+. |
 | Web, Android, SSR ou anciennes versions d’iOS | Conservez l’implémentation Web. |
 
 Aucun enregistrement par page, liste de composants, callback natif ou contrôleur de vue Swift n’est requis.
 
-Cette fonctionnalité s’active explicitement. Le point d’entrée ordinaire du thème `@rdlabo/ionic-theme-ios27` n’importe pas Capacitor. Les points d’entrée natifs nécessitent `@capacitor/core`, y compris dans les compilations navigateur. Capacitor détecte et compile tout de même les sources natives lors de la synchronisation si `@rdlabo/capacitor-native-ui` est une dépendance directe du projet, même sans appel à `enableNativeUI()`.
+Cette fonctionnalité s’active explicitement. Le point d’entrée ordinaire du thème `@rdlabo/ionic-theme-ios27` n’importe pas Capacitor. Les points d’entrée natifs nécessitent `@capacitor/core`, y compris dans les compilations navigateur. Capacitor détecte et compile tout de même les sources natives lors de la synchronisation si `@webview-native-ui/capacitor-plugin` est une dépendance directe du projet, même sans appel à `enableNativeUI()`.
 
 L’apparence native claire/sombre est résolue depuis le style calculé de chaque source. Consultez [Apparence claire et sombre](appearance.md) pour l’héritage du thème, les priorités, les mises à jour à chaud et le comportement partagé de Vertical Bars.
 
@@ -425,7 +425,7 @@ try {
 }
 ```
 
-Pour un arrière-plan non interactif couvert par une superposition personnalisée, utilisez `shell.suspend({ covered: true })` afin de réutiliser les images natives préparées. Cela fonctionne avec des sources HTML sans Ionic ni CSS de thème. Les images conservent les dimensions de la capture native et leur décalage par rapport au DOM source ; elles ne redimensionnent pas les contrôles de l’application. Le navigateur applique ensuite les translations et changements d’échelle avec la source. Reprenez après la fermeture de la superposition pour restaurer Native UI en direct. Aucune image n’est capturée sur le chemin de présentation ; les images manquantes ou les binaires natifs non compatibles conservent le repli Web existant. Les extensions Compose locales à l’application sur Android utilisent le même transfert sur l’API 26+, y compris pour un contenu translucide capturé avec son arrière-plan ; les API 24–25 conservent le repli Web pour les surfaces couvertes. Utilisez `suspend()` sans options chaque fois que les contrôles Web doivent rester interactifs, y compris pendant la navigation. Une suspension simple prend priorité sur une suspension couverte imbriquée.
+Pour un arrière-plan non interactif couvert par une superposition personnalisée, utilisez `shell.suspend({ covered: true })` afin de réutiliser les images natives préparées. Cela fonctionne avec des sources HTML sans Ionic ni CSS de thème. Les images conservent les dimensions de la capture native et leur décalage par rapport au DOM source ; elles ne redimensionnent pas les contrôles de l’application. Le navigateur applique ensuite les translations et changements d’échelle avec la source. Reprenez après la fermeture de la superposition pour restaurer Native UI en direct. Aucune image n’est capturée sur le chemin de présentation ; les images manquantes ou les binaires natifs non compatibles conservent le repli Web existant. Les extensions Compose locales à l’application sur Android utilisent le même transfert sur l’API 26+, y compris pour un contenu translucide capturé avec son arrière-plan . Utilisez `suspend()` sans options chaque fois que les contrôles Web doivent rester interactifs, y compris pendant la navigation. Une suspension simple prend priorité sur une suspension couverte imbriquée.
 
 Les suspensions peuvent être imbriquées et `resume()` est idempotent. La projection native ne reprend qu’après la libération de toutes les suspensions actives, à partir du DOM actuel et non d’un instantané périmé.
 
@@ -435,7 +435,7 @@ Le matériau et l’apparence des contrôles natifs suivent la version d’iOS e
 
 La prise en charge d’iPhone Duo, y compris Vertical Bars autonome, est stable à partir de la version 2.0.0.
 
-Le point d’entrée autonome Vertical Control Area (`@rdlabo/capacitor-native-ui/vertical-bars`) fonctionne avec la disposition Web fournie par l’application. Le package de thème propose une [feuille de style de rail autonome](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout), `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css`, utilisable sans charger toute l’apparence iOS 27. Appelez `enableNativeUI({ controls: 'verticalOnly' })` pour ce cas d’usage ; sa sélection par défaut cible les contrôles placés dans la zone verticale. Les applications qui appellent déjà `enableNativeUI()` doivent conserver cet unique runtime au lieu de démarrer les deux. Consultez [Disposition de l’appareil et panneaux divisés](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout) pour la configuration complète, y compris la posture de la charnière et la disposition à panneaux divisés pour les applications qui n’utilisent pas du tout ce shell.
+Le point d’entrée autonome Vertical Control Area (`@webview-native-ui/capacitor-plugin/vertical-bars`) fonctionne avec la disposition Web fournie par l’application. Le package de thème propose une [feuille de style de rail autonome](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout), `@rdlabo/ionic-theme-ios27/dist/css/vertical-bars.css`, utilisable sans charger toute l’apparence iOS 27. Appelez `enableNativeUI({ controls: 'verticalOnly' })` pour ce cas d’usage ; sa sélection par défaut cible les contrôles placés dans la zone verticale. Les applications qui appellent déjà `enableNativeUI()` doivent conserver cet unique runtime au lieu de démarrer les deux. Consultez [Disposition de l’appareil et panneaux divisés](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout) pour la configuration complète, y compris la posture de la charnière et la disposition à panneaux divisés pour les applications qui n’utilisent pas du tout ce shell.
 
 Vertical Bars utilise un `TabView` et une barre d’outils SwiftUI dans le rail système. Ionic reste la source des libellés, icônes, états sélectionné/désactivé et actions. Consultez [Vertical Bars](vertical-bars.md) pour la disposition du rail, le repli natif et les superpositions prises en charge.
 

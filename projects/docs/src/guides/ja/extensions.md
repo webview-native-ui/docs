@@ -1,6 +1,6 @@
 ---
 title: '独自のネイティブUIを作る'
-sourceRevision: '37f9d083616edac03d3d061e002e3bddfe49b4b0893522155e8ff29a649d1aed'
+sourceRevision: '9bb37a3180512fa416304108f172d36acc48acdc8ef025e58795ce0a59938a0b'
 headingAliases:
   '5.-%E5%86%8D%E3%83%93%E3%83%AB%E3%83%89%E3%81%97%E3%81%A6%E7%8A%B6%E6%85%8B%E3%81%A8%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B': '5.-%E5%86%8D%E3%83%93%E3%83%AB%E3%83%89%E3%81%97%E3%81%A6%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B'
   '2.-%E5%85%B1%E9%80%9A%E3%81%AEdom-reader%E3%82%92%E5%AE%9A%E7%BE%A9%E3%81%99%E3%82%8B': '2.-web%E3%81%AE%E7%8A%B6%E6%85%8B%E3%81%A8%E6%93%8D%E4%BD%9C%E3%82%92%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8B'
@@ -120,7 +120,7 @@ app.counterは、この定義と、次の手順で追加するSwiftUI／Compose�
 
 <!-- prettier-ignore -->
 ```diff:src/native-ui/counter.ts
-+ import { defineNativeUI } from '@rdlabo/capacitor-native-ui';
++ import { defineNativeUI } from '@webview-native-ui/capacitor-plugin';
 + 
 + export const counter = defineNativeUI({
 +   name: 'app.counter',
@@ -197,31 +197,16 @@ iOS 26以降・Xcode 26以降が対象です。npx cap sync iosを実行し、Co
 
 ## 3b. AndroidにComposeを登録する
 
-Android API 24以降が対象です。npx cap sync androidを実行し、既存のGradle設定へ差分を適用します。Applicationクラスがある場合は、そのクラスへApp.ktの変更を加えます。ない場合はnew Applicationの差分とmanifestの差分を使います。com.example.appはアプリのパッケージ名へ読み替えてください。
+Android API 26以降が対象です。npx cap sync androidを実行し、既存のGradle設定へ差分を適用します。Applicationクラスがある場合は、そのクラスへApp.ktの変更を加えます。ない場合はnew Applicationの差分とmanifestの差分を使います。com.example.appはアプリのパッケージ名へ読み替えてください。
 
-ルートのbuildファイルは、Kotlin設定済みならKotlin configured、未設定ならKotlin not configuredの差分を選びます。設定済みのKotlinバージョンは維持し、未設定の場合はプラグインの既定値2.2.20を追加します。
-
-<!-- prettier-ignore -->
-```diff:android/build.gradle (Kotlin configured)
-@@
-   ext.kotlin_version = '2.2.20'
-   dependencies {
-     classpath 'com.android.tools.build:gradle:8.13.0'
-+     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-+     classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
-   }
- }
-```
+Android の同期後、ルートのビルドファイルに Compose コンパイラーを追加します。Capacitor 9 の AGP 9.4.1 は Kotlin 2.2.10 を内蔵しています。
 
 <!-- prettier-ignore -->
-```diff:android/build.gradle (Kotlin not configured)
+```diff:android/build.gradle
 @@
- buildscript {
-+   ext.kotlin_version = '2.2.20'
    dependencies {
-     classpath 'com.android.tools.build:gradle:8.13.0'
-+     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-+     classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
+     classpath 'com.android.tools.build:gradle:9.4.1'
++     classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10'
    }
  }
 ```
@@ -230,13 +215,12 @@ Android API 24以降が対象です。npx cap sync androidを実行し、既存�
 ```diff:android/app/build.gradle
 @@
  apply plugin: 'com.android.application'
-+ apply plugin: 'kotlin-android'
 + apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
  android {
      namespace 'com.example.app'
 +     buildFeatures {
-+         compose true
++         compose = true
 +     }
      defaultConfig { applicationId 'com.example.app' }
  }

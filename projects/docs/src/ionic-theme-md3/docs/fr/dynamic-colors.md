@@ -1,6 +1,6 @@
 ---
 title: Android Dynamic Color
-sourceRevision: "af8ad1eca1896f582ca5e4e5603a156d18031e7e17da39628701bef9270b699f"
+sourceRevision: "673b964a9b140c6feb69bcddda8f9cbb4174ec888563fb91ebd93ba735383345"
 ---
 
 # Android Dynamic Color
@@ -9,7 +9,7 @@ sourceRevision: "af8ad1eca1896f582ca5e4e5603a156d18031e7e17da39628701bef9270b699
 
 Les couleurs dynamiques sont prises en charge et facultatives. Android 12 et versions ultérieures fournissent des palettes Material claires et sombres ; ce paquet convertit leurs rôles avec les algorithmes du générateur de couleurs Ionic Docs. Les anciennes versions d’Android, iOS et le Web utilisent la palette Ionic existante et les couleurs par défaut des composants. Consultez le [système de couleurs](color-system.md) : les palettes Ionic suffisent à elles seules ; les rôles Material natifs ne font qu’affiner les tokens CSS facultatifs.
 
-Importez les API `getDynamicColorScheme` et `addDynamicColorListener` depuis le point d’entrée racine de `@rdlabo/capacitor-native-ui`. Il n’est pas nécessaire d’activer la projection Native UI. Le helper de conversion du thème reste disponible dans `@rdlabo/ionic-theme-md3/dynamic-colors`.
+Importez les API `getDynamicColorScheme` et `addDynamicColorListener` depuis le point d’entrée racine de `@webview-native-ui/capacitor-plugin`. Il n’est pas nécessaire d’activer la projection Native UI. Le helper de conversion du thème reste disponible dans `@rdlabo/ionic-theme-md3/dynamic-colors`.
 
 ## Exemple de couleurs sur un appareil
 
@@ -22,7 +22,7 @@ Pixel 8a sous Android 17, avec les couleurs Material You facultatives activées.
 Installez le thème et le fournisseur natif dans votre application Capacitor :
 
 ```sh
-npm install @rdlabo/ionic-theme-md3 @rdlabo/capacitor-native-ui
+npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@next
 npx cap sync android
 npx cap run android
 ```
@@ -38,7 +38,7 @@ Suivez l’[installation du thème](../README.md) pour l’ordre des feuilles de
 Pour Ionic Angular, `@ionic/angular/css/palettes/dark.class.css` est équivalent. Initialisez une seule fois au démarrage de l’application dans le navigateur, une fois le DOM créé. Ce helper écrit dans un document et ne doit pas s’exécuter lors du rendu serveur.
 
 ```ts
-import { getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
+import { getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 
 const theme = await enableDynamicColors({

@@ -1,6 +1,6 @@
 ---
 title: "Cordova einrichten"
-sourceRevision: "07b45f9b135f41690d411c8e630f95c0d7be1090936d7401b69a22fa33298403"
+sourceRevision: "e7aabfaf7b837e6447b5d855aec2e5d20925765b53ffcea082e5cd15fad74f23"
 ---
 
 Installieren Sie das Theme im Web-Projekt nach der [Cordova-Einrichtung](/cordova-native-ui/docs/readme).
@@ -21,7 +21,7 @@ Behalten Sie die Ionic-Basisstile bei und wählen Sie das Preset für Ihre Dunke
 
 Importieren Sie JavaScript-Helfer aus dem Theme. Ordnen Sie im Web-Bundler den exakten Modulnamen
 
-`@rdlabo/capacitor-native-ui/integration` → `@webview-native-ui/cordova-plugin/integration`
+`@webview-native-ui/capacitor-plugin/integration` → `@webview-native-ui/cordova-plugin/integration`
 
 ```ts
 // vite.config.ts

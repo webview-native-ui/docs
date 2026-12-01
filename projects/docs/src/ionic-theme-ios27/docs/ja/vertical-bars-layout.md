@@ -7,7 +7,7 @@ title: Vertical Bars のレイアウト
 この任意のテーマスタイルシートは縦向きレール周辺の Web の余白と配置を管理します。iOS 27 の外観全体を読み込まず、既存のテーマと併用できます。ネイティブ描画と状態の同期は、別途 [Capacitor Native UI](/capacitor-native-ui/docs/vertical-bars) が提供します。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
 ```scss
@@ -48,7 +48,7 @@ CSS とネイティブ描画は物理座標を扱うため、クラスも物理�
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const metrics = await resolveVerticalBarsLayout(Foldable);
@@ -107,7 +107,7 @@ setVerticalBarsLayout({ edge: null }); // 通常の Web レイアウトを復元
 npx cap sync
 ```
 
-iPhone Duo の iOS 27.1 API には Capacitor 8.5 以降と Xcode 27.1 以降を使用します。標準設定では Foldable が配置と折りたたみ状態を提供します。ブラウザーシミュレーションでは一時的に購読を固定のレイアウト値へ置き換えられます。プラグインの `ionic-tabs.css` とこのパッケージのレール投影は併用しないでください。同じタブの配置を両方が変更してしまいます。
+iPhone Duo の iOS 27.1 API には Capacitor 9 以降と Xcode 27.1 以降を使用します。標準設定では Foldable が配置と折りたたみ状態を提供します。ブラウザーシミュレーションでは一時的に購読を固定のレイアウト値へ置き換えられます。プラグインの `ionic-tabs.css` とこのパッケージのレール投影は併用しないでください。同じタブの配置を両方が変更してしまいます。
 
 `ion-app` のマウント後、デバイス状態を `applyFoldStateClasses` に渡します。購読とクリーンアップはアプリが管理します。折りたたみ状態に応じたレイアウトに投影ランタイムは不要です。
 

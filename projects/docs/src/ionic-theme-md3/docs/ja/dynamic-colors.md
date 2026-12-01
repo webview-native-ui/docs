@@ -9,7 +9,7 @@ sourceRevision: "3d6692bfba465d82c86b92570ee66682c44f046530492028bbc9d55e9f80e3e
 
 動的な配色に対応しており、任意で有効にできます。Android 12以降がライトとダークのMaterial配色を提供し、このパッケージはIonic Docsのカラージェネレーターのアルゴリズムで各ロールを変換します。古いAndroid、iOS、Webでは既存のIonicパレットとコンポーネントのデフォルト色を使います。[カラーシステム](color-system.md)を参照してください。Ionicパレットだけで十分であり、ネイティブのMaterialロールは任意のCSSトークンを補うだけです。
 
-`getDynamicColorScheme`と`addDynamicColorListener`のAPIは、`@rdlabo/capacitor-native-ui`のルートエントリーポイントからインポートします。Native UIの投影を有効にする必要はありません。テーマの変換ヘルパーは引き続き`@rdlabo/ionic-theme-md3/dynamic-colors`から利用できます。
+`getDynamicColorScheme`と`addDynamicColorListener`のAPIは、`@webview-native-ui/capacitor-plugin`のルートエントリーポイントからインポートします。Native UIの投影を有効にする必要はありません。テーマの変換ヘルパーは引き続き`@rdlabo/ionic-theme-md3/dynamic-colors`から利用できます。
 
 ## デバイスの配色例
 
@@ -22,7 +22,7 @@ Android 17を実行するPixel 8aで、任意のMaterial Youの配色を有効�
 Capacitorアプリケーションにテーマとネイティブプロバイダーをインストールします。
 
 ```sh
-npm install @rdlabo/ionic-theme-md3 @rdlabo/capacitor-native-ui
+npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@next
 npx cap sync android
 npx cap run android
 ```
@@ -38,7 +38,7 @@ Ionicとテーマのスタイルシートの順序は、[テーマのインス�
 Ionic Angularでは`@ionic/angular/css/palettes/dark.class.css`も同等です。ブラウザー内でDOMの生成後、アプリ起動時に一度だけ初期化します。このヘルパーはドキュメントに書き込むため、サーバーレンダリング中に実行してはいけません。
 
 ```ts
-import { getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
+import { getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 
 const theme = await enableDynamicColors({

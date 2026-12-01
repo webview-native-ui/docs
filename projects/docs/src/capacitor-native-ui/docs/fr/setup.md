@@ -1,21 +1,23 @@
 ---
 title: "Configurer Native UI dans une application Ionic"
-sourceRevision: "27561a11a6125111875bc9bc277ac829aa9c566cf1f28c9ededdb9ac3312f212"
+sourceRevision: "120b981b6627892fea144b4c1eb22f9b1ee4a10d5f2f5219ccb09224de1f3b90"
 ---
 
 # Configurer Native UI dans une application Ionic
 
-Ce guide concerne les applications Ionic utilisant Capacitor 8 et le thème iOS 27. Pour conserver votre thème actuel, suivez le [guide du thème existant](ionic-vertical-bars.md).
+Ce guide concerne les applications Ionic utilisant Capacitor 9 et le thème iOS 27. Pour conserver votre thème actuel, suivez le [guide du thème existant](ionic-vertical-bars.md).
 
 Installez les packages, configurez le thème et démarrez Native UI. Les contrôles ordinaires et **Vertical Bars sont activés par défaut** ; l’appareil détermine si un rail natif est disponible.
+
+Si votre app utilise `@rdlabo/capacitor-native-ui` — [Passer au nouveau paquet npm](migration.md#move-to-the-new-npm-package).
 
 ## 1. Installer les packages
 
 ```sh
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
 ```
 
-Utilisez une application Ionic existante avec Capacitor 8 et un projet iOS. La configuration standard utilise le préréglage du thème iOS 27 et Foldable 8.5 ou ultérieur dans la version majeure 8.
+Utilisez une application Ionic existante avec Capacitor 9 et un projet iOS. La configuration standard utilise le préréglage du thème iOS 27 et Foldable 9.x.
 
 ## 2. Configurer le thème
 
@@ -49,7 +51,7 @@ La feuille de style comprend la disposition du rail et la palette sombre systèm
 Après le montage de la structure de l’application, démarrez le runtime par défaut :
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 await enableNativeUI();
 ```
@@ -59,7 +61,7 @@ La configuration standard comprend aussi cette connexion de disposition après l
 
 ```ts
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 const updateLayout = async () => {

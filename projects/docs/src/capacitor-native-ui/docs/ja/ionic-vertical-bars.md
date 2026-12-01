@@ -16,7 +16,7 @@ Vertical Bars は Native UI のデフォルト構成に含まれます。この�
 | アプリ | 開始点 | 追加するもの |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | 独自テーマ、Ionic 標準、その他のテーマの Ionic コンポーネント | [以下の Ionic 設定](#try-it-in-your-existing-ionic-app) | Foldable のデバイス配置、単独のレール CSS、Ionic Native UI アダプター。既存テーマは維持。 |
-| Ionic コンポーネントなし（HTML、React、Vue、Angular など） | [HTML 設定](framework-independent.md)、次に[デバイスレール設定](framework-independent.md#device-placement-for-vertical-bars) | `@rdlabo/capacitor-native-ui/core` と Foldable。アプリがレール配置を提供し、テーマパッケージは不要。 |
+| Ionic コンポーネントなし（HTML、React、Vue、Angular など） | [HTML 設定](framework-independent.md)、次に[デバイスレール設定](framework-independent.md#device-placement-for-vertical-bars) | `@webview-native-ui/capacitor-plugin/core` と Foldable。アプリがレール配置を提供し、テーマパッケージは不要。 |
 | すでに iOS 27 テーマと Native UI を使用 | [デバイス配置を接続](vertical-bars.md#use-with-capacitor-foldable) | 既存ランタイムを再利用。別のものを起動しない。 |
 
 **Ionic を使わない場合は、以下ではなく HTML ガイドに従ってください。** `@rdlabo/ionic-theme-ios27`、`vertical-bars.css`、`ion-app`、Ionic の遷移アニメーションは不要です。明示的な HTML ボタンと戻るボタンに対応し、任意の HTML タブは自動変換しません。ブラウザープレビューにはアプリで装飾した `webHost`、ネイティブレールには対応 iOS ハードウェア・ソフトウェアも必要です。
@@ -29,10 +29,10 @@ iPhone Duo 対応と Vertical Bars は 2.0.0 から安定版です。
 
 ### 1. インストールして単独スタイルシートを読み込む
 
-既存の Ionic アプリ（Ionic `>=9 <10`、Capacitor 8）を使用します。既存の Foldable は[配置 API の要件](vertical-bars.md#use-with-capacitor-foldable)であるバージョン 8 の 8.5 以降を満たす必要があります。Native UI、レイアウトスタイルシートのパッケージ、必須のデバイス状態プラグインを一緒に導入します。
+既存の Ionic アプリ（Ionic `>=9 <10`、Capacitor 9）を使用します。既存の Foldable は[配置 API の要件](vertical-bars.md#use-with-capacitor-foldable)である9.xを満たす必要があります。Native UI、レイアウトスタイルシートのパッケージ、必須のデバイス状態プラグインを一緒に導入します。
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 既存テーマのインポートを維持し、グローバル Sass に追加します。

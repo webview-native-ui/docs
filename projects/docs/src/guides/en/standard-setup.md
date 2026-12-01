@@ -13,13 +13,15 @@ Set up an existing Ionic + Capacitor app with iOS 26 as its base iOS theme, iOS 
 
 ## 1. Install the packages
 
+Use Node.js 24 or later and a [Capacitor 9 app](https://capacitorjs.com/docs/updating/9-0) with iOS 16+ or Android API 26+ (compileSdk 37). Install the plugin from `next` and the iOS 27 theme from `beta`. For an existing app, replace the old package and update its imports. Engine 1.0.11 declares a Capacitor 8 peer. For strict npm installs, apply the [app-level override](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package) first.
+
 ```sh
-npm install @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios26 \
-  @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 \
-  @erkamyaman/capacitor-foldable@8
+npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios26 \
+  @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3 \
+  @erkamyaman/capacitor-foldable@9
 ```
 
-Use Foldable 8.5 or later within major version 8 for bar placement.
+Use Foldable 9.x for bar placement.
 
 ## 2. Configure both themes
 
@@ -127,9 +129,9 @@ The themes are configured. Create the new shared module using its all-added diff
 <!-- prettier-ignore -->
 ```diff:src/native-ui.ts
 + import { Capacitor } from '@capacitor/core';
-+ import { enableNativeUI, getDynamicColorScheme, addDynamicColorListener } from '@rdlabo/capacitor-native-ui';
++ import { enableNativeUI, getDynamicColorScheme, addDynamicColorListener } from '@webview-native-ui/capacitor-plugin';
 + import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
++ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 + import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 + import { enableDynamicColors } from '@rdlabo/ionic-theme-md3/dynamic-colors';
 + 
