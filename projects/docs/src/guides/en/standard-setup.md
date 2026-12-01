@@ -13,11 +13,11 @@ Set up an existing Ionic + Capacitor app with iOS 26 as its base iOS theme, iOS 
 
 ## 1. Install the packages
 
-Use Node.js 24 or later and a [Capacitor 9 app](https://capacitorjs.com/docs/updating/9-0) with iOS 16+ or Android API 26+ (compileSdk 37). Install the plugin from `next` and the iOS 27 theme from `beta`. For an existing app, replace the old package and update its imports. Engine 1.0.11 declares a Capacitor 8 peer. For strict npm installs, apply the [app-level override](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package) first.
+Use Node.js 24 or later and a [Capacitor 9 app](https://capacitorjs.com/docs/updating/9-0) with iOS 16+ or Android API 26+ (compileSdk 37). Install the plugin and the iOS 27 theme from `next`. For an existing app, replace the old package and update its imports. Engine 1.0.11 declares a Capacitor 8 peer. For strict npm installs, apply the [app-level override](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package) first.
 
 ```sh
 npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios26 \
-  @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3 \
+  @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 \
   @erkamyaman/capacitor-foldable@9
 ```
 

@@ -103,7 +103,7 @@ export async function pinPackageSourceLinks(
         )
         .replace(
           /@rdlabo\/ionic-theme-ios27(?:@latest)?(?=\s|$)/g,
-          '@rdlabo/ionic-theme-ios27@beta',
+          '@rdlabo/ionic-theme-ios27@next',
         )
         .replace(
           /@erkamyaman\/capacitor-foldable(?:@latest)?(?=\s|$)/g,

@@ -2,7 +2,7 @@
 title: 既存テーマで使う Vertical Bars
 headingAliases:
   '4.-%E3%83%93%E3%83%AB%E3%83%89%E3%83%BB%E5%90%8C%E6%9C%9F%E3%81%97%E3%81%A6-iphone-duo-%E3%81%A7%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B': '4.-%E3%83%93%E3%83%AB%E3%83%89%E3%83%BB%E5%90%8C%E6%9C%9F%E3%81%97%E3%81%A6ios%E3%81%A7%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B'
-sourceRevision: "28810afe694403f9b0a7a5a3f5db8eaf512302c7a3741e22f9c363a66758319c"
+sourceRevision: "a78f4dce1cc8cc638774950705a44709448b1dcda34f1da684f1105cf6a628d2"
 ---
 
 Vertical Bars は Native UI のデフォルト構成に含まれます。このガイドでは標準の iOS 27 テーマではなく、既存の Web テーマを維持する場合を扱います。
@@ -32,7 +32,7 @@ iPhone Duo 対応と Vertical Bars は 2.0.0 から安定版です。
 既存の Ionic アプリ（Ionic `>=9 <10`、Capacitor 9）を使用します。既存の Foldable は[配置 API の要件](vertical-bars.md#use-with-capacitor-foldable)である9.xを満たす必要があります。Native UI、レイアウトスタイルシートのパッケージ、必須のデバイス状態プラグインを一緒に導入します。
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 既存テーマのインポートを維持し、グローバル Sass に追加します。

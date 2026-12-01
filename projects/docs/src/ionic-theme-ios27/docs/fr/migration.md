@@ -1,6 +1,6 @@
 ---
 title: "Migration du thème"
-sourceRevision: "3e96137e076073d55d585c13c3bf65270671fafdcbe17d2ebc75f376e47321a3"
+sourceRevision: "f5d6c4096e7e93eb1f351f0d62edce8099964fca021b1eadc11cfb7fb2333cb2"
 ---
 
 Ce guide explique comment mettre à jour le thème iOS 27 et son intégration Capacitor. Pour Cordova, installez le thème séparément en suivant le [guide de configuration Cordova](cordova.md).
@@ -80,13 +80,13 @@ Cette section décrit la même mise à niveau dans les guides du thème et de Na
 Pour les applications utilisant seulement le thème, mettez celui-ci à jour :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta
+npm install @rdlabo/ionic-theme-ios27@next
 ```
 
 Pour les applications utilisant la géométrie du rail de l’appareil ou Native UI, mettez à jour les trois packages, y compris Foldable. Leurs versions sont indépendantes ; utilisez des versions compatibles selon la dépendance pair du thème :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 L’import du résolveur ci-dessous fournit les valeurs de disposition sans activer la projection native. Les applications utilisant seulement le thème, sans rail de l’appareil, peuvent ignorer l’étape de géométrie.
@@ -148,7 +148,7 @@ Ajoutez le package natif comme dépendance directe, mettez à jour les imports, 
 Installez Foldable avec le thème dans la configuration standard :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 Remplacez les anciennes API de disposition par des abonnements Foldable :
@@ -172,7 +172,7 @@ Pour une application utilisant `@rdlabo/ionic-theme-ios26`, la migration recomma
 Conservez le package iOS 26 et ajoutez iOS 27. Le nouveau thème nécessite `@ionic/core` 8.8.1 ou ultérieur, avec Ionic 8 ou 9.
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 ### 2. Rendre les styles adaptatifs

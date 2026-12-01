@@ -73,7 +73,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 デバイスのレール寸法や Native UI を使うアプリでは、Foldable を含む3つのパッケージをすべて更新します。これらは独立してバージョン管理されています。テーマの peer dependency に従って互換性のあるバージョンを使ってください。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 以下のリゾルバーのインポートは、ネイティブ投影を有効にせずレイアウト値を取得します。デバイスのレールを使わないテーマ専用アプリでは、デバイス寸法の手順を省略できます。
@@ -151,13 +151,13 @@ Native UI は 2.0.0 で Preview を卒業し、正式サポートになりまし
 テーマのみのアプリはテーマパッケージを更新し、既存インポートと CSS/Sass パスを維持します。ネイティブ起動やプラグイン設定は不要です。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 両方を使う場合は、両パッケージをアプリの直接依存に追加します。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 既存の Web 外観でネイティブコントロールを使うには [Native UI のみ](setup.md)を参照してください。直接導入し、既存の Web スタイルを維持します。対象選択にテーマ変数は不要になりました。Web レイアウトはアプリ・テーマの責務です。ネイティブ起動には Capacitor 9、Ionic アダプターには Ionic 8/9 の 8.8.1 以降が必要です。`/core` に Ionic は不要です。

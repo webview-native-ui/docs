@@ -1,3 +1,4 @@
+import { addCapacitorReleaseNote } from './capacitor-release-note';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import fm from 'front-matter';
@@ -41,7 +42,7 @@ async function renderGuide(root: string, slug: string): Promise<Record<string, G
       ios26OnlyHeadings?: string[];
       iosOnlyHeadings?: string[];
     }>(raw);
-    const body = parsed.body.trim();
+    const body = addCapacitorReleaseNote(parsed.body.trim(), code);
     const title = body.match(/^# (.+)$/m)?.[1];
     if (!title) throw new Error(`${source}: title is required`);
     const content = body.replace(/^# .+\n/, '').trim();

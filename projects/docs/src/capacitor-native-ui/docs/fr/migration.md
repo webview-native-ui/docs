@@ -1,6 +1,6 @@
 ---
 title: "Migration"
-sourceRevision: "3248918bf72e11521d24d63dee1b963534659b17d0d37b129aea71caddf2643d"
+sourceRevision: "e159dbe86f3719f26d3cadb9370f80dfd7d6ed76811fe3bffb098f0418102a4a"
 ---
 
 # Migration
@@ -74,7 +74,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 Pour les applications utilisant la géométrie du rail de l’appareil ou Native UI, mettez à jour les trois packages, y compris Foldable. Leurs versions sont indépendantes ; utilisez des versions compatibles selon la dépendance pair du thème :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 L’import du résolveur ci-dessous fournit les valeurs de disposition sans activer la projection native. Les applications utilisant seulement le thème, sans rail de l’appareil, peuvent ignorer l’étape de géométrie.
@@ -152,13 +152,13 @@ Le thème et Native UI sont versionnés indépendamment. Si vous utilisez les de
 Pour une application utilisant seulement le thème, mettez à jour ce package. Conservez les imports et chemins CSS/Sass existants ; aucun démarrage natif ni configuration du plugin n’est nécessaire.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 Pour une application utilisant le thème et les contrôles natifs, installez les deux comme dépendances directes :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 Pour des contrôles natifs avec votre apparence Web existante, suivez [Native UI seul](setup.md). Installez directement le package natif et conservez vos styles Web. Le plugin n’a plus besoin des variables du thème pour sélectionner les contrôles compatibles ; la disposition Web relève de l’application ou du thème. Le démarrage natif nécessite Capacitor 9. L’adaptateur Ionic nécessite Ionic 8.8.1 ou ultérieur dans les versions 8 ou 9 ; `/core` ne nécessite pas Ionic.

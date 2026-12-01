@@ -82,7 +82,7 @@
     "@ionic/core": "8.8.19",
     "@rdlabo/eslint-plugin-rules": "22.1.1",
     "@rdlabo/ionic-theme-ios26": "9.5.0",
-    "@rdlabo/ionic-theme-ios27": "2.2.0-beta.pr381.sha043de2ab18c9",
+    "@rdlabo/ionic-theme-ios27": "2.3.0-0",
     "@rdlabo/ionic-theme-md3": "9.3.0",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/express": "^5.0.1",

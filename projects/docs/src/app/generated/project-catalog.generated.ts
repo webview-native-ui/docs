@@ -211,7 +211,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.2.0-beta.pr381.sha043de2ab18c9",
+    "version": "2.3.0-0",
     "description": "iOS 27 styling, motion, and Web layout for Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -845,7 +845,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.2.0-beta.pr381.sha043de2ab18c9",
+    "version": "2.3.0-0",
     "description": "Ionic向けのiOS 27スタイル、アニメーション、Webレイアウト。",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -1479,7 +1479,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.2.0-beta.pr381.sha043de2ab18c9",
+    "version": "2.3.0-0",
     "description": "Styles, animations et disposition Web iOS 27 pour Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -2113,7 +2113,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.2.0-beta.pr381.sha043de2ab18c9",
+    "version": "2.3.0-0",
     "description": "iOS-27-Stile, Animationen und Web-Layout für Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [

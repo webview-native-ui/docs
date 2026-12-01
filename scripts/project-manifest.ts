@@ -403,7 +403,8 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     repositoryUrl: 'https://github.com/webview-native-ui/ionic-theme-ios27',
     englishDocsRef: '043de2ab18c9648fd39fc51e9beb7b7867e636b0',
     englishDocsAssetsRef: 'c70beb9d1e5b39de696b2b2c47a3d9bc5ffcdfbe',
-    releaseNotesUrl: 'https://github.com/webview-native-ui/ionic-theme-ios27/pull/381',
+    releaseNotesUrl:
+      'https://github.com/webview-native-ui/ionic-theme-ios27/releases/tag/ios27-v2.3.0-0',
     demoUrl: 'https://ionic-theme-ios27.rdlabo.dev/',
     category: 'frontend-tools',
     icon: 'theme',

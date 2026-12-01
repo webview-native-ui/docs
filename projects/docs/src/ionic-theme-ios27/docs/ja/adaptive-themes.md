@@ -11,7 +11,7 @@ title: iOS 26、iOS 27、MD3 のテーマを使う
 既存の Ionic 8 または 9 アプリ（`@ionic/core` 8.8.1 以降）に両方のテーマをインストールします。
 
 ```bash
-npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 ## 2. スタイルを読み込む
@@ -110,7 +110,7 @@ iOS でテストしてください。デスクトップでプレビューする�
 対応する Safari では iOS 27、ひとつ前の世代の Safari では iOS 26 を使用し、Ionic の Material Design モードでは MD3 を使用するには、3 つのテーマをインストールします。すべて `@ionic/core` 8.8.1 以降が必要です。
 
 ```bash
-npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@beta @rdlabo/ionic-theme-md3 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 @erkamyaman/capacitor-foldable@9
 ```
 
 2 つの iOS テーマには手順 2 と同じブラウザー機能の条件を付け、MD3 は無条件で読み込みます。すべてに `meta.load-css()` を使用すると、生成される CSS でも MD3 のスタイルが条件付きの iOS スタイルより後に配置されます。

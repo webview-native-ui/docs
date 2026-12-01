@@ -78,13 +78,13 @@ This section covers the same upgrade in both the theme and Native UI guides; fol
 For theme-only applications, update the theme:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta
+npm install @rdlabo/ionic-theme-ios27@next
 ```
 
 For applications using device rail geometry or Native UI, update all three packages, including Foldable. They are versioned independently; use compatible versions according to the theme's peer dependency:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
 The resolver import below supplies layout values without enabling native projection. Theme-only applications without a device rail can skip the device geometry step.
@@ -146,7 +146,7 @@ Add the native package as a direct application dependency, update imports, rebui
 Install Foldable alongside the theme as part of the standard setup:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 Replace the former device-layout APIs with Foldable subscriptions:
@@ -170,7 +170,7 @@ For an app using `@rdlabo/ionic-theme-ios26`, the recommended migration keeps th
 Keep the iOS 26 package and add iOS 27. The new theme requires `@ionic/core` 8.8.1 or later (Ionic 8 or 9).
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@beta @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 ### 2. Make the styles adaptive
