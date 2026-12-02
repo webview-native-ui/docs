@@ -614,8 +614,18 @@ test('shared guides lead from the complete setup to localized package details', 
     }
     for (const chapter of GUIDE_CHAPTERS) {
       const page = await read(`${prefix}/guides/${chapter.id}`);
-      assert.ok(page.querySelectorAll('article h2[id]').length >= 4);
-      assert.ok(page.querySelectorAll('article pre code').length >= 2);
+      if (chapter.id === 'migrations') {
+        for (const heading of page.querySelectorAll('article h2[id]')) {
+          assert.match(heading.textContent ?? '', /Capacitor.*\d+.*\d+/);
+        }
+        assert.match(
+          page.querySelector('article')?.textContent ?? '',
+          /npm uninstall @rdlabo\/capacitor-native-ui\s+npm install @webview-native-ui\/capacitor-plugin@next/,
+        );
+      } else {
+        assert.ok(page.querySelectorAll('article h2[id]').length >= 4);
+        assert.ok(page.querySelectorAll('article pre code').length >= 2);
+      }
       assert.ok(page.querySelector('.setup-toc a'));
     }
     const deepLink = await read(`${prefix}/projects/capacitor-native-ui/docs/configuration`);

@@ -40,8 +40,14 @@ describe('Task guides', () => {
         chapter.kind === 'migration' ? copy.migrationGroup : copy.guideTitle,
       );
       const steps = page.querySelectorAll('article h2[id]');
-      expect(steps.length).toBeGreaterThanOrEqual(4);
-      expect(page.querySelectorAll('article pre code').length).toBeGreaterThanOrEqual(2);
+      if (chapter.id === 'migrations') {
+        expect(Array.from(steps, (step) => step.textContent)).toEqual(
+          expect.arrayContaining([expect.stringMatching(/Capacitor.*8.*9/)]),
+        );
+      } else {
+        expect(steps.length).toBeGreaterThanOrEqual(4);
+        expect(page.querySelectorAll('article pre code').length).toBeGreaterThanOrEqual(2);
+      }
       const links = page.querySelectorAll<HTMLAnchorElement>('.setup-toc a');
       expect(links.length).toBe(steps.length);
       for (const link of links) {

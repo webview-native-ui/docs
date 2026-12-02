@@ -1,6 +1,6 @@
 ---
 title: 'バージョン別の移行手順'
-sourceRevision: '25b6aed11adbd3a0cda1cbb866fa26f27e86b1805cc2896e94696e7cfb4325a4'
+sourceRevision: '9ae66d99fd6b915e679adf36aa428efd6825821e07361ff490d890a6a5285fc3'
 ---
 
 # バージョン別の移行手順
@@ -9,25 +9,11 @@ sourceRevision: '25b6aed11adbd3a0cda1cbb866fa26f27e86b1805cc2896e94696e7cfb4325a
 
 ## Capacitor 8 から 9 へ
 
-まず、アプリで使っているバージョンを確認します。Capacitor 8 を使い続ける場合は、旧プラグインの 2.x 系を維持してください。
+アプリの旧 Native UI プラグインを Capacitor 9 対応版に入れ替えます。
 
 ```sh
-npm ls @capacitor/core @rdlabo/capacitor-native-ui @webview-native-ui/capacitor-plugin
+npm uninstall @rdlabo/capacitor-native-ui
+npm install @webview-native-ui/capacitor-plugin@next
 ```
 
-## ネイティブプロジェクトを更新する
-
-[Capacitor 9 の移行ガイド](https://capacitorjs.com/docs/updating/9-0)に従い、アプリが使うプラットフォームを更新してから、プレビュー版のパッケージを導入します。
-
-## 旧プラグインを置き換える
-
-プラグインと iOS 27 テーマには npm の next 版を使います。[パッケージの移行手順](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package)に従って依存関係と import を更新し、手動でリンクしたネイティブプロジェクトも修正します。
-
-## 同期して動作を確認する
-
-Web アセットをビルドし、使用するプラットフォームを同期してアプリを再起動します。同期ログで新しいプラグインが一度だけ表示されることを確認してください。古いスタイルシートやレイアウト処理も更新する場合は、[推奨構成](/guides/migration)に進みます。
-
-```sh
-npm run build
-npx cap sync
-```
+import の `@rdlabo/capacitor-native-ui` を `@webview-native-ui/capacitor-plugin` に置き換えます。`/core` や `/integration` などのサブパスはそのまま使えます。
