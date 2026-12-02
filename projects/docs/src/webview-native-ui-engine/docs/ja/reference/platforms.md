@@ -70,3 +70,15 @@ SDKの入力順序、独自Windowの監視、保留中の視覚的な無効化�
 `Capacitor.convertFileSrc`は、返されたファイルURLを既存のWebViewローカルサーバーへ対応付けます。ファイルシステムの権限を与えたり、画像をアップロードしたりはしません。アプリがContent Security Policyを設定する場合、`img-src`でそのURLが使うローカルアプリのオリジンを許可する必要があります。広範な`file:`アクセスや、無関係なWebViewのファイルアクセス設定を有効にしないでください。
 
 `release(token)`と所有者の終了処理は、所有するスナップショットファイルを削除します。プロセスが突然終了すると、OSによるキャッシュ消去やアプリのアンインストールまで一時画像が残る場合があり、クラッシュ直後の削除は保証されません。このストレージは非公開に保ち、永続的なアプリデータではなく破棄可能なものとして扱ってください。
+
+## ドキュメントに紐づく SDK ビュー
+
+DOM ホストを `measureProjectionFrame(element)` で測定します。返される frame と clip はビューポートの CSS ピクセル単位で、スケーリングされた軸平行の overflow 祖先も考慮します。対象にはスロットと shadow host も含まれます。ネイティブスクロールを管理するレンダラーは `scrollOwner` を渡し、結果をそのコンテナの座標系に変換できます。属性変更、ドキュメントや shadow tree 内のスクロール、ビューポートのリサイズやパンは `observeProjectionLayout(window, hosts, update)` で監視します。`update` にイベントが渡るのは DOM スクロール時のみです。必要に応じて `ResizeObserver` で要素サイズを監視してください。破棄時や、ホストまたは祖先の集合が変わり再登録するときは、先に返された関数を呼びます。
+
+アプリがビューポートのクリップ領域を指定する場合は、同じコールバックを `bindSnapshotVisibleArea(element, visibleArea)` に渡し、その時点の戻り値を `measureProjectionFrame` の `visibleArea` に渡します。Engine は移動中の各スナップショットをビューポート座標でクリップします。コールバックが例外を投げると、次の読み取りに成功するまでクリップ領域は空になります。プラグインがホストを切り離す際にバインディングを解除してください。
+
+Android では `NativeUIPixelFrame.fromCss(rect, density)` がブリッジ経由の矩形の各値を検証し、端末ピクセルに丸めます。空のクリップは有効で、不正な値には null を返します。固定サイズの SDK ビューには `NativeUIScrollHosting.place` が使えます。`NativeUIClippedView.place` と同じ形状でクリップし、SDK のタップ操作と WebView のドラッグ操作を維持します。
+
+iOS では、最初のセッション開始時に `NativeUIDocumentObservation(webView:onReplacement:)` を保持します。WebContent プロセス終了後の再読み込みを含め、その WebView で次のメインドキュメントが開始するとクロージャが実行されます。そこで旧ドキュメントのリソースを解放し、保留中のブリッジ応答を破棄します。セッションの所有者は弱参照でキャプチャしてください。
+
+Android では、プラグインの終了コールバック（Capacitor では `handleOnDestroy`）で SDK のリソースを解放します。`NativeUIActivityLifecycle.runOnUiThread(activity, unavailable, action)` で SDK の表示処理をキューに入れると、実行時に Activity が終了処理中または破棄済みかを確認できます。SDK のクリーンアップと操作キャンセル時の応答はプラグインが実装します。

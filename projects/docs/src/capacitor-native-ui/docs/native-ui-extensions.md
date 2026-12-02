@@ -13,7 +13,7 @@ Extensions use the same [projection model](https://webview-native-ui.com/project
 Start with an existing Capacitor 9 app and install the plugin if you have not already:
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Choose the native platform you want to support:

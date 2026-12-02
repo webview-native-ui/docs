@@ -1,13 +1,13 @@
 ---
 title: "Capacitor Native UI"
-sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4cc"
+sourceRevision: "817061c4a5c02012d7fdc62f9133bb3dbd2ede969e8bbb2638aa8579a324dd64"
 ---
 
 # Capacitor Native UI
 
 `@webview-native-ui/capacitor-plugin` bietet native Steuerelemente, Gerätefarben und eigene native Inhalte für WebView-Anwendungen.
 
-Capacitor-8-Apps verwenden `@rdlabo/capacitor-native-ui@2`. Der [Migrationsleitfaden](migration.md#move-to-the-new-npm-package) erklärt den Wechsel von `@rdlabo/capacitor-native-ui` und die strikte Peer-Auflösung.
+Capacitor-8-Apps verwenden `@rdlabo/capacitor-native-ui@2`. Der [Migrationsleitfaden](migration.md#move-to-the-new-npm-package) erklärt den Wechsel von `@rdlabo/capacitor-native-ui`.
 
 
 Folgen Sie für eine Ionic-App mit iOS Native UI und Android Dynamic Color der [WebView Native UI Standardeinrichtung](https://webview-native-ui.com/standard-setup).

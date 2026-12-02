@@ -1,6 +1,6 @@
 ---
 title: "Native UI sin Ionic"
-sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928a"
+sourceRevision: "dc30bb3022795155b5ec675ebe5b1dbe3fd8e1cd0295633e44749f1f2e005e7f"
 ---
 
 # Native UI sin Ionic
@@ -22,7 +22,7 @@ Para usar Vertical Bars en una aplicación que utiliza `ion-tabs`, `ion-toolbar`
 Mantenga su instalación existente de Capacitor y agregue Native UI y Foldable juntos:
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 La entrada `/core` requiere `@capacitor/core`, pero no dependencias de Ionic. Si actualmente se trata de una aplicación solo para navegador, configure su proyecto Capacitor 9 para iOS antes de ejecutar controles nativos.
@@ -136,4 +136,4 @@ Actualmente, el adaptador HTML soporta botones y botones de retroceso. Las etiqu
 
 ## Ejemplo:
 
-El [ejemplo en HTML simple](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.0-0/examples/native-ui-html) demuestra cómo se realizan las navegaciones Home/Details/Back sin un router, la proyección opcional del Web rail y la limpieza del código. En este ejemplo no se utilizan Ionic ni estilos CSS.
+El [ejemplo en HTML simple](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.0/examples/native-ui-html) demuestra cómo se realizan las navegaciones Home/Details/Back sin un router, la proyección opcional del Web rail y la limpieza del código. En este ejemplo no se utilizan Ionic ni estilos CSS.

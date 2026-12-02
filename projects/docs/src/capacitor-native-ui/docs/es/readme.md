@@ -1,6 +1,6 @@
 ---
 title: "Primeros pasos"
-sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4cc"
+sourceRevision: "817061c4a5c02012d7fdc62f9133bb3dbd2ede969e8bbb2638aa8579a324dd64"
 ---
 
 # Capacitor Native UI
@@ -8,8 +8,6 @@ sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4c
 `@webview-native-ui/capacitor-plugin` renderiza de forma nativa los controles web compatibles en iOS, proporciona funcionalidades Android y Dynamic Color, y permite que las aplicaciones agreguen vistas personalizadas SwiftUI y Compose.
 
 Para las aplicaciones de Capacitor 8, continúe utilizando `@rdlabo/capacitor-native-ui@2`.
-
-Con Capacitor 9, las configuraciones predeterminadas de npm instalan el plugin con una advertencia de tipo "Engine peer". Las aplicaciones que utilizan una resolución de pares estricta necesitan la [sobreexecución de la dependencia de tipo "Engine peer"](/docs/migration#move-to-the-new-npm-package).
 
 ¿Ya está utilizando `@rdlabo/capacitor-native-ui`? Siga la [guía de migración para el cambio de nombre del paquete](/docs/migration#move-to-the-new-npm-package).
 

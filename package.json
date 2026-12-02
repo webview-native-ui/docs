@@ -88,9 +88,9 @@
     "@types/jsdom": "^27.0.0",
     "@types/node": "^20.17.19",
     "@types/turndown": "^5.0.6",
-    "@webview-native-ui/capacitor-plugin": "9.0.0-0",
+    "@webview-native-ui/capacitor-plugin": "9.0.0",
     "@webview-native-ui/cordova-plugin": "0.1.7",
-    "@webview-native-ui/engine": "1.0.11",
+    "@webview-native-ui/engine": "1.2.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "angular-eslint": "22.1.0",
@@ -108,10 +108,5 @@
     "typescript-eslint": "8.68.0",
     "vitest": "^4.0.8",
     "wrangler": "4.123.0"
-  },
-  "overrides": {
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
-    }
   }
 }

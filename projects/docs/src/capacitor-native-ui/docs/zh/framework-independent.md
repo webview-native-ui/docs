@@ -1,6 +1,6 @@
 ---
 title: "不使用 Ionic 的 Native UI"
-sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928a"
+sourceRevision: "dc30bb3022795155b5ec675ebe5b1dbe3fd8e1cd0295633e44749f1f2e005e7f"
 ---
 
 # 不使用 Ionic 的 Native UI
@@ -22,7 +22,7 @@ sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928
 保留现有的 Capacitor 安装，并将 Native UI 和 Foldable 一起添加进来：
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 `/core` 条目需要 `@capacitor/core` 依赖，但不需要 Ionic 依赖。如果当前这是一个仅限在浏览器中运行的应用程序，请在运行原生控件之前配置其 Capacitor 9 iOS 项目。
@@ -136,4 +136,4 @@ const shell = await enableNativeUI({
 
 ## 示例
 
-[简单的 HTML 示例](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.0-0/examples/native-ui-html)展示了添加无路由器首页/详情/返回导航功能，以及可选的 Web 栏投影和清理效果。该示例不使用 Ionic 或主题 CSS。
+[简单的 HTML 示例](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.0/examples/native-ui-html)展示了添加无路由器首页/详情/返回导航功能，以及可选的 Web 栏投影和清理效果。该示例不使用 Ionic 或主题 CSS。

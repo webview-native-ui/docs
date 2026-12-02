@@ -1,6 +1,6 @@
 ---
 title: "集成 Capacitor 插件"
-sourceRevision: "106c311c58b74da4b2ae430f8b878cf656600bd8e69bffb85442c8198f946f64"
+sourceRevision: "22af9a21956bdde1a30e43b3a6a43527972d807ee1dcbd9f23743bb7b2c19fa8"
 ---
 
 # 集成 Capacitor 插件
@@ -18,7 +18,7 @@ sourceRevision: "106c311c58b74da4b2ae430f8b878cf656600bd8e69bffb85442c8198f946f6
 
 ## 需求
 
-此软件包支持 Capacitor 8（`>=8.0.0 <9`）。Engine 库需要 iOS 15 及以上版本以及 Android API 23 及以上版本；使用 Capacitor 的版本或 SDK 可能需要更高的最低版本。复合式 Android 捕获功能需要 API 26 及以上版本，以及 [项目参考](../reference/projection.md#dom-and-native-surface-requirements) 中描述的 WebView 功能。
+可选的对等依赖 `@capacitor/core` 支持 Capacitor 8.x 和 9.x。Engine 库需要 iOS 15 及以上版本以及 Android API 23 及以上版本；使用 Capacitor 的版本或 SDK 可能需要更高的最低版本。复合式 Android 捕获功能需要 API 26 及以上版本，以及 [项目参考](../reference/projection.md#dom-and-native-surface-requirements) 中描述的 WebView 功能。
 
 ## 选择网络目标
 

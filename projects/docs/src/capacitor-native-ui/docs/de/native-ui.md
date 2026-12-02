@@ -1,6 +1,6 @@
 ---
 title: "Native UI"
-sourceRevision: "b93a2deb3618af9d095a953ff9af36abc099f5732e1e8501e1c0b833c390149e"
+sourceRevision: "57811ca67ac69849c3a0e8b20ab2822a8ec945951e1fdce437ad1e082f8fd0d8"
 ---
 
 # Native UI
@@ -18,7 +18,7 @@ Sie verwenden bereits das iOS-Theme? Folgen Sie [Native UI zum Theme hinzufügen
 Installieren Sie das native Paket als direkte Anwendungsabhängigkeit, damit Capacitor es erkennen kann:
 
 ```bash
-npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 npx cap sync ios
 ```
 

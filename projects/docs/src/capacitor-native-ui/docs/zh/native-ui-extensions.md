@@ -1,6 +1,6 @@
 ---
 title: "应用内 Native UI 扩展（实验性）"
-sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
+sourceRevision: "e0ad97e8c0c6af20220d8b28e0515dc4064d6508e91b2940718ed71a50244877"
 headingAliases:
   "2b.-%E5%9C%A8-android-%E4%B8%8A%E6%B3%A8%E5%86%8C%E5%90%88%E6%88%90%E5%86%85%E5%AE%B9": "2b.-%E5%9C%A8-android-%E4%B8%8A%E6%B3%A8%E5%86%8C-compose-%E5%86%85%E5%AE%B9"
 ---
@@ -16,7 +16,7 @@ headingAliases:
 从现有的 Capacitor 9 应用程序开始，如果您还没有安装该插件，请先安装它。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 选择您想要支持的原生平台：

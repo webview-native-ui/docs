@@ -98,8 +98,8 @@ export async function pinPackageSourceLinks(
         return command;
       return command
         .replace(
-          /@webview-native-ui\/capacitor-plugin(?:@latest)?(?=\s|$)/g,
-          '@webview-native-ui/capacitor-plugin@next',
+          /@webview-native-ui\/capacitor-plugin(?:@(?:next|latest))?(?=\s|$)/g,
+          '@webview-native-ui/capacitor-plugin@9',
         )
         .replace(
           /@rdlabo\/ionic-theme-ios27(?:@latest)?(?=\s|$)/g,
@@ -127,6 +127,10 @@ export async function pinPackageSourceLinks(
   // The current theme repository no longer contains these extension example files.
   if (project.packageName === '@webview-native-ui/capacitor-plugin') {
     content = content
+      .replace(
+        'Migrate after the first `@webview-native-ui/capacitor-plugin` release is available on npm.',
+        'After upgrading to Capacitor 9, install `@webview-native-ui/capacitor-plugin`.',
+      )
       .replaceAll(
         'https://github.com/webview-native-ui/capacitor-plugin/blob/main/docs/native-ui-extension-reference.md',
         '/capacitor-native-ui/docs/native-ui-extension-reference',

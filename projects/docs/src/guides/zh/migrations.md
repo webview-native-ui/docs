@@ -1,6 +1,6 @@
 ---
 title: '版本迁移'
-sourceRevision: '9ae66d99fd6b915e679adf36aa428efd6825821e07361ff490d890a6a5285fc3'
+sourceRevision: 'adc7bcf9610ad6aae2640da1d6346421440bc5a74479a6cb02175e19b20c0d2c'
 ---
 
 # 版本迁移
@@ -13,7 +13,7 @@ sourceRevision: '9ae66d99fd6b915e679adf36aa428efd6825821e07361ff490d890a6a5285fc
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 ```
 
 将 import 中的 `@rdlabo/capacitor-native-ui` 改为 `@webview-native-ui/capacitor-plugin`。`/core`、`/integration` 等子路径可以保持不变。

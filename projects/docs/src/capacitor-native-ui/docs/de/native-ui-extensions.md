@@ -1,6 +1,6 @@
 ---
 title: "App-lokale Native UI-Erweiterungen (experimentell)"
-sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
+sourceRevision: "e0ad97e8c0c6af20220d8b28e0515dc4064d6508e91b2940718ed71a50244877"
 ---
 
 
@@ -15,7 +15,7 @@ Erweiterungen verwenden dasselbe [Projektionsmodell](../README.md#how-projection
 Beginnen Sie mit einer bestehenden Capacitor-9-App und installieren Sie das Plugin, falls noch nicht geschehen:
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Wählen Sie die zu unterstützende native Plattform:

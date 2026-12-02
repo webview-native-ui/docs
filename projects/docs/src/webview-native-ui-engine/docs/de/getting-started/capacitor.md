@@ -1,6 +1,6 @@
 ---
 title: "Integration in ein Capacitor-Plugin"
-sourceRevision: "106c311c58b74da4b2ae430f8b878cf656600bd8e69bffb85442c8198f946f64"
+sourceRevision: "22af9a21956bdde1a30e43b3a6a43527972d807ee1dcbd9f23743bb7b2c19fa8"
 ---
 # Integration in ein Capacitor-Plugin
 
@@ -12,7 +12,7 @@ Bei einem Capacitor-Plugin für eine Tab-Leiste sollte die Anwendung weiterhin d
 
 ## Voraussetzungen
 
-Dieses Paket deklariert Unterstützung für Capacitor 8 (`>=8.0.0 <9`). Die Engine-Bibliothek erfordert iOS 15+ und Android API 23+; die verwendete Capacitor-Version oder das SDK kann einen höheren Mindeststand voraussetzen. Zusammengesetzte Android-Aufnahmen erfordern API 26+ sowie die in der [Projektionsreferenz](../reference/projection.md#dom-and-native-surface-requirements) beschriebenen WebView-Funktionen.
+Die optionale Peer-Abhängigkeit `@capacitor/core` unterstützt Capacitor 8.x und 9.x. Die Engine-Bibliothek erfordert iOS 15+ und Android API 23+; die verwendete Capacitor-Version oder das SDK kann einen höheren Mindeststand voraussetzen. Zusammengesetzte Android-Aufnahmen erfordern API 26+ sowie die in der [Projektionsreferenz](../reference/projection.md#dom-and-native-surface-requirements) beschriebenen WebView-Funktionen.
 
 ## Das Web-Ziel auswählen
 

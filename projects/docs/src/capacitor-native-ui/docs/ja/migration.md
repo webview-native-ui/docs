@@ -10,25 +10,15 @@ Capacitor 8 のアプリでは `@rdlabo/capacitor-native-ui@2` を使い続け�
 
 Node.js 24 以降と [Capacitor 9 のアプリ](https://capacitorjs.com/docs/updating/9-0)を使用します。iOS は 16 以上、Android は API 26 以上（compileSdk 37）が必要です。
 
-Capacitor 9 への移行後、`@webview-native-ui/capacitor-plugin` の next 版をインストールし、テーマも対応版へ更新します。
+Capacitor 9 への移行後、`@webview-native-ui/capacitor-plugin` をインストールします。プラグインを利用する Ionic テーマも、新しいパッケージ名に対応した版へ更新してください。
 
-Engine 1.0.11 の peer は Capacitor 8 を指定しています。通常の npm install は警告付きで成功します。厳密な依存解決を使う場合は、アプリのルートの `package.json` に次を追加してください。アプリ自身が `@capacitor/core` に直接依存している必要があります。
-
-```json
-{
-  "overrides": {
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
-    }
-  }
-}
-```
+Engine 1.2.0 は Capacitor 9 に対応しています。プレリリース用の override を追加していた場合は、アプリのルートの `package.json` で `overrides["@webview-native-ui/engine"]` から `@capacitor/core` の項目を削除してください。他の override は保持します。
 
 1. アプリの依存を置き換え、lockfile も保存します。
 
    ```sh
    npm uninstall @rdlabo/capacitor-native-ui
-   npm install @webview-native-ui/capacitor-plugin@next
+   npm install @webview-native-ui/capacitor-plugin@9
    ```
 
 2. import、遅延ロード、モック内の `@rdlabo/capacitor-native-ui/core` を `@webview-native-ui/capacitor-plugin/core` に置き換えます。ルート、`/integration`、`/vertical-bars` も同様です。
@@ -73,7 +63,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 デバイスのレール寸法や Native UI を使うアプリでは、Foldable を含む3つのパッケージをすべて更新します。これらは独立してバージョン管理されています。テーマの peer dependency に従って互換性のあるバージョンを使ってください。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 以下のリゾルバーのインポートは、ネイティブ投影を有効にせずレイアウト値を取得します。デバイスのレールを使わないテーマ専用アプリでは、デバイス寸法の手順を省略できます。
@@ -157,7 +147,7 @@ npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 両方を使う場合は、両パッケージをアプリの直接依存に追加します。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 既存の Web 外観でネイティブコントロールを使うには [Native UI のみ](setup.md)を参照してください。直接導入し、既存の Web スタイルを維持します。対象選択にテーマ変数は不要になりました。Web レイアウトはアプリ・テーマの責務です。ネイティブ起動には Capacitor 9、Ionic アダプターには Ionic 8/9 の 8.8.1 以降が必要です。`/core` に Ionic は不要です。

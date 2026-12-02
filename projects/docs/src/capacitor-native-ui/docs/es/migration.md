@@ -1,6 +1,6 @@
 ---
 title: "Migración"
-sourceRevision: "e159dbe86f3719f26d3cadb9370f80dfd7d6ed76811fe3bffb098f0418102a4a"
+sourceRevision: "8a02719a6c5fe107eb8ea1c68bc6a561eb380070d28203cd1e2533a28e996eac"
 ---
 
 # Migración
@@ -11,25 +11,15 @@ Para las aplicaciones de Capacitor 8, continúe utilizando `@rdlabo/capacitor-na
 
 Actualice la aplicación a Capacitor 9 antes de cambiar los paquetes. Utilice Node.js 24 o posterior, un destino de implementación para iOS de al menos 16, y Android con minSdk 26 y compileSdk 37. Siga la [guía de migración de aplicaciones a Capacitor 9](https://capacitorjs.com/docs/updating/9-0).
 
-Migre después de que el primer lanzamiento de `@webview-native-ui/capacitor-plugin` esté disponible en npm. Si su tema Ionic utiliza el plugin, seleccione un lanzamiento del tema que soporte el nuevo nombre de paquete.
+Tras actualizar a Capacitor 9, instale `@webview-native-ui/capacitor-plugin`. Si su tema Ionic usa el plugin, elija una versión compatible con el nuevo nombre del paquete.
 
-La versión 1.0.11 de la herramienta Engine declara una dependencia de pares para Capacitor 8. Con Capacitor 9, las configuraciones predeterminadas de npm instalan el plugin con una advertencia de tipo “peer”. Si su proyecto utiliza una resolución de pares estricta, agregue esta modificación en el archivo `package.json` raíz de la aplicación antes de instalar el plugin. La aplicación debe declarar `@capacitor/core` como una dependencia directa.
-
-```json
-{
-  "overrides": {
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
-    }
-  }
-}
-```
+Engine 1.2.0 es compatible con Capacitor 9. Si añadió una regla para la versión preliminar, elimine la entrada `@capacitor/core` de `overrides["@webview-native-ui/engine"]` en el `package.json` raíz de la aplicación. Conserve las demás reglas.
 
 1. Desde la carpeta de la aplicación Capacitor, reemplaza la dependencia. Confía el manifiesto y el archivo de bloqueo resultantes juntos.
 
    ```sh
    npm uninstall @rdlabo/capacitor-native-ui
-   npm install @webview-native-ui/capacitor-plugin@next
+   npm install @webview-native-ui/capacitor-plugin@9
    ```
 
 2. Reemplaza el prefijo del paquete en las importaciones de aplicaciones, las importaciones lazy, los mocks de prueba y los alias del bundler. Mantén el subruta existente. Por ejemplo, `@rdlabo/capacitor-native-ui/core` se convierte en `@webview-native-ui/capacitor-plugin/core`. El mismo reemplazo se aplica a la entrada raíz, `/integration` y `/vertical-bars`.
@@ -74,7 +64,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 Para aplicaciones que utilizan la geometría de rieles del dispositivo o Native UI, actualice los tres paquetes, incluyendo Foldable. Estos están versiónados de forma independiente; utilice versiones compatibles de acuerdo con las dependencias entre temas.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 La importación del resolutor a continuación proporciona valores de diseño sin activar la proyección nativa. Las aplicaciones exclusivamente temáticas que no cuentan con un riel de dispositivos pueden omitir el paso de geometría de dispositivos.
@@ -158,7 +148,7 @@ npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 Para las aplicaciones que utilizan tanto el tema como los controles nativos, instale ambos como dependencias directas de la aplicación:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Para controles nativos con el aspecto web existente, siga [Solo UI nativo](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup). Instale el paquete nativo directamente y mantenga los estilos web existentes. El plugin ya no requiere variables de tema para seleccionar controles compatibles; el diseño web sigue siendo responsabilidad de su aplicación o tema. El inicio nativo requiere Capacitor 9. El adaptador Ionic requiere Ionic 8.8.1 o posterior en Ionic 8 o 9; la entrada `/core` no requiere Ionic.

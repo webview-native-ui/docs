@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars"
-sourceRevision: "9119d5e5ced1f5c373d2c08224444c8e73c3cc25dcd6ae1ca9c94795564b3371"
+sourceRevision: "73ebf0600eacf28b0fe67c82c9e7c582c8164d7b778fce162528a1e0ae9d531c"
 ---
 
 # Vertical Bars
@@ -24,7 +24,7 @@ Vertical Bars将符合条件的Ionic控件或明确标记的HTML按钮移动到�
 将 Native UI和所需的Foldable设备状态插件作为直接的应用程序依赖进行安装：
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 对于Ionic，请遵循[标准设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars)：加载你的Rail CSS，配置导航，然后在开始运行之前连接Foldable的初始布局以及`layoutChange`事件。[下面的集成](#use-with-capacitor-foldable)还涵盖了现有的运行环境和应用程序自有的CSS。构建你的Web资源，运行`npx cap sync ios`，然后重新构建原生应用。

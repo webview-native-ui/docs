@@ -71,7 +71,7 @@ CordovaのSwiftPMプラグインでは、プラグインターゲットの依存
 </platform>
 ```
 
-重複した節を追加せず、既存のプラットフォーム節にこれらの項目を統合します。[組み込みフィクスチャ](https://github.com/webview-native-ui/engine/tree/v1.0.11/tests/cordova/plugin)には、plugin.xml、SwiftPM、Gradleの完全な設定があります。
+重複した節を追加せず、既存のプラットフォーム節にこれらの項目を統合します。[組み込みフィクスチャ](https://github.com/webview-native-ui/engine/tree/v1.2.0/tests/cordova/plugin)には、plugin.xml、SwiftPM、Gradleの完全な設定があります。
 
 例は既存レンダラーを拡張するものです。`nativeView`は取り付け・配置済みのビューであり、Engineが作成するビューではありません。
 

@@ -1,6 +1,6 @@
 ---
 title: "迁移"
-sourceRevision: "e159dbe86f3719f26d3cadb9370f80dfd7d6ed76811fe3bffb098f0418102a4a"
+sourceRevision: "8a02719a6c5fe107eb8ea1c68bc6a561eb380070d28203cd1e2533a28e996eac"
 ---
 
 # 迁移
@@ -11,25 +11,15 @@ sourceRevision: "e159dbe86f3719f26d3cadb9370f80dfd7d6ed76811fe3bffb098f0418102a4
 
 在更换套餐之前，请将应用程序升级到 Capacitor 9。使用 Node.js 24 或更高版本，iOS 部署目标至少为 16，Android 的 minSdk 为 26，compileSdk 为 37。请遵循 [Capacitor 9 应用程序迁移指南](https://capacitorjs.com/docs/updating/9-0)。
 
-在第一个`@webview-native-ui/capacitor-plugin`版本在 npm 上发布后进行迁移。如果您的 Ionic 主题使用了该插件，请选择一个支持新包名称的版本。
+升级到 Capacitor 9 后，安装 `@webview-native-ui/capacitor-plugin`。如果 Ionic 主题使用此插件，请选择支持新包名的主题版本。
 
-Engine 1.0.11 声明了 Capacitor 8 的同级依赖。在 Capacitor 9 中，npm 的默认设置会在安装插件时给出同级警告。如果您的项目使用严格的同级依赖策略，请在安装插件之前，在应用程序的 `package.json` 根目录下添加以下覆盖配置。应用程序必须将 `@capacitor/core` 声明为直接依赖。
-
-```json
-{
-  "overrides": {
-    "@webview-native-ui/engine": {
-      "@capacitor/core": "$@capacitor/core"
-    }
-  }
-}
-```
+Engine 1.2.0 支持 Capacitor 9。如果曾为预发布版添加覆盖规则，请在应用根目录的 `package.json` 中删除 `overrides["@webview-native-ui/engine"]` 下的 `@capacitor/core` 条目，保留其他覆盖规则。
 
 1. 从 Capacitor 应用目录中替换依赖项。将生成的清单文件和锁定文件一起提交。
 
    ```sh
    npm uninstall @rdlabo/capacitor-native-ui
-   npm install @webview-native-ui/capacitor-plugin@next
+   npm install @webview-native-ui/capacitor-plugin@9
    ```
 
 2. 在应用程序导入、惰性导入、测试模拟以及 Bundler 别名中替换包前缀。保留原有的子路径。例如，`@rdlabo/capacitor-native-ui/core` 变为 `@webview-native-ui/capacitor-plugin/core`。同样的替换规则也适用于根目录条目、 `/integration` 和 `/vertical-bars`。
@@ -74,7 +64,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 对于使用设备导轨几何结构或 Native UI 的应用程序，需要更新所有三个软件包，包括 Foldable。这些软件包具有独立的版本控制；请根据主题的相互依赖关系选择兼容的版本。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 以下的解析器导入提供了布局值，但不启用原生投影。仅主题的应用程序，如果没有设备导轨，可以跳过设备几何形状步骤。
@@ -158,7 +148,7 @@ npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 对于同时使用主题和原生控件的应用程序，需将两者都作为直接的应用程序依赖项进行安装：
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 对于具有现有Web外观的原生控件，请遵循[仅原生UI](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup)。直接安装原生包，并保持现有的Web样式。该插件不再需要主题变量来选择支持的控件；Web布局由您的应用程序或主题负责。原生启动需要Capacitor 9。Ionic适配器需要Ionic 8.8.1或更高版本（在Ionic 8或9中）；`/core`条目不需要Ionic。

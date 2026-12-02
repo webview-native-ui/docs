@@ -1,6 +1,6 @@
 ---
 title: "Limites de capture et des plateformes"
-sourceRevision: "891cb6ad80bfbe123910d1b52cc2250e45a441b1635de2c36766defd4f66ea9a"
+sourceRevision: "c6556771ed52237e7c10f90555c3fe868004eea01a813d1d58544503419b7446"
 ---
 
 # Limites de capture et des plateformes
@@ -70,3 +70,15 @@ Les images préparées restent dans le stockage temporaire privé de l’applica
 `Capacitor.convertFileSrc` associe l’URL de fichier renvoyée au serveur local existant de la WebView. Il n’accorde aucune autorisation de système de fichiers et ne téléverse pas l’image. Si l’application définit une Content Security Policy, son `img-src` doit autoriser l’origine locale de l’application utilisée par cette URL ; n’activez pas un accès `file:` étendu ni des paramètres sans rapport d’accès aux fichiers de la WebView.
 
 `release(token)` et le démontage du propriétaire suppriment les fichiers d’instantanés possédés. Une interruption brutale du processus peut laisser des images temporaires jusqu’au nettoyage du cache par le système d’exploitation ou à la désinstallation de l’application ; une suppression immédiate après un crash n’est pas garantie. Gardez ce stockage privé et traitez-le comme jetable, pas comme des données applicatives persistantes.
+
+## Vues du SDK liées au document
+
+Mesurez l’hôte DOM avec `measureProjectionFrame(element)`. Le cadre et la zone de découpe sont exprimés en pixels CSS du viewport et tiennent compte des ancêtres avec débordement mis à l’échelle et alignés sur les axes, y compris les slots et les hôtes shadow. Un moteur de rendu qui gère le défilement natif peut passer `scrollOwner` et convertir le résultat dans le repère du conteneur. Utilisez `observeProjectionLayout(window, hosts, update)` pour suivre les changements d’attributs, le défilement du document et des arbres shadow, ainsi que le redimensionnement et le déplacement du viewport. Seul le défilement du DOM transmet son événement à `update`. Au besoin, observez la taille des éléments avec `ResizeObserver`. Appelez la fonction renvoyée lors du nettoyage ou avant de réenregistrer un ensemble modifié d’hôtes ou d’ancêtres.
+
+Si l’application définit une zone de découpe du viewport, passez le même rappel à `bindSnapshotVisibleArea(element, visibleArea)` et sa valeur courante à `measureProjectionFrame` via `visibleArea`. Engine découpe chaque instantané dans le repère du viewport pendant son déplacement. Si le rappel lève une exception, la zone reste vide jusqu’à la prochaine lecture réussie. Libérez la liaison lorsque le plugin détache l’hôte.
+
+Sur Android, `NativeUIPixelFrame.fromCss(rect, density)` valide les composantes du rectangle transmis par le pont et les arrondit en pixels de l’appareil. Une zone vide est valide et des valeurs mal formées renvoient null. Pour les vues de taille fixe du SDK, `NativeUIScrollHosting.place` applique la même géométrie de découpe que `NativeUIClippedView.place` en conservant les appuis du SDK et les gestes de glissement de la WebView.
+
+Sur iOS, conservez une instance de `NativeUIDocumentObservation(webView:onReplacement:)` au début de la première session liée au document. Sa closure s’exécute au début du document principal suivant dans cette WebView, y compris après un rechargement consécutif à l’arrêt du processus WebContent. Libérez alors les ressources de l’ancien document et abandonnez les réponses du pont en attente. Capturez le propriétaire de la session par référence faible.
+
+Sur Android, libérez les ressources du SDK dans le rappel de destruction du plugin (`handleOnDestroy` pour Capacitor). Planifiez l’affichage du SDK avec `NativeUIActivityLifecycle.runOnUiThread(activity, unavailable, action)` pour vérifier à l’exécution si l’Activity est en cours de fermeture ou déjà détruite. Le plugin assure le nettoyage du SDK et fournit la réponse en cas d’annulation.

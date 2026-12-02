@@ -1,6 +1,6 @@
 ---
 title: "Android 动态配色"
-sourceRevision: "673b964a9b140c6feb69bcddda8f9cbb4174ec888563fb91ebd93ba735383345"
+sourceRevision: "f4b5a663586215c0a8d88085468b8b0036f2c0fd260d6e6583837fca5fcaa5ed"
 ---
 
 # Android Dynamic Color
@@ -31,7 +31,7 @@ Pixel 8a运行Android 17系统，可启用Material You颜色主题。默认设�
 在您的 Capacitor 应用中安装主题和原生提供者：
 
 ```sh
-npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@next
+npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```

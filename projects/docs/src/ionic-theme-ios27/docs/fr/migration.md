@@ -1,6 +1,6 @@
 ---
 title: "Migration du thème"
-sourceRevision: "f5d6c4096e7e93eb1f351f0d62edce8099964fca021b1eadc11cfb7fb2333cb2"
+sourceRevision: "d3261ec4f1e19e9d0d81a979b8c4b17884f22bbf6dc69083a74498fa29b9da1b"
 ---
 
 Ce guide explique comment mettre à jour le thème iOS 27 et son intégration Capacitor. Pour Cordova, installez le thème séparément en suivant le [guide de configuration Cordova](cordova.md).
@@ -86,7 +86,7 @@ npm install @rdlabo/ionic-theme-ios27@next
 Pour les applications utilisant la géométrie du rail de l’appareil ou Native UI, mettez à jour les trois packages, y compris Foldable. Leurs versions sont indépendantes ; utilisez des versions compatibles selon la dépendance pair du thème :
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 L’import du résolveur ci-dessous fournit les valeurs de disposition sans activer la projection native. Les applications utilisant seulement le thème, sans rail de l’appareil, peuvent ignorer l’étape de géométrie.

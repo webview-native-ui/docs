@@ -23,7 +23,7 @@ Vertical Bars と iPhone Duo 対応は 2.0.0 から安定版です。
 Native UI と必須のデバイス状態プラグイン Foldable をアプリの直接依存に追加します。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Ionic は[標準設定](ionic-vertical-bars.md)に従います。レール CSS、ナビゲーションを設定し、Foldable の初期配置と `layoutChange` を接続してから単一ランタイムを起動します。[後述の連携](#use-with-capacitor-foldable)は既存ランタイムとアプリ所有 CSS も扱います。Web アセットをビルドし、`npx cap sync ios` 後にネイティブアプリを再ビルドします。

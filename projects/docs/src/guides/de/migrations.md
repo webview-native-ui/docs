@@ -1,6 +1,6 @@
 ---
 title: 'Migrationen'
-sourceRevision: '9ae66d99fd6b915e679adf36aa428efd6825821e07361ff490d890a6a5285fc3'
+sourceRevision: 'adc7bcf9610ad6aae2640da1d6346421440bc5a74479a6cb02175e19b20c0d2c'
 ---
 
 # Migrationen
@@ -13,7 +13,7 @@ Ersetzen Sie in Ihrer App das bisherige Native-UI-Plugin durch die Version für 
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 ```
 
 Ersetzen Sie in den Importen `@rdlabo/capacitor-native-ui` durch `@webview-native-ui/capacitor-plugin`. Behalten Sie Unterpfade wie `/core` oder `/integration` bei.

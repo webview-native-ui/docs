@@ -1,6 +1,6 @@
 ---
 title: "Android Dynamic Color"
-sourceRevision: "3d9cdf6921c1c187a0a76004aa608a2d818d1828b1bd1dd1c689b53da7492e8e"
+sourceRevision: "cb994c4a9eae954a726e9ff1f461d2423c1411d55604273a0b2fe2c76f564544"
 ---
 
 # Android Dynamic Color
@@ -18,7 +18,7 @@ Instale el plugin como una dependencia directa de la aplicación, sincronice y l
 Aplicación para Android. Actualizar JavaScript por separado no puede añadir un método nativo a una APK instalada.
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```

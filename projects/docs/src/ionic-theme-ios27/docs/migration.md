@@ -84,7 +84,7 @@ npm install @rdlabo/ionic-theme-ios27@next
 For applications using device rail geometry or Native UI, update all three packages, including Foldable. They are versioned independently; use compatible versions according to the theme's peer dependency:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 The resolver import below supplies layout values without enabling native projection. Theme-only applications without a device rail can skip the device geometry step.

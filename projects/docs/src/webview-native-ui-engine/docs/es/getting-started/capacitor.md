@@ -1,6 +1,6 @@
 ---
 title: "Integración del plugin de Capacitor"
-sourceRevision: "106c311c58b74da4b2ae430f8b878cf656600bd8e69bffb85442c8198f946f64"
+sourceRevision: "22af9a21956bdde1a30e43b3a6a43527972d807ee1dcbd9f23743bb7b2c19fa8"
 ---
 
 # Integración del plugin de Capacitor
@@ -18,7 +18,7 @@ Cada aplicación debe implementar la transferencia de imágenes.
 
 ## Requisitos
 
-Este paquete declara soporte para Capacitor 8 (`>=8.0.0 <9`). La biblioteca Engine requiere iOS 15 o superior y Android API 23 o superior; la versión de Capacitor o SDK que se utiliza puede requerir un mínimo aún más alto. La captura compuesta en Android requiere API 26 o superior, así como las funciones de WebView descritas en la [referencia de proyección](../reference/projection.md#dom-and-native-surface-requirements).
+La dependencia par opcional `@capacitor/core` admite Capacitor 8.x y 9.x. La biblioteca Engine requiere iOS 15 o superior y Android API 23 o superior; la versión de Capacitor o SDK que se utiliza puede requerir un mínimo aún más alto. La captura compuesta en Android requiere API 26 o superior, así como las funciones de WebView descritas en la [referencia de proyección](../reference/projection.md#dom-and-native-surface-requirements).
 
 ## Elija la destino web
 

@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars"
-sourceRevision: "9119d5e5ced1f5c373d2c08224444c8e73c3cc25dcd6ae1ca9c94795564b3371"
+sourceRevision: "73ebf0600eacf28b0fe67c82c9e7c582c8164d7b778fce162528a1e0ae9d531c"
 ---
 
 # Vertical Bars
@@ -24,7 +24,7 @@ Consultez la [configuration partagée](configuration.md) pour tous les défauts 
 Installez Native UI et le plugin d’état Foldable requis comme dépendances directes :
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Pour Ionic, suivez la [configuration standard](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars) : chargez le CSS du rail, configurez la navigation, puis connectez la disposition initiale de Foldable et ses événements `layoutChange` avant de démarrer un seul runtime. L’[intégration ci-dessous](#use-with-capacitor-foldable) couvre aussi les runtimes existants et le CSS appartenant à l’application. Compilez les ressources Web, exécutez `npx cap sync ios` et recompilez l’application native.

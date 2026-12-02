@@ -1,6 +1,6 @@
 ---
 title: "Aufnahme- und Plattformgrenzen"
-sourceRevision: "891cb6ad80bfbe123910d1b52cc2250e45a441b1635de2c36766defd4f66ea9a"
+sourceRevision: "c6556771ed52237e7c10f90555c3fe868004eea01a813d1d58544503419b7446"
 ---
 
 # Aufnahme- und Plattformgrenzen
@@ -70,3 +70,15 @@ Vorbereitete Bilder bleiben im privaten temporären Speicher der App. iOS verwen
 `Capacitor.convertFileSrc` ordnet die zurückgegebene Datei-URL dem vorhandenen lokalen WebView-Server zu. Es gewährt keine Dateisystemberechtigung und lädt das Bild nicht hoch. Setzt die Anwendung eine Content Security Policy, muss deren `img-src` den von dieser URL verwendeten lokalen App-Origin erlauben; aktivieren Sie keinen pauschalen `file:`-Zugriff oder sachfremde WebView-Dateizugriffseinstellungen.
 
 `release(token)` und Besitzerbereinigung entfernen eigene Snapshot-Dateien. Abruptes Prozessende kann temporäre Bilder hinterlassen, bis das Betriebssystem den Cache löscht oder die App deinstalliert wird; sofortiges Löschen nach einem Absturz ist nicht garantiert. Halten Sie den Speicher privat und behandeln Sie ihn als entbehrlich, nicht als dauerhafte Anwendungsdaten.
+
+## Dokumentgebundene SDK-Ansichten
+
+Messen Sie das DOM-Hostelement mit `measureProjectionFrame(element)`. Rahmen und Ausschnitt verwenden CSS-Pixel des Viewports und berücksichtigen skalierte, achsenparallele Overflow-Vorfahren einschließlich Slots und Shadow-Hosts. Verwaltet ein Renderer das native Scrollen, kann er `scrollOwner` übergeben und das Ergebnis in die Koordinaten des Containers umrechnen. Mit `observeProjectionLayout(window, hosts, update)` beobachten Sie Attributänderungen, Scrollvorgänge in Dokument und Shadow Trees sowie Größen- und Positionsänderungen des Viewports. Nur beim Scrollen im DOM erhält `update` das Ereignis. Überwachen Sie Elementgrößen bei Bedarf mit `ResizeObserver`. Rufen Sie die zurückgegebene Funktion beim Abbau oder vor dem erneuten Binden geänderter Hosts oder Vorfahren auf.
+
+Gibt die App einen Viewport-Ausschnitt vor, übergeben Sie denselben Callback an `bindSnapshotVisibleArea(element, visibleArea)` und seinen aktuellen Rückgabewert als `visibleArea` an `measureProjectionFrame`. Die Engine beschneidet bewegte Snapshots in Viewport-Koordinaten. Löst der Callback eine Ausnahme aus, bleibt der Ausschnitt bis zum nächsten erfolgreichen Lesen leer. Lösen Sie die Bindung, wenn das Plugin den Host abtrennt.
+
+Unter Android prüft `NativeUIPixelFrame.fromCss(rect, density)` die von der Bridge übertragenen Rechteckwerte und rundet sie auf Gerätepixel. Leere Ausschnitte sind zulässig, ungültige Werte ergeben null. Für SDK-Ansichten mit fester Größe nutzt `NativeUIScrollHosting.place` dieselbe Ausschnittgeometrie wie `NativeUIClippedView.place`. Tippen auf die SDK-Ansicht und Ziehen in der WebView bleiben möglich.
+
+Unter iOS halten Sie ab der ersten dokumentgebundenen Sitzung eine Instanz von `NativeUIDocumentObservation(webView:onReplacement:)`. Ihre Closure läuft beim Start des nächsten Hauptdokuments in dieser WebView, auch beim Neuladen nach Beendigung des WebContent-Prozesses. Geben Sie dabei die Ressourcen des alten Dokuments frei und verwerfen Sie ausstehende Bridge-Antworten. Erfassen Sie den Sitzungseigentümer über eine schwache Referenz.
+
+Geben Sie unter Android SDK-Ressourcen im Abbau-Callback des Plugins frei (bei Capacitor in `handleOnDestroy`). Planen Sie die SDK-Anzeige mit `NativeUIActivityLifecycle.runOnUiThread(activity, unavailable, action)`, damit beim Ausführen geprüft wird, ob die Activity gerade beendet wird oder bereits zerstört ist. Das Plugin übernimmt die SDK-Bereinigung und liefert die Antwort bei einem Abbruch.

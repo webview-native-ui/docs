@@ -8,7 +8,7 @@ Replace the old Native UI plugin with its Capacitor 9 release in your app:
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 ```
 
 In imports, replace `@rdlabo/capacitor-native-ui` with `@webview-native-ui/capacitor-plugin`. Keep any subpath, such as `/core` or `/integration`.

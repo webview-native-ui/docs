@@ -1,6 +1,6 @@
 ---
 title: "主题迁移"
-sourceRevision: "f5d6c4096e7e93eb1f351f0d62edce8099964fca021b1eadc11cfb7fb2333cb2"
+sourceRevision: "d3261ec4f1e19e9d0d81a979b8c4b17884f22bbf6dc69083a74498fa29b9da1b"
 ---
 
 本指南介绍了iOS 27主题及其Capacitor集成的更新内容。对于Cordova，需单独安装该主题，并遵循[Cordova设置指南](cordova.md)。
@@ -85,7 +85,7 @@ npm install @rdlabo/ionic-theme-ios27@next
 对于使用设备导轨几何结构或 Native UI 的应用程序，需要更新所有三个软件包，包括 Foldable。这些软件包具有独立的版本控制；请根据主题的相互依赖关系选择兼容的版本。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 以下的解析器导入提供了布局值，但不启用原生投影。仅主题的应用程序，如果没有设备导轨，可以跳过设备几何形状步骤。

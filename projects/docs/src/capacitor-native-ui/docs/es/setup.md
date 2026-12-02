@@ -1,6 +1,6 @@
 ---
 title: "Configuración de Ionic"
-sourceRevision: "1d42db0eae1b4f0c818c9e4d650cf5bd2a46403333b4beef030648e10cb77985"
+sourceRevision: "c944736bd0514e9202b7deb29ae17ca3f0e663bada58dcf1595163fceb1bcec1"
 ---
 
 # Configurar Native UI en una aplicación Ionic
@@ -12,7 +12,7 @@ Utilice esta guía para una aplicación Ionic con Capacitor 9 y el tema iOS 27. 
 Si su aplicación ya depende de `@rdlabo/capacitor-native-ui`, siga la [guía de migración para el cambio de nombre del paquete](migration.md#move-to-the-new-npm-package).
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 La versión para iOS requiere un proyecto iOS. Esta configuración utiliza el tema predeterminado de iOS 27 y Foldable 9.x.

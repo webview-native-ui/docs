@@ -23,7 +23,7 @@ iOS プロジェクトを持つ Capacitor 9 アプリ、Xcode 26 以降、iOS 26
 既存の Capacitor 環境を維持し、Native UI と Foldable を一緒に追加します。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 `/core` には `@capacitor/core` が必要ですが Ionic 依存はありません。現在ブラウザー専用の場合は、ネイティブコントロールの実行前に Capacitor 9 iOS プロジェクトを設定してください。

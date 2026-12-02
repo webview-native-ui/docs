@@ -1,6 +1,6 @@
 ---
 title: "Ionic 配置"
-sourceRevision: "1d42db0eae1b4f0c818c9e4d650cf5bd2a46403333b4beef030648e10cb77985"
+sourceRevision: "c944736bd0514e9202b7deb29ae17ca3f0e663bada58dcf1595163fceb1bcec1"
 ---
 
 # 在 Ionic 应用中设置 Native UI
@@ -12,7 +12,7 @@ sourceRevision: "1d42db0eae1b4f0c818c9e4d650cf5bd2a46403333b4beef030648e10cb7798
 如果您的应用程序已经依赖于`@rdlabo/capacitor-native-ui`，请遵循[包重命名迁移指南](migration.md#move-to-the-new-npm-package)。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 iOS版本需要安装一个iOS项目。此设置使用了iOS 27的主题预设和Foldable 9.x版本。

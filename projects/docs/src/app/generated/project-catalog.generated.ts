@@ -29,7 +29,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.0.11",
+    "version": "1.2.0",
     "description": "Native UI placement, scroll tracking, and Web projection for Capacitor and Cordova plugin authors.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -316,7 +316,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0-0",
+    "version": "9.0.0",
     "description": "Native UI, Android Dynamic Color and custom native content for WebView apps.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -663,7 +663,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.0.11",
+    "version": "1.2.0",
     "description": "Capacitor・Cordovaプラグイン開発者向けの、ネイティブUI配置・スクロール追従・Web投影ライブラリ。",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -950,7 +950,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0-0",
+    "version": "9.0.0",
     "description": "WebViewアプリ向けのNative UI、Android Dynamic Color、独自ネイティブコンテンツ。",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -1297,7 +1297,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.0.11",
+    "version": "1.2.0",
     "description": "Placement natif, suivi du défilement et projection Web pour les auteurs de plugins Capacitor et Cordova.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -1584,7 +1584,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0-0",
+    "version": "9.0.0",
     "description": "Native UI, Dynamic Color Android et contenu natif personnalisé pour les applications WebView.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -1931,7 +1931,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.0.11",
+    "version": "1.2.0",
     "description": "Native UI-Platzierung, Scroll-Verfolgung und Web-Projektion für Autoren von Capacitor- und Cordova-Plugins.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -2218,7 +2218,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0-0",
+    "version": "9.0.0",
     "description": "Native UI, Android Dynamic Color und eigene native Inhalte für WebView-Apps.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -2565,7 +2565,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.0.11",
+    "version": "1.2.0",
     "description": "Posicionamiento de Native UI, seguimiento del desplazamiento y proyección web para los autores de plugins Capacitor y Cordova.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -2852,7 +2852,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0-0",
+    "version": "9.0.0",
     "description": "Native UI, Android Dynamic Color y contenido nativo personalizado para aplicaciones WebView.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -3199,7 +3199,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.0.11",
+    "version": "1.2.0",
     "description": "Native UI 用于以下目的的 Capacitor 和 Cordova 插件作者 。",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -3486,7 +3486,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0-0",
+    "version": "9.0.0",
     "description": "适用于 WebView 应用的 Native UI、Android Dynamic Color 和自定义原生内容。",
     "path": "/projects/capacitor-native-ui",
     "pages": [

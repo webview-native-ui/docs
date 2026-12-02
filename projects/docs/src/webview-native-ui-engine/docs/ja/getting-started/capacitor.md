@@ -12,7 +12,7 @@ Capacitorのタブバープラグインでは、アプリは同じ表示・選�
 
 ## 要件
 
-このパッケージはCapacitor 8（`>=8.0.0 <9`）への対応を宣言しています。EngineライブラリはiOS 15以上、Android API 23以上を必要とします。利用側のCapacitorバージョンやSDKによっては、さらに高い最低バージョンが必要です。Androidの合成済みキャプチャにはAPI 26以上と、[投影リファレンス](../reference/projection.md#dom-and-native-surface-requirements)に記載されたWebView機能が必要です。
+オプションの peer dependency `@capacitor/core` は Capacitor 8.x と 9.x に対応しています。EngineライブラリはiOS 15以上、Android API 23以上を必要とします。利用側のCapacitorバージョンやSDKによっては、さらに高い最低バージョンが必要です。Androidの合成済みキャプチャにはAPI 26以上と、[投影リファレンス](../reference/projection.md#dom-and-native-surface-requirements)に記載されたWebView機能が必要です。
 
 ## Webの投影先を選ぶ
 

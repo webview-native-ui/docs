@@ -1,6 +1,6 @@
 ---
 title: '配置 Ionic 应用'
-sourceRevision: 'abb75b024b51885de9ea9799ae3e91d6197d6a019ed8b72dffb9e1f881b561c6'
+sourceRevision: '0f7ac7488f279863b3275b28b2f09c33b88ebf3da88638006620d3a9472ac324'
 ---
 
 # 配置 Ionic 应用
@@ -9,10 +9,10 @@ sourceRevision: 'abb75b024b51885de9ea9799ae3e91d6197d6a019ed8b72dffb9e1f881b561c
 
 ## 1. 安装软件包
 
-请使用 Node.js 24 或更高版本，并准备一个面向 iOS 16 及以上或 Android API 26 及以上（compileSdk 37）的 [Capacitor 9 应用](https://capacitorjs.com/docs/updating/9-0)。插件和 iOS 27 主题都从 `next` 安装。已有应用还需替换旧包并更新 import。Engine 1.0.11 将 Capacitor 8 声明为对等依赖；如果启用了 npm 的严格依赖解析，请先[在应用中设置覆盖规则](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package)。
+请使用 Node.js 24 或更高版本，并准备一个面向 iOS 16 及以上或 Android API 26 及以上（compileSdk 37）的 [Capacitor 9 应用](https://capacitorjs.com/docs/updating/9-0)。从 `next` 安装 iOS 27 主题。已有应用还需替换旧插件包并更新 import。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios26 \
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios26 \
   @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 \
   @erkamyaman/capacitor-foldable@9
 ```

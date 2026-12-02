@@ -248,8 +248,6 @@ WebViewの開発者コンソールを開き、`[Native UI]` で絞り込みま�
 
 SwiftPM は Engine を自動解決します。既存の CocoaPods アプリでは、導入済み Native UI が必要とする Engine のバージョンをインストールします。
 
-先に[移行手順](migration.md#move-to-the-new-npm-package)に従い、アプリの `package.json` に Engine の override を追加します。
-
 ```sh
 npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"
 ```

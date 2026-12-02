@@ -15,7 +15,7 @@ iOS では、対応する固定ツールバーやタブバーのコントロー�
 Capacitor が検出できるよう、ネイティブパッケージをアプリの直接依存としてインストールします。
 
 ```bash
-npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 npx cap sync ios
 ```
 

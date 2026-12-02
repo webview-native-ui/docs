@@ -6,7 +6,7 @@ title: "Capacitor Native UI"
 
 `@webview-native-ui/capacitor-plugin` は、WebView アプリにネイティブコントロール、端末の配色、独自のネイティブコンテンツを提供します。
 
-Capacitor 8 のアプリは `@rdlabo/capacitor-native-ui@2` を使用します。旧パッケージ `@rdlabo/capacitor-native-ui` を利用中の場合や厳密な npm peer 解決を使う場合は、[移行手順](migration.md#move-to-the-new-npm-package)を確認してください。
+Capacitor 8 のアプリは `@rdlabo/capacitor-native-ui@2` を使用します。旧パッケージ `@rdlabo/capacitor-native-ui` を利用中の場合は、[移行手順](migration.md#move-to-the-new-npm-package)を確認してください。
 
 
 iOS Native UI と Android Dynamic Color をまとめた Ionic アプリの導入は、[WebView Native UI 標準導入](https://webview-native-ui.com/standard-setup)を参照してください。

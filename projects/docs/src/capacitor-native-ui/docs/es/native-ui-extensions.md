@@ -1,6 +1,6 @@
 ---
 title: "Extensiones de Native UI locales a la aplicación (experimental)"
-sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
+sourceRevision: "e0ad97e8c0c6af20220d8b28e0515dc4064d6508e91b2940718ed71a50244877"
 headingAliases:
   "2b.-registro-de-contenido-compuesto-en-android": "2b.-registrar-contenido-de-compose-en-android"
 ---
@@ -16,7 +16,7 @@ Las extensiones utilizan el mismo [modelo de proyección](https://webview-native
 Comience con una aplicación Capacitor 9 existente e instale el complemento si aún no lo ha hecho:
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Elija la plataforma nativa que desea soportar:

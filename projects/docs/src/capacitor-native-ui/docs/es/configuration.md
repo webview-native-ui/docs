@@ -1,6 +1,6 @@
 ---
 title: "Configuración"
-sourceRevision: "67855a4a575832e35aa2824ae7bc41d08dce5eb4e979aa8f9fb1eec95941cb1f"
+sourceRevision: "d51d3a958b0a9c2827d5b16f5260cc559cc98887258e69276d342bd12454ccdb"
 ---
 
 # Configurar Native UI
@@ -247,7 +247,7 @@ Consulte [actualización desde 1.2.1](https://webview-native-ui.com/projects/cap
 
 ## Configuración nativa del proyecto
 
-SwiftPM resuelve el Engine de forma automática. En el caso de una aplicación existente en CocoaPods, agregue el [Engine peer override](migration.md#move-to-the-new-npm-package) al archivo `package.json` raíz de la aplicación antes de instalar Engine como dependencia directa. Utilice la versión requerida por el plugin instalado.
+SwiftPM resuelve Engine automáticamente. En una aplicación CocoaPods existente, instale Engine como dependencia directa de npm con la versión que requiere el plugin instalado.
 
 ```sh
 npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"

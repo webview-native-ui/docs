@@ -1,6 +1,6 @@
 ---
 title: "Native UI sans Ionic"
-sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928a"
+sourceRevision: "dc30bb3022795155b5ec675ebe5b1dbe3fd8e1cd0295633e44749f1f2e005e7f"
 ---
 
 # Native UI sans Ionic
@@ -22,7 +22,7 @@ Pour Vertical Bars dans une application utilisant `ion-tabs`, `ion-toolbar` ou d
 Conservez votre installation Capacitor existante et ajoutez Native UI et Foldable ensemble :
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Le point d’entrée `/core` nécessite `@capacitor/core`, sans dépendance Ionic. Pour une application actuellement limitée au navigateur, configurez son projet Capacitor 9 iOS avant d’exécuter des contrôles natifs.

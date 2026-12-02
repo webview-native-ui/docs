@@ -1,6 +1,6 @@
 ---
 title: "配置"
-sourceRevision: "67855a4a575832e35aa2824ae7bc41d08dce5eb4e979aa8f9fb1eec95941cb1f"
+sourceRevision: "d51d3a958b0a9c2827d5b16f5260cc559cc98887258e69276d342bd12454ccdb"
 ---
 
 # 配置 Native UI
@@ -247,7 +247,7 @@ Open the WebView developer console and filter for `[Native UI]`. Diagnostics inc
 
 ## 原生项目设置
 
-SwiftPM会自动解析Engine。对于现有的CocoaPods应用程序，请在安装Engine作为直接依赖之前，在应用程序的`package.json`根目录下添加[Engine对等覆盖](migration.md#move-to-the-new-npm-package)。使用已安装插件所需的版本。
+SwiftPM 会自动解析 Engine。对于现有的 CocoaPods 应用，请将 Engine 安装为直接 npm 依赖，版本与已安装插件的要求保持一致。
 
 ```sh
 npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"

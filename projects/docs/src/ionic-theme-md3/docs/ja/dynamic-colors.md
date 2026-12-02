@@ -22,7 +22,7 @@ Android 17を実行するPixel 8aで、任意のMaterial Youの配色を有効�
 Capacitorアプリケーションにテーマとネイティブプロバイダーをインストールします。
 
 ```sh
-npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@next
+npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```

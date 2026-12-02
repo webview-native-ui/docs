@@ -1,6 +1,6 @@
 ---
 title: "Native UI konfigurieren"
-sourceRevision: "67855a4a575832e35aa2824ae7bc41d08dce5eb4e979aa8f9fb1eec95941cb1f"
+sourceRevision: "d51d3a958b0a9c2827d5b16f5260cc559cc98887258e69276d342bd12454ccdb"
 ---
 
 # Native UI konfigurieren
@@ -248,8 +248,6 @@ Die [Migration von 1.2.1](migration.md) beschreibt Paketaufteilung, entfernte Op
 ## Natives Projekt einrichten
 
 SwiftPM löst Engine automatisch auf. Installieren Sie für eine bestehende CocoaPods-App die Engine-Version, die Ihr installiertes Native-UI-Paket benötigt:
-
-Tragen Sie zuerst den [Engine-Override](migration.md#move-to-the-new-npm-package) in die `package.json` der App ein.
 
 ```sh
 npm install "@webview-native-ui/engine@$(node -p "require('./node_modules/@webview-native-ui/capacitor-plugin/package.json').dependencies['@webview-native-ui/engine']")"

@@ -1,6 +1,6 @@
 ---
 title: "Captura y límites de plataforma"
-sourceRevision: "891cb6ad80bfbe123910d1b52cc2250e45a441b1635de2c36766defd4f66ea9a"
+sourceRevision: "c6556771ed52237e7c10f90555c3fe868004eea01a813d1d58544503419b7446"
 ---
 
 # Captura y límites de plataforma
@@ -145,3 +145,15 @@ Las imágenes preparadas se almacenan en el almacenamiento temporal privado de l
 La función `Capacitor.convertFileSrc` asigna la URL de la imagen devuelta al servidor local de WebView. No otorga permisos de sistema de archivos y no carga la imagen. Si la aplicación establece una Política de Seguridad de Contenido, su `img-src` debe permitir el origen de la aplicación local utilizado por esa URL. No se deben habilitar accesos generales a `file:` ni configuraciones de acceso a archivos de WebView no relacionadas.
 
 La función `release(token)` y el proceso de eliminación del propietario eliminan los archivos de snapshot que están bajo su propiedad. Una terminación repentina del proceso puede dejar imágenes temporales hasta que el sistema operativo limpie la caché o la aplicación se desinstale; no se garantiza la eliminación inmediata después de un cierre inesperado. Mantenga este almacenamiento privado y trátelo como datos de aplicación desechables, no persistentes.
+
+## Vistas del SDK vinculadas al documento
+
+Mida el elemento anfitrión del DOM con `measureProjectionFrame(element)`. El marco y la región de recorte se expresan en píxeles CSS del viewport y tienen en cuenta los antecesores con desbordamiento escalados y alineados con los ejes, incluidos los slots y los anfitriones de Shadow DOM. Un renderizador que gestione el desplazamiento nativo puede pasar `scrollOwner` y convertir el resultado al sistema de coordenadas del contenedor. Use `observeProjectionLayout(window, hosts, update)` para observar cambios de atributos, desplazamientos en el documento y los árboles shadow, y cambios de tamaño o posición del viewport. Solo el desplazamiento del DOM envía el evento a `update`. Si es necesario, observe el tamaño de los elementos con `ResizeObserver`. Llame a la función devuelta al liberar los recursos o antes de volver a vincular un conjunto modificado de anfitriones o antecesores.
+
+Si la aplicación define una región de recorte del viewport, pase la misma función a `bindSnapshotVisibleArea(element, visibleArea)` y su resultado actual a `measureProjectionFrame` como `visibleArea`. Engine recorta cada captura en coordenadas del viewport mientras se mueve. Si la función lanza una excepción, la región permanece vacía hasta que una lectura posterior tenga éxito. Libere el vínculo cuando el plugin desconecte el anfitrión.
+
+En Android, `NativeUIPixelFrame.fromCss(rect, density)` valida los componentes del rectángulo recibido por el puente y los redondea a píxeles del dispositivo. Admite regiones de recorte vacías y devuelve null si los valores no son válidos. Para vistas del SDK de tamaño fijo, `NativeUIScrollHosting.place` aplica el mismo recorte que `NativeUIClippedView.place` y conserva tanto los toques en el SDK como los gestos de arrastre en la WebView.
+
+En iOS, conserve una instancia de `NativeUIDocumentObservation(webView:onReplacement:)` al iniciar la primera sesión vinculada al documento. Su closure se ejecuta al inicio del siguiente documento principal de la WebView, incluso si se recarga tras finalizar el proceso WebContent. Libere entonces los recursos del documento anterior y descarte las respuestas pendientes del puente. Capture al propietario de la sesión mediante una referencia débil.
+
+En Android, libere los recursos del SDK en el callback de destrucción del plugin (`handleOnDestroy` en Capacitor). Programe la presentación del SDK con `NativeUIActivityLifecycle.runOnUiThread(activity, unavailable, action)` para comprobar, cuando se ejecute la operación, si la Activity está finalizando o ya se ha destruido. El plugin se encarga de liberar los recursos del SDK y de responder cuando se cancela la operación.

@@ -1,5 +1,5 @@
 ---
-sourceRevision: "3d9cdf6921c1c187a0a76004aa608a2d818d1828b1bd1dd1c689b53da7492e8e"
+sourceRevision: "cb994c4a9eae954a726e9ff1f461d2423c1411d55604273a0b2fe2c76f564544"
 title: Android Dynamic Color
 ---
 
@@ -14,7 +14,7 @@ L’API Android Dynamic Color doit être activée explicitement. Lisez la palett
 Installez le plugin comme dépendance directe de l’application, synchronisez, puis recompilez l’application Android. Mettre à jour uniquement JavaScript ne peut pas ajouter de méthode native à un APK installé.
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```

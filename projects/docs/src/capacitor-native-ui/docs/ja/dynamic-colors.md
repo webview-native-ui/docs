@@ -14,7 +14,7 @@ Android端末のMaterial Youパレットを読み取り、Web画面の配色に�
 プラグインをアプリの直接依存としてインストールし、同期してから Android アプリを再ビルドします。JavaScript だけを更新しても、インストール済み APK にネイティブメソッドは追加されません。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next
+npm install @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```

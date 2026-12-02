@@ -1,6 +1,6 @@
 ---
 title: "Extensions Native UI locales à l’application (expérimentales)"
-sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
+sourceRevision: "e0ad97e8c0c6af20220d8b28e0515dc4064d6508e91b2940718ed71a50244877"
 ---
 
 > **Expérimental :** l’API d’extension, les interfaces d’enregistrement natives et leur comportement peuvent changer dans les versions futures. Cela concerne SwiftUI et Kotlin/Compose, ainsi que les placements `element` et `tab-accessory`.
@@ -14,7 +14,7 @@ Les extensions utilisent le même [modèle de projection](../README.md#how-proje
 Partez d’une application Capacitor 9 existante et installez le plugin si nécessaire :
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Choisissez la plateforme native à prendre en charge :

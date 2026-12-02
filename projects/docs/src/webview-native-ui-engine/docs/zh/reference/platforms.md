@@ -1,6 +1,6 @@
 ---
 title: "捕获与平台限制"
-sourceRevision: "891cb6ad80bfbe123910d1b52cc2250e45a441b1635de2c36766defd4f66ea9a"
+sourceRevision: "c6556771ed52237e7c10f90555c3fe868004eea01a813d1d58544503419b7446"
 ---
 
 # 捕获与平台限制
@@ -145,3 +145,15 @@ Prepared images stay in the app's private temporary storage. iOS uses `FileManag
 `Capacitor.convertFileSrc`将返回的文件URL映射到现有的WebView本地服务器。它不授予任何文件系统权限，也不会上传该图片。如果应用程序设置了内容安全策略，其`img-src`必须允许该URL使用的本地应用来源；不要启用广泛的`file:`访问权限，也不要设置与WebView文件访问无关的设置。
 
 `release(token)` 和 owner teardown 会删除所拥有的快照文件。突然的进程终止可能会导致临时镜像保留，直到操作系统清除缓存或应用程序被卸载；在崩溃后立即删除并不保证能实现。请保持这种存储数据的私密性，并将其视为一次性数据，而非持久性的应用程序数据。
+
+## 与文档绑定的 SDK 视图
+
+使用 `measureProjectionFrame(element)` 测量 DOM 宿主元素。返回的边框和裁剪区域使用视口 CSS 像素，并考虑经过缩放且与坐标轴对齐的溢出祖先元素，包括 slot 和 shadow host。管理原生滚动的渲染器可以传入 `scrollOwner`，将结果转换为容器坐标。使用 `observeProjectionLayout(window, hosts, update)` 监听属性变化、文档和 shadow tree 内的滚动，以及视口大小或位置的变化。只有 DOM 滚动会将事件传给 `update`。需要时可使用 `ResizeObserver` 监听元素尺寸。在清理时，或更换宿主或祖先集合并重新绑定之前，调用返回的函数。
+
+如果应用提供视口裁剪区域，请将同一个回调传给 `bindSnapshotVisibleArea(element, visibleArea)`，并将它当前的返回值作为 `visibleArea` 传给 `measureProjectionFrame`。Engine 在快照移动时按视口坐标裁剪图像。如果回调抛出异常，裁剪区域将保持为空，直到后续读取成功。插件分离宿主时请解除绑定。
+
+在 Android 上，`NativeUIPixelFrame.fromCss(rect, density)` 会验证通过桥接传入的矩形分量，并舍入为设备像素。它接受空裁剪区域，值无效时返回 null。对于固定尺寸的 SDK 视图，`NativeUIScrollHosting.place` 使用与 `NativeUIClippedView.place` 相同的裁剪几何，同时保留 SDK 的轻触操作和 WebView 的拖动手势。
+
+在 iOS 上，第一次启动与文档绑定的会话时，请保留 `NativeUIDocumentObservation(webView:onReplacement:)` 实例。此 WebView 开始加载下一个主文档时会执行其闭包，包括 WebContent 进程终止后重新加载的情况。此时应释放旧文档的资源，丢弃待处理的桥接响应，并通过弱引用捕获会话所有者。
+
+在 Android 上，请在插件销毁回调中释放 SDK 资源（在 Capacitor 中为 `handleOnDestroy`）。使用 `NativeUIActivityLifecycle.runOnUiThread(activity, unavailable, action)` 将 SDK 显示操作加入队列，以便在实际执行时检查 Activity 是否正在结束或已销毁。插件负责清理 SDK 资源并对已取消的操作作出响应。

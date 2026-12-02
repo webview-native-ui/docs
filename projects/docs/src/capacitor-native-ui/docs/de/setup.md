@@ -1,6 +1,6 @@
 ---
 title: "Native UI in einer Ionic-App einrichten"
-sourceRevision: "1d42db0eae1b4f0c818c9e4d650cf5bd2a46403333b4beef030648e10cb77985"
+sourceRevision: "c944736bd0514e9202b7deb29ae17ca3f0e663bada58dcf1595163fceb1bcec1"
 ---
 
 # Native UI in einer Ionic-App einrichten
@@ -14,7 +14,7 @@ Für Apps mit `@rdlabo/capacitor-native-ui` — [Zum neuen npm-Paket wechseln](m
 ## 1. Pakete installieren
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 ```
 
 Verwenden Sie eine bestehende Ionic-App mit Capacitor 9 und einem iOS-Projekt. Die Standardeinrichtung verwendet das iOS-27-Theme-Preset und Foldable 9.x.

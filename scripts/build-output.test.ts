@@ -619,7 +619,7 @@ test('shared guides lead from the complete setup to localized package details', 
         }
         assert.match(
           page.querySelector('article')?.textContent ?? '',
-          /npm uninstall @rdlabo\/capacitor-native-ui\s+npm install @webview-native-ui\/capacitor-plugin@next/,
+          /npm uninstall @rdlabo\/capacitor-native-ui\s+npm install @webview-native-ui\/capacitor-plugin@9\b/,
         );
       } else {
         assert.ok(page.querySelectorAll('article h2[id]').length >= 4);

@@ -1,6 +1,6 @@
 ---
 title: "快速入门"
-sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4cc"
+sourceRevision: "817061c4a5c02012d7fdc62f9133bb3dbd2ede969e8bbb2638aa8579a324dd64"
 ---
 
 # Capacitor Native UI
@@ -8,8 +8,6 @@ sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4c
 `@webview-native-ui/capacitor-plugin`能够在 iOS 上原生渲染支持的 Web 控件，提供 Android、Dynamic Color 的功能，并允许应用程序添加自定义的 SwiftUI 和 Compose 视图。
 
 对于 Capacitor 8 应用，请继续使用 `@rdlabo/capacitor-native-ui@2`。
-
-在 Capacitor 9 中，npm 的默认设置是以 Engine 对等警告的方式安装插件。需要使用严格对等解析的应用需要 [Engine 对等依赖覆盖](/docs/migration#move-to-the-new-npm-package)。
 
 已经在使用`@rdlabo/capacitor-native-ui`吗？请遵循[包重命名迁移指南](/docs/migration#move-to-the-new-npm-package)。
 

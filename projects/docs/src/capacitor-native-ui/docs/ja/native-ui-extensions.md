@@ -14,7 +14,7 @@ title: アプリ内の Native UI 拡張（実験的）
 既存の Capacitor 9 アプリで、未導入ならプラグインをインストールします。
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 対応するネイティブプラットフォームを選びます。

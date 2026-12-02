@@ -1,6 +1,6 @@
 ---
 title: Android Dynamic Color
-sourceRevision: "673b964a9b140c6feb69bcddda8f9cbb4174ec888563fb91ebd93ba735383345"
+sourceRevision: "f4b5a663586215c0a8d88085468b8b0036f2c0fd260d6e6583837fca5fcaa5ed"
 ---
 
 # Android Dynamic Color
@@ -22,7 +22,7 @@ Pixel 8a sous Android 17, avec les couleurs Material You facultatives activées.
 Installez le thème et le fournisseur natif dans votre application Capacitor :
 
 ```sh
-npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@next
+npm install @rdlabo/ionic-theme-md3 @webview-native-ui/capacitor-plugin@9
 npx cap sync android
 npx cap run android
 ```

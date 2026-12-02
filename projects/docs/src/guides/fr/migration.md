@@ -1,6 +1,6 @@
 ---
 title: 'Configuration recommandée'
-sourceRevision: '73f5c91d77893e7cdb46a9448e970d48829ac376534132fcaa88be5926cf3eca'
+sourceRevision: '269060a093ec151f2c7d07475dccaa9f11e57566a84dee8c5b8ba27f673f5c95'
 ---
 
 # Configuration recommandée
@@ -11,7 +11,7 @@ Pour passer de Capacitor 8 à 9, commencez par les [migrations](/guides/migratio
 
 ## 1. Relever les paquets installés
 
-Utilisez Node.js 24 ou ultérieur et une [application Capacitor 9](https://capacitorjs.com/docs/updating/9-0) ciblant iOS 16+ ou Android API 26+ (compileSdk 37). Installez le plugin et le thème iOS 27 depuis `next`. Dans une application existante, remplacez l’ancien paquet et ses imports. Engine 1.0.11 déclare Capacitor 8 comme dépendance pair. En mode npm strict, appliquez d’abord la [surcharge dans l’application](/projects/capacitor-native-ui/docs/migration#move-to-the-new-npm-package).
+Utilisez Node.js 24 ou ultérieur et une [application Capacitor 9](https://capacitorjs.com/docs/updating/9-0) ciblant iOS 16+ ou Android API 26+ (compileSdk 37). Installez le thème iOS 27 depuis `next`. Dans une application existante, remplacez l’ancien paquet du plugin et mettez à jour ses imports.
 
 Dans une application Ionic 9 et Capacitor 9, listez les thèmes et plugins installés pour choisir les paquets à mettre à jour à l’étape 2. Pour Cordova, consultez le [guide du plugin Cordova](/projects/cordova-native-ui/docs/readme).
 
@@ -27,7 +27,7 @@ Pour l’app Ionic + Capacitor, mettez ces paquets à jour ensemble en gardant F
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Si votre application utilise Native UI intégré à une ancienne version du thème iOS 27, suivez le [guide de migration du paquet](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation).

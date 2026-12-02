@@ -1,6 +1,6 @@
 ---
 title: "Intégration dans un plugin Capacitor"
-sourceRevision: "106c311c58b74da4b2ae430f8b878cf656600bd8e69bffb85442c8198f946f64"
+sourceRevision: "22af9a21956bdde1a30e43b3a6a43527972d807ee1dcbd9f23743bb7b2c19fa8"
 ---
 # Intégration dans un plugin Capacitor
 
@@ -12,7 +12,7 @@ Pour un plugin Capacitor de barre d’onglets, l’application doit continuer à
 
 ## Prérequis
 
-Ce paquet déclare prendre en charge Capacitor 8 (`>=8.0.0 <9`). La bibliothèque Engine nécessite iOS 15+ et Android API 23+ ; la version de Capacitor ou le SDK consommateur peut exiger un minimum supérieur. La capture composite Android nécessite l’API 26+ et les fonctionnalités WebView décrites dans la [référence de projection](../reference/projection.md#dom-and-native-surface-requirements).
+La dépendance pair facultative `@capacitor/core` prend en charge Capacitor 8.x et 9.x. La bibliothèque Engine nécessite iOS 15+ et Android API 23+ ; la version de Capacitor ou le SDK consommateur peut exiger un minimum supérieur. La capture composite Android nécessite l’API 26+ et les fonctionnalités WebView décrites dans la [référence de projection](../reference/projection.md#dom-and-native-surface-requirements).
 
 ## Choisir la destination Web
 
