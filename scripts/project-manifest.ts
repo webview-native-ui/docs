@@ -21,6 +21,8 @@ export interface ProjectPageDefinition {
   section: LocalizedText;
   slug: string;
   file: string;
+  /** Format of fenced diff examples in the source document. */
+  diffFormat?: 'unified';
   /** Optional intent-focused document title for SEO `<title>` metadata. */
   seoTitle?: LocalizedText;
   /** Optional intent-focused summary for SEO description metadata. */
@@ -257,6 +259,7 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         section: sections.start,
         slug: 'getting-started/capacitor',
         file: 'getting-started/capacitor.md',
+        diffFormat: 'unified',
         updatedAt: { en: '2026-11-01', ja: '2026-11-01', fr: '2026-11-01', de: '2026-11-01' },
       },
       {

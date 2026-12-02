@@ -101,15 +101,14 @@ export function applyDocumentedDiff(before: string, patch: string, context = 'ex
   return lines.length ? lines.join('\n') + '\n' : '';
 }
 
-/** Input is a display diff, not a raw unified patch. Repair missing separators only.
- * Never infer a unified-diff format from leading code whitespace.
- */
-export function repairDisplayDiffSpacing(markdown: string): string {
+/** Unified examples declare their input format; display examples may already have separators. */
+export function repairDisplayDiffSpacing(markdown: string, format?: 'unified'): string {
+  const markerPattern = format === 'unified' ? /^([+-])/gm : /^([+-])(?=[^ \n]|$)/gm;
   return markdown.replace(
     /^(```diff[^\n]*\n)([\s\S]*?)(\n```)/gm,
     (_block, opening, code, closing) =>
       opening +
-      code.replace(/^([+-])(?=[^ \n]|$)/gm, (marker: string, _prefix: string, offset: number) => {
+      code.replace(markerPattern, (marker: string, _prefix: string, offset: number) => {
         const line = code.slice(offset).split('\n', 1)[0];
         return /^(?:---|\+\+\+) /.test(line) ? marker : marker + ' ';
       }) +

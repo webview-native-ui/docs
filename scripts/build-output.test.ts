@@ -689,3 +689,33 @@ test('every recorded source-site redirect retains its destination after docs res
     if (source !== destination) assert.equal(redirects.get(source), destination, source);
   }
 });
+
+test('ships free Markdown for localized project, guide and component routes', async () => {
+  const routes = new Set<string>(
+    JSON.parse(await readFile('workers/generated/markdown-routes.json', 'utf8')),
+  );
+  for (const { subPath } of PUBLISHED_DOCS_LOCALES) {
+    const prefix = subPath ? '/' + subPath : '';
+    for (const path of [
+      '',
+      '/support',
+      '/guides/migrations',
+      '/projects/capacitor-native-ui',
+      '/components/button',
+    ]) {
+      const route = prefix + path || '/';
+      assert.ok(routes.has(route), route);
+      const markdown = await readFile(join('dist/docs/browser', route, 'index.md'), 'utf8');
+      assert.match(markdown, /^---\ntitle: /, route);
+      assert.match(markdown, /^# \S/m, route);
+      const html = await readFile(join('dist/docs/browser', route, 'index.html'), 'utf8');
+      assert.equal(
+        /```json\n[\s\S]+\n```\n$/.test(markdown),
+        html.includes('type="application/ld+json"'),
+        route,
+      );
+    }
+    assert.ok(!routes.has(prefix + '/not-found'));
+    assert.ok(!routes.has(prefix + '/capacitor-native-ui'));
+  }
+});

@@ -75,3 +75,12 @@ test('display diffs repair missing separators and retain code indentation', () =
   );
   assert.equal(repairDisplayDiffSpacing('```ts\n++count;\n```'), '```ts\n++count;\n```');
 });
+
+test('explicit unified source adds the display gap ahead of the original indentation', () => {
+  const source = '```diff\n--- a/x\n+++ b/x\n@@\n context\n-    before\n+    after\n```';
+  const display = repairDisplayDiffSpacing(source, 'unified');
+  assert.equal(
+    display,
+    source.replace('-    before', '-     before').replace('+    after', '+     after'),
+  );
+});

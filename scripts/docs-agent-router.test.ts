@@ -1,348 +1,138 @@
-import assert from 'node:assert/strict';
-import type { JevInput, JevResult } from 'hono-jev-router';
-import { afterEach, test, vi } from 'vitest';
-import {
-  createAgentRouter,
-  isExperimentRequest,
-  routingMode,
-  sanitizeJevInput,
-  type AgentRouterBindings,
-} from '../workers/docs-agent-router';
-import { projectDefinitions } from './project-manifest';
-import { AGENT_MARKDOWN } from '../workers/generated/agent-markdown.generated';
-import { PUBLISHED_DOCS_LOCALES } from '../shared/docs-locales';
+import { describe, expect, it, vi } from 'vitest';
+import { createDocsRouter } from '../workers/docs-agent-router';
+import { renderMarkdown } from './generate-agent-markdown.mjs';
 
-const target = 'https://webview-native-ui.com/projects/capacitor-native-ui';
-const guide = 'https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup';
-const japaneseGuide =
-  'https://webview-native-ui.com/ja/projects/webview-native-ui-engine/docs/readme';
-
-afterEach(() => vi.restoreAllMocks());
-
-function decision(match: string) {
-  return async (_context: unknown, input: JevInput): Promise<JevResult> => {
-    const route = input.routes.find((candidate) => candidate.includes(match));
-    assert.ok(route, `missing semantic route containing ${match}`);
-    return {
-      route,
-      confidence: 0.99,
-      probabilities: Object.fromEntries(input.routes.map((candidate) => [candidate, 0.01])),
-    };
-  };
-}
-
-function env(mode: 'off' | 'observe' | 'enforce'): AgentRouterBindings {
-  return {
-    JEV_ROUTING_MODE: mode,
-    X402_NETWORK: 'eip155:84532',
-    X402_FACILITATOR_URL: 'https://x402.org/facilitator',
-    X402_PAY_TO: '0x0000000000000000000000000000000000000001',
-  };
-}
-
-test('covers every generated project documentation route', () => {
-  const paths = Object.keys(AGENT_MARKDOWN);
-  assert.equal(
-    paths.length,
-    projectDefinitions.reduce((count, project) => count + project.pages.length + 1, 0) *
-      PUBLISHED_DOCS_LOCALES.length,
-  );
-  for (const path of paths.filter((candidate) => candidate.startsWith('/projects/'))) {
-    for (const { code, subPath } of PUBLISHED_DOCS_LOCALES) {
-      const localizedPath = `${subPath ? `/${subPath}` : ''}${path}`;
-      assert.equal(
-        Object.hasOwn(AGENT_MARKDOWN, localizedPath),
-        true,
-        `missing ${code} path for ${path}`,
-      );
-      assert.equal(
-        isExperimentRequest(new Request(`https://webview-native-ui.com${localizedPath}`)),
-        true,
-      );
+const origin = 'https://webview-native-ui.com';
+const routes = ['/', '/ja/components/button'];
+function setup(options: { assetStatus?: number; policy?: string } = {}) {
+  const fetch = vi.fn(async (request: Request) => {
+    const url = new URL(request.url);
+    const head = request.method === 'HEAD';
+    if (url.pathname === '/old') return Response.redirect(origin + '/ja/components/button', 301);
+    if (url.pathname === '/ja/components/button/')
+      return Response.redirect(origin + '/ja/components/button', 307);
+    if (url.pathname === '/assets/logo.svg')
+      return new Response('<svg/>', { headers: { 'Content-Type': 'image/svg+xml' } });
+    if (routes.includes(url.pathname)) {
+      const headers = new Headers({
+        'Content-Type': 'text/html',
+        Vary: 'Accept-Encoding',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Frame-Options': 'DENY',
+        ETag: '"html"',
+        'Last-Modified': 'Tue, 01 Dec 2026 00:00:00 GMT',
+        'Content-Length': '8',
+      });
+      if (options.policy) headers.set('Content-Signal', options.policy);
+      if (request.headers.has('If-None-Match')) return new Response(null, { status: 304, headers });
+      if (request.headers.has('Range')) return new Response(null, { status: 206, headers });
+      return new Response(head ? null : '<h1>Page</h1>', { headers });
     }
-  }
-  assert.equal(isExperimentRequest(new Request(target)), true);
-  assert.equal(isExperimentRequest(new Request(`${target}/`)), true);
-  assert.equal(isExperimentRequest(new Request(guide)), true);
-  assert.equal(isExperimentRequest(new Request(japaneseGuide)), true);
-  assert.equal(isExperimentRequest(new Request('https://webview-native-ui.com/support')), false);
-  assert.equal(isExperimentRequest(new Request('https://webview-native-ui.com/main.js')), false);
-  assert.equal(isExperimentRequest(new Request(target, { method: 'POST' })), false);
-});
-
-test('removes query data before sending a request description to TypeSafe', () => {
-  const input = {
-    state: {
-      method: 'GET',
-      url: `${target}?token=secret&campaign=x402`,
-      headers: { accept: 'text/markdown' },
-    },
-    questions: {
-      agent: { type: 'noul' as const, instructions: 'a request from an AI agent' },
-    },
+    if (url.pathname === '/index.md' || url.pathname === '/ja/components/button/index.md') {
+      return new Response(head ? null : '# Page', {
+        status: options.assetStatus ?? 200,
+        headers: { 'Content-Type': 'text/markdown' },
+      });
+    }
+    return new Response(head ? null : 'Missing', { status: 404 });
+  });
+  const router = createDocsRouter(routes);
+  return {
+    fetch,
+    get: (path: string, headers: HeadersInit = {}, method = 'GET') =>
+      router.fetch(new Request(origin + path, { headers, method }), { DOCS: { fetch } }),
   };
-  assert.equal(sanitizeJevInput(input).state.url, target);
-  assert.equal(sanitizeJevInput(input).state.headers, input.state.headers);
-});
+}
 
-test('calls TypeSafe directly with the current environment key and redacted request state', async () => {
-  const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-    Response.json({
-      answers: { route_1: { noul: 0.01 }, route_2: { noul: 0.99 }, route_3: { noul: 0.01 } },
-    }),
-  );
-  const router = createAgentRouter({
-    originFetch: async () => new Response('static html'),
-    paidMarkdown: async () => new Response('payment required', { status: 402 }),
-  });
-  const response = await router.fetch(
-    new Request(`${target}?token=private-query`, {
-      headers: {
-        Accept: '*/*',
-        Authorization: 'private-auth',
-        Cookie: 'private-cookie',
-        'X-API-Key': 'private-client-key',
-        'Payment-Signature': 'private-payment',
-        'X-Payment': 'private-legacy-payment',
-      },
-    }),
-    { ...env('enforce'), TYPESAFE_API_KEY: 'test-typesafe-key' },
-  );
-  assert.equal(response.status, 402);
-  assert.equal(fetchMock.mock.calls.length, 1);
-  const [url, init] = fetchMock.mock.calls[0];
-  assert.equal(url, 'https://api.typesafe.ai/v1/systemone');
-  assert.equal(init?.method, 'POST');
-  assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer test-typesafe-key');
-  const body = JSON.parse(init?.body as string);
-  assert.equal(body.model, 'jev-latest');
-  assert.equal(body.state.url, target);
-  assert.equal(body.state.headers.accept, '*/*');
-  for (const header of ['authorization', 'cookie', 'x-api-key', 'payment-signature', 'x-payment']) {
-    assert.equal(body.state.headers[header], '[redacted]');
-  }
-  assert.doesNotMatch(init?.body as string, /private-|test-typesafe-key/);
-  assert.equal(Object.keys(body.questions).length, 3);
-
-  fetchMock.mockResolvedValueOnce(Response.json({ answers: { route_3: { noul: 0.99 } } }));
-  const nextResponse = await router.fetch(new Request(target), {
-    ...env('enforce'),
-    TYPESAFE_API_KEY: 'rotated-typesafe-key',
-  });
-  assert.equal(await nextResponse.text(), 'static html');
-  assert.equal(
-    new Headers(fetchMock.mock.calls[1][1]?.headers).get('authorization'),
-    'Bearer rotated-typesafe-key',
-  );
-});
-
-test('missing or blank TypeSafe keys fail open without sending a classifier request', async () => {
-  const fetchMock = vi.spyOn(globalThis, 'fetch');
-  vi.spyOn(console, 'error').mockImplementation(() => undefined);
-  const router = createAgentRouter({ originFetch: async () => new Response('static html') });
-  for (const TYPESAFE_API_KEY of [undefined, '', '   ']) {
-    const response = await router.fetch(new Request(target), {
-      ...env('enforce'),
-      TYPESAFE_API_KEY,
-    });
-    assert.equal(await response.text(), 'static html');
-  }
-  assert.equal(fetchMock.mock.calls.length, 0);
-});
-
-test('TypeSafe HTTP errors and malformed responses fail open to the public site', async () => {
-  const fetchMock = vi.spyOn(globalThis, 'fetch');
-  vi.spyOn(console, 'error').mockImplementation(() => undefined);
-  const router = createAgentRouter({ originFetch: async () => new Response('static html') });
-  for (const result of [
-    new Response('invalid key', { status: 401 }),
-    new Response('rate limited', { status: 429 }),
-    new Response('unavailable', { status: 503 }),
-    new Response('invalid json'),
-    Response.json({}),
-  ]) {
-    fetchMock.mockResolvedValueOnce(result);
-    const response = await router.fetch(new Request(target), {
-      ...env('enforce'),
-      TYPESAFE_API_KEY: 'test-typesafe-key',
-    });
-    assert.equal(response.status, 200);
-    assert.equal(await response.text(), 'static html');
-  }
-});
-
-test('defaults unknown routing modes to off', () => {
-  assert.equal(routingMode(env('observe')), 'observe');
-  assert.equal(routingMode({ ...env('observe'), JEV_ROUTING_MODE: 'unknown' as 'off' }), 'off');
-});
-
-test('off and observe modes always return the static origin response', async () => {
-  let classifications = 0;
-  const originFetch = async () =>
-    new Response('static html', { headers: { 'Content-Type': 'text/html' } });
-  const router = createAgentRouter({
-    originFetch,
-    choose: async (context, input) => {
-      classifications += 1;
-      return decision('AI agent')(context, input);
+describe('free Markdown negotiation', () => {
+  it.each(['text/markdown', 'text/markdown, text/html', 'text/html;q=0.2, text/markdown;q=0.9'])(
+    'serves Markdown for %s without credentials',
+    async (accept) => {
+      const { get, fetch } = setup();
+      const response = await get('/ja/components/button?lang=ja', {
+        accept,
+        Range: 'bytes=0-1',
+        'If-None-Match': '"html"',
+      });
+      expect(response.status).toBe(200);
+      expect(await response.text()).toBe('# Page');
+      expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
+      expect(response.headers.get('Content-Signal')).toBe('ai-train=yes, search=yes, ai-input=yes');
+      expect(response.headers.get('Vary')).toBe('Accept-Encoding, Accept');
+      expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600');
+      expect(response.headers.get('X-Frame-Options')).toBe('DENY');
+      for (const key of ['ETag', 'Last-Modified', 'Content-Length', 'Payment-Required'])
+        expect(response.headers.has(key)).toBe(false);
+      expect(fetch.mock.calls.map(([r]) => r.url)).toEqual([
+        origin + '/ja/components/button?lang=ja',
+        origin + '/ja/components/button/index.md?lang=ja',
+      ]);
     },
-    paidMarkdown: async () => new Response('paid markdown'),
-  });
-
-  assert.equal(
-    (await router.fetch(new Request(target), env('off'))).headers.get('content-type'),
+  );
+  it.each([
+    '',
+    '*/*',
     'text/html',
-  );
-  assert.equal(classifications, 0);
-  assert.equal(
-    (await router.fetch(new Request(target), env('observe'))).headers.get('content-type'),
-    'text/html',
-  );
-  assert.equal(classifications, 1);
+    'text/html, text/markdown',
+    'text/markdown;q=0',
+    'text/html;q=1, text/markdown;q=0.5',
+  ])('serves HTML for %s', async (accept) => {
+    const response = await setup().get('/', { accept });
+    expect(await response.text()).toContain('<h1>');
+    expect(response.headers.get('ETag')).toBe('"html"');
+    expect(response.headers.get('Link')).toContain('</index.md>');
+    expect(response.headers.get('Vary')).toContain('Accept');
+  });
+  it('handles direct URLs and HEAD and keeps the origin content policy', async () => {
+    const { get } = setup({ policy: 'ai-train=no' });
+    for (const path of ['/index.md', '/ja/components/button/index.md']) {
+      expect(await (await get(path)).text()).toBe('# Page');
+      const response = await get(path, { accept: 'text/html' }, 'HEAD');
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Content-Type')).toContain('text/markdown');
+      expect(response.headers.get('Content-Signal')).toBe('ai-train=no');
+      expect(await response.text()).toBe('');
+    }
+    expect((await get('/index.md', {}, 'POST')).status).toBe(405);
+  });
+  it('preserves redirects, static assets, HTML conditionals and missing-page errors', async () => {
+    const { get } = setup();
+    const headers = { accept: 'text/markdown' };
+    expect((await get('/old', headers)).status).toBe(301);
+    expect((await get('/ja/components/button/', headers)).status).toBe(307);
+    expect((await get('/missing/index.md', headers)).status).toBe(404);
+    expect((await get('/missing', headers)).status).toBe(404);
+    expect((await get('/assets/logo.svg', headers)).headers.get('Content-Type')).toBe(
+      'image/svg+xml',
+    );
+    expect((await get('/', { 'If-None-Match': '"html"' })).status).toBe(304);
+    expect((await get('/', { Range: 'bytes=0-1' })).status).toBe(206);
+  });
+  it('falls back to HTML when a generated file is missing', async () => {
+    const { get } = setup({ assetStatus: 404 });
+    expect((await get('/', { accept: 'text/markdown' })).headers.get('Content-Type')).toBe(
+      'text/html',
+    );
+    expect((await get('/index.md')).status).toBe(404);
+  });
 });
 
-test('enforce mode sends agent traffic through the paid Markdown handler', async () => {
-  const router = createAgentRouter({
-    originFetch: async () => new Response('static html'),
-    choose: decision('AI agent'),
-    paidMarkdown: async () =>
-      new Response('# Paid documentation', {
-        headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
-      }),
-  });
-
-  const response = await router.fetch(
-    new Request(target, { headers: { Accept: 'text/markdown' } }),
-    env('enforce'),
-  );
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type') ?? '', /^text\/markdown/);
-});
-
-test('explicit Markdown requests do not depend on classifier availability', async () => {
-  let classifications = 0;
-  const router = createAgentRouter({
-    originFetch: async () => new Response('static html'),
-    choose: async () => {
-      classifications += 1;
-      throw new Error('TypeSafe API unavailable');
-    },
-    paidMarkdown: async () => new Response('payment required', { status: 402 }),
-  });
-  const response = await router.fetch(
-    new Request(target, { headers: { Accept: 'text/markdown' } }),
-    env('enforce'),
-  );
-  assert.equal(response.status, 402);
-  assert.equal(classifications, 0);
-});
-
-test('explicit HTML requests skip the classifier and retain the public site', async () => {
-  let classifications = 0;
-  const router = createAgentRouter({
-    originFetch: async () => new Response('static html', { status: 200 }),
-    choose: async () => {
-      classifications += 1;
-      throw new Error('TypeSafe API unavailable');
-    },
-  });
-  const response = await router.fetch(
-    new Request(target, { headers: { Accept: 'text/html' } }),
-    env('enforce'),
-  );
-  assert.equal(response.status, 200);
-  assert.equal(classifications, 0);
-});
-
-test('enforce mode requires payment before returning generated Markdown', async () => {
-  const router = createAgentRouter({
-    originFetch: async () => new Response('static html'),
-    choose: decision('AI agent'),
-  });
-  const response = await router.fetch(
-    new Request(target, { headers: { Accept: 'text/markdown' } }),
-    env('enforce'),
-  );
-
-  assert.equal(response.status, 402);
-  assert.equal(response.headers.get('cache-control'), 'private, no-store');
-  assert.ok(response.headers.get('payment-required'));
-  assert.notEqual(await response.text(), AGENT_MARKDOWN[new URL(target).pathname]);
-});
-
-test('a trailing slash cannot bypass the payment middleware', async () => {
-  const router = createAgentRouter({
-    originFetch: async () => new Response('static html'),
-    choose: decision('AI agent'),
-  });
-  const response = await router.fetch(
-    new Request(`${target}/`, { headers: { Accept: 'text/html, text/markdown' } }),
-    env('enforce'),
-  );
-
-  assert.equal(response.status, 402);
-  assert.ok(response.headers.get('payment-required'));
-  assert.notEqual(await response.text(), AGENT_MARKDOWN[new URL(target).pathname]);
-});
-
-test('Base mainnet stays on static HTML until CDP credentials are configured', async () => {
-  const router = createAgentRouter({
-    originFetch: async () =>
-      new Response('static html', { headers: { 'Content-Type': 'text/html' } }),
-    choose: decision('AI agent'),
-  });
-  const response = await router.fetch(new Request(target), {
-    ...env('enforce'),
-    X402_NETWORK: 'eip155:8453',
-    X402_FACILITATOR_URL: 'https://api.cdp.coinbase.com/platform/v2/x402',
-  });
-
-  assert.equal(response.status, 200);
-  assert.equal(await response.text(), 'static html');
-});
-
-test('human traffic, classifier failures, and paid-service failures fail open to HTML', async () => {
-  const originFetch = async () =>
-    new Response('static html', { headers: { 'Content-Type': 'text/html' } });
-  const human = createAgentRouter({ originFetch, choose: decision('human browser') });
-  const classifierFailure = createAgentRouter({
-    originFetch,
-    choose: async () => {
-      throw new Error('TypeSafe API quota exceeded');
-    },
-  });
-  const paymentFailure = createAgentRouter({
-    originFetch,
-    choose: decision('AI agent'),
-    paidMarkdown: async () => new Response('facilitator unavailable', { status: 503 }),
-  });
-
-  for (const router of [human, classifierFailure, paymentFailure]) {
-    const response = await router.fetch(new Request(target), env('enforce'));
-    assert.equal(response.status, 200);
-    assert.match(response.headers.get('content-type') ?? '', /^text\/html/);
-  }
-});
-
-test('does not forward payment credentials to the static origin', async () => {
-  let forwarded: Request | undefined;
-  const router = createAgentRouter({
-    originFetch: async (request) => {
-      forwarded = request;
-      return new Response('static html');
-    },
-  });
-  await router.fetch(
-    new Request(target, {
-      headers: {
-        'Payment-Signature': 'secret-payment-payload',
-        'X-Payment': 'legacy-secret-payment-payload',
-      },
-    }),
-    env('off'),
-  );
-
-  assert.ok(forwarded);
-  assert.equal(forwarded.headers.has('payment-signature'), false);
-  assert.equal(forwarded.headers.has('x-payment'), false);
+it('converts rendered content, localized links, diff columns and structured data', () => {
+  const url = new URL('/ja/guide', origin);
+  const html = `<html><head><link rel="canonical" href="${url.href}"><base href="/ja/">
+    <meta property="og:title" content="Fallback"><meta name="title" content="ガイド">
+    <script type="application/ld+json">{"@type":"Article"}</script></head>
+    <body><header>Site menu</header><main data-pagefind-body><h1>ガイド</h1>
+    <nav>Nav menu</nav><a href="support">Support</a><a href="#example">Example</a>
+    <pre><code><span class="line"><span class="diff-prefix"> </span>  before</span>
+<span class="line"><span class="diff-prefix">+</span>   after</span></code></pre></main></body></html>`;
+  const markdown = renderMarkdown(html, url);
+  expect(markdown).toMatch(/^---\ntitle: "ガイド"\n---\n\n# ガイド/);
+  expect(markdown).toContain(origin + '/ja/support');
+  expect(markdown).toContain(url.href + '#example');
+  expect(markdown).toContain('```diff\n    before\n+   after\n```');
+  expect(markdown).toMatch(/```json\n\{"@type":"Article"\}\n```\n$/);
+  expect(markdown).not.toMatch(/Site menu|Nav menu/);
+  expect(renderMarkdown('<meta http-equiv="refresh" content="0;url=/">', url)).toBeNull();
+  expect(renderMarkdown('<meta name="robots" content="noindex,follow">', url)).toBeNull();
 });

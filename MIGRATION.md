@@ -26,9 +26,8 @@ local document sources, generated pages and unnecessary package dependencies are
    The new Worker name is `webview-native-ui-docs`; do not overwrite the old `docs` Worker.
 3. Publish the new static site and verify all four languages, representative deep URLs, search,
    canonical/hreflang/sitemap, images, and static 404 responses on the custom domain.
-4. If retaining production Markdown/x402 behavior, configure the distinct agent-router Worker secrets
-   and publish it, then set its routes to fail open as described in workers/README.md. Test HTML and
-   Markdown negotiation without sending a payment. Never reuse old-host Worker routes accidentally.
+4. Deploy the free Markdown router after the static Worker. Verify HTML and Markdown on the canonical
+   hostname using the requests in [workers/README.md](workers/README.md).
 5. Publish the source change only after the new site is healthy. Deploy BOTH the source static Worker
    and source agent router: both must perform 301 redirects before asset/classification/payment handling.
 6. Check 301 Location and query retention for all five projects and four languages, legacy project

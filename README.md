@@ -39,9 +39,9 @@ It refreshes public sponsors and runs formatting, lint, tests, the production bu
 before deploying the documentation and legacy-domain redirects through the `cloudflare-production`
 environment. Deployments run sequentially without cancelling an in-progress deployment.
 
-Manual workflow dispatch remains available on `main`. Only manual runs can opt into deploying the
-separate agent router. Configure `CLOUDFLARE_API_TOKEN` and the custom domain before deployment; see
-[workers/README.md](workers/README.md) for agent-router secrets and fail-open setup.
+The same workflow deploys the free Markdown router on the canonical hostname. Use
+`Accept: text/markdown` on the page URL or append `/index.md` to its canonical path.
+See [the router documentation](workers/README.md) for examples and deployment details.
 
 The footer lists every current public GitHub sponsor; the support page also lists past public
 sponsors. Production deployment refreshes the list with `npm run sponsors:generate` before

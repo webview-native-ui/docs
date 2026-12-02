@@ -1,235 +1,113 @@
-/// <reference types="@cloudflare/workers-types" />
-
-import { HTTPFacilitatorClient } from '@x402/core/server';
-import type { Network } from '@x402/core/types';
-import { ExactEvmScheme } from '@x402/evm/exact/server';
-import { paymentMiddleware, x402ResourceServer } from '@x402/hono';
-import { Hono } from 'hono';
-import { fetchJev, JevRouter, type JevRouterOptions } from 'hono-jev-router';
-import { createCdpFacilitatorClient } from './cdp-facilitator';
-import { AGENT_MARKDOWN } from './generated/agent-markdown.generated';
-
-const DEFAULT_FACILITATOR_URL = 'https://api.cdp.coinbase.com/platform/v2/x402';
-const DEFAULT_NETWORK = 'eip155:8453' as Network;
-const DEFAULT_PRICE = '$0.001';
-const PAYMENT_HEADERS = ['payment-signature', 'x-payment'];
-const MAX_PAID_APP_CACHE_SIZE = 32;
-const paidApps = new Map<string, Hono>();
-
-export type RoutingMode = 'off' | 'observe' | 'enforce';
-
-export type AgentRouterBindings = {
-  TYPESAFE_API_KEY?: string;
-  JEV_ROUTING_MODE?: RoutingMode;
-  X402_FACILITATOR_URL?: string;
-  X402_NETWORK?: string;
-  X402_PAY_TO?: string;
-  X402_PRICE?: string;
-  CDP_API_KEY_ID?: string;
-  CDP_API_KEY_SECRET?: string;
-};
-
-type AgentRouterDependencies = {
-  choose?: JevRouterOptions['choose'];
-  originFetch?: typeof fetch;
-  paidMarkdown?: (request: Request, env: AgentRouterBindings) => Promise<Response>;
-};
-
-function requestForOrigin(request: Request): Request {
-  const headers = new Headers(request.headers);
-  for (const header of PAYMENT_HEADERS) headers.delete(header);
-  return new Request(request, { headers });
+interface DocsEnvironment {
+  DOCS: Pick<Fetcher, 'fetch'>;
 }
 
-function isConfiguredMode(value: string | undefined): value is RoutingMode {
-  return value === 'off' || value === 'observe' || value === 'enforce';
-}
+const bodyHeaders = [
+  'Content-Length',
+  'Content-Encoding',
+  'Content-Range',
+  'Transfer-Encoding',
+  'ETag',
+  'Last-Modified',
+  'Accept-Ranges',
+];
 
-export function routingMode(env: AgentRouterBindings): RoutingMode {
-  return isConfiguredMode(env.JEV_ROUTING_MODE) ? env.JEV_ROUTING_MODE : 'off';
-}
-
-export function sanitizeJevInput(input: Parameters<NonNullable<JevRouterOptions['run']>>[1]) {
-  const url = new URL(input.state.url);
-  return {
-    ...input,
-    state: { ...input.state, url: `${url.origin}${url.pathname}` },
-  };
-}
-
-export function isExperimentRequest(request: Request): boolean {
-  if (request.method !== 'GET') return false;
-  const path = new URL(request.url).pathname.replace(/\/$/, '');
-  return Object.hasOwn(AGENT_MARKDOWN, path);
-}
-
-function markdownForRequest(request: Request): string | undefined {
-  const path = new URL(request.url).pathname.replace(/\/$/, '');
-  return AGENT_MARKDOWN[path as keyof typeof AGENT_MARKDOWN];
-}
-
-function withPaidResponseHeaders(response: Response): Response {
-  const headers = new Headers(response.headers);
-  headers.set('Cache-Control', 'private, no-store');
-  headers.append('Vary', 'Accept');
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
-}
-
-async function servePaidMarkdown(request: Request, env: AgentRouterBindings): Promise<Response> {
-  const markdown = markdownForRequest(request);
-  if (!markdown || !env.X402_PAY_TO) {
-    throw new Error('Paid Markdown is not configured');
-  }
-
-  const network = (env.X402_NETWORK || DEFAULT_NETWORK) as Network;
-  const facilitatorUrl = env.X402_FACILITATOR_URL || DEFAULT_FACILITATOR_URL;
-  const price = env.X402_PRICE || DEFAULT_PRICE;
-  if (network === 'eip155:8453' && (!env.CDP_API_KEY_ID || !env.CDP_API_KEY_SECRET)) {
-    throw new Error('CDP facilitator credentials are not configured for Base mainnet');
-  }
-  const normalizedUrl = new URL(request.url);
-  normalizedUrl.pathname = normalizedUrl.pathname.replace(/\/$/, '');
-  const path = normalizedUrl.pathname;
-  const cacheKey = JSON.stringify([
-    path,
-    facilitatorUrl,
-    network,
-    price,
-    env.X402_PAY_TO,
-    env.CDP_API_KEY_ID,
-  ]);
-  let paid = paidApps.get(cacheKey);
-  if (!paid) {
-    const facilitator =
-      network === 'eip155:8453'
-        ? createCdpFacilitatorClient({
-            apiKeyId: env.CDP_API_KEY_ID!,
-            apiKeySecret: env.CDP_API_KEY_SECRET!,
-            baseUrl: facilitatorUrl,
-          })
-        : new HTTPFacilitatorClient({ url: facilitatorUrl });
-    const server = new x402ResourceServer(facilitator).register(network, new ExactEvmScheme());
-    paid = new Hono();
-    paid.use(
-      '*',
-      paymentMiddleware(
-        {
-          [`GET ${path}`]: {
-            accepts: [
-              {
-                scheme: 'exact',
-                price,
-                network,
-                payTo: env.X402_PAY_TO,
-              },
-            ],
-            description: 'Markdown documentation for AI agents',
-            mimeType: 'text/markdown',
-          },
-        },
-        server,
-      ),
-    );
-    paid.get(path, (c) =>
-      c.body(markdown, 200, {
-        'Content-Type': 'text/markdown; charset=utf-8',
-      }),
-    );
-    paidApps.set(cacheKey, paid);
-    if (paidApps.size > MAX_PAID_APP_CACHE_SIZE) {
-      const oldestKey = paidApps.keys().next().value;
-      if (oldestKey) paidApps.delete(oldestKey);
+function prefersMarkdown(accept: string | null): boolean {
+  let selected = '';
+  let best = 0;
+  for (const item of (accept ?? '').toLowerCase().split(',')) {
+    const [type, ...parameters] = item.split(';').map((part) => part.trim());
+    if (type !== 'text/markdown' && type !== 'text/html') continue;
+    const weight = parameters.find((parameter) => /^q\s*=/.test(parameter));
+    const quality = weight ? Number(weight.slice(weight.indexOf('=') + 1).trim()) : 1;
+    if (quality > best && quality <= 1) {
+      best = quality;
+      selected = type;
     }
-  } else {
-    paidApps.delete(cacheKey);
-    paidApps.set(cacheKey, paid);
   }
-
-  return withPaidResponseHeaders(await paid.fetch(new Request(normalizedUrl, request)));
+  return selected === 'text/markdown';
 }
 
-export function createAgentRouter(dependencies: AgentRouterDependencies = {}) {
-  const originFetch = dependencies.originFetch ?? fetch;
-  const paidMarkdown = dependencies.paidMarkdown ?? servePaidMarkdown;
-  const fallback = (request: Request) => originFetch(requestForOrigin(request));
-  const app = new Hono<{ Bindings: AgentRouterBindings }>({
-    router: new JevRouter({
-      threshold: 0.7,
-      redactHeaders: [
-        'authorization',
-        'cookie',
-        'proxy-authorization',
-        'x-api-key',
-        'x-auth-token',
-        ...PAYMENT_HEADERS,
-      ],
-      ...(dependencies.choose
-        ? { choose: dependencies.choose }
-        : {
-            run: async (c, request) => {
-              const apiKey = c.env.TYPESAFE_API_KEY?.trim();
-              if (!apiKey) throw new Error('TYPESAFE_API_KEY is not configured');
-              return fetchJev({ apiKey })(sanitizeJevInput(request));
-            },
-          }),
-    }),
-  });
+function varyByAccept(headers: Headers): void {
+  const vary = (headers.get('Vary') ?? '')
+    .toLowerCase()
+    .split(',')
+    .map((name) => name.trim());
+  if (!vary.includes('accept') && !vary.includes('*')) headers.append('Vary', 'Accept');
+}
 
-  const respond = async (
-    request: Request,
-    env: AgentRouterBindings,
-    decision: 'suspicious' | 'agent' | 'human',
-  ): Promise<Response> => {
-    const mode = routingMode(env);
-    console.log(
-      JSON.stringify({ event: 'jev-route', decision, mode, path: new URL(request.url).pathname }),
-    );
-    if (mode !== 'enforce') return fallback(request);
-    if (decision === 'suspicious') return new Response('Forbidden', { status: 403 });
-    if (decision === 'human') return fallback(request);
+function htmlVariant(source: Response, alternate: string): Response {
+  const response = new Response(source.body, source);
+  varyByAccept(response.headers);
+  if (source.status === 200 && isHtml(source)) {
+    response.headers.append('Link', '<' + alternate + '>; rel="alternate"; type="text/markdown"');
+  }
+  return response;
+}
 
-    const response = await paidMarkdown(request, env);
-    return response.status >= 500 ? fallback(request) : response;
-  };
+function isHtml(response: Response): boolean {
+  return /^text\/html(?:\s*;|$)/i.test(response.headers.get('Content-Type') ?? '');
+}
 
-  app.on('jev', 'suspicious automated traffic', (c) => respond(c.req.raw, c.env, 'suspicious'));
-  app.on(
-    'jev',
-    'a request from an AI agent, including a request that explicitly prefers text/markdown',
-    (c) => respond(c.req.raw, c.env, 'agent'),
-  );
-  app.on('jev', 'a request from a human browser', (c) => respond(c.req.raw, c.env, 'human'));
-  app.notFound((c) => fallback(c.req.raw));
-
+export function createDocsRouter(routes: readonly string[]) {
+  const pages = new Set(routes);
   return {
-    async fetch(request: Request, env: AgentRouterBindings, ctx?: ExecutionContext) {
-      if (!isExperimentRequest(request) || routingMode(env) === 'off') return fallback(request);
-      try {
-        if (
-          routingMode(env) === 'enforce' &&
-          request.headers.get('accept')?.toLowerCase().includes('text/markdown')
-        ) {
-          const response = await paidMarkdown(request, env);
-          return response.status >= 500 ? fallback(request) : response;
-        }
-        if (
-          routingMode(env) === 'enforce' &&
-          request.headers.get('accept')?.toLowerCase().includes('text/html')
-        ) {
-          return fallback(request);
-        }
-        const response = await app.fetch(request, env, ctx);
-        return response.status >= 500 ? fallback(request) : response;
-      } catch (error) {
-        console.error('docs-agent-router failed open', error);
-        return fallback(request);
+    async fetch(request: Request, { DOCS }: DocsEnvironment): Promise<Response> {
+      const url = new URL(request.url);
+      const suffix = '/index.md';
+      const direct = url.pathname.endsWith(suffix);
+      const route =
+        (direct ? url.pathname.slice(0, -suffix.length) : url.pathname.replace(/\/$/, '')) || '/';
+      if (!pages.has(route)) return DOCS.fetch(request);
+      if (!['GET', 'HEAD'].includes(request.method)) {
+        return direct
+          ? new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+          : DOCS.fetch(request);
       }
+      const alternate = (route === '/' ? '' : route) + suffix;
+      if (!direct && !prefersMarkdown(request.headers.get('Accept'))) {
+        return htmlVariant(await DOCS.fetch(request), alternate);
+      }
+
+      // Fetch the complete source representation. Validators and byte ranges describe HTML.
+      const headers = new Headers(request.headers);
+      for (const name of [
+        'Range',
+        'If-Range',
+        'If-None-Match',
+        'If-Modified-Since',
+        'If-Match',
+        'If-Unmodified-Since',
+      ]) {
+        headers.delete(name);
+      }
+      headers.set('Accept', 'text/html');
+      if (direct) url.pathname = route;
+      const init = { method: request.method, headers, redirect: 'manual' as const };
+      const source = await DOCS.fetch(new Request(url, init));
+      if (source.status !== 200 || !isHtml(source)) return source;
+
+      url.pathname = alternate;
+      const asset = await DOCS.fetch(
+        new Request(url, { method: request.method, redirect: 'manual' }),
+      );
+      if (asset.status !== 200 || isHtml(asset)) {
+        await asset.body?.cancel();
+        if (!direct) return htmlVariant(source, alternate);
+        await source.body?.cancel();
+        return new Response(null, { status: 404 });
+      }
+
+      await source.body?.cancel();
+      const output = new Headers(source.headers);
+      for (const name of bodyHeaders) output.delete(name);
+      output.set('Content-Type', 'text/markdown; charset=utf-8');
+      varyByAccept(output);
+      if (request.method === 'GET' && !output.has('Content-Signal')) {
+        output.set('Content-Signal', 'ai-train=yes, search=yes, ai-input=yes');
+      }
+      const body = asset.body?.pipeThrough(new TransformStream()) ?? null;
+      return new Response(body, { headers: output });
     },
   };
 }
-
-export default createAgentRouter();

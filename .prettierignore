@@ -20,3 +20,5 @@ projects/docs/src/**/docs
 *.ico
 *.svg
 readme.md
+
+workers/generated
