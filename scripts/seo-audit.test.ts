@@ -138,7 +138,7 @@ test('auditHtmlPage rejects relative and non-HTTPS hreflang alternate hrefs', ()
   );
 });
 
-test('auditHtmlPage rejects unpublished hreflang keys such as es', () => {
+test('auditHtmlPage rejects unpublished hreflang keys such as it', () => {
   const origin = 'https://webview-native-ui.com';
   const html = `<!doctype html><html lang="en"><head>
 <title>Docs home</title>
@@ -147,25 +147,25 @@ test('auditHtmlPage rejects unpublished hreflang keys such as es', () => {
 <link rel="alternate" hreflang="en" href="${origin}/" />
 <link rel="alternate" hreflang="ja" href="${origin}/ja" />
 <link rel="alternate" hreflang="x-default" href="${origin}/" />
-<link rel="alternate" hreflang="es" href="${origin}/es" />
+<link rel="alternate" hreflang="it" href="${origin}/it" />
 </head><body></body></html>`;
   assert.match(
     auditHtmlPage(html, `${origin}/`, { bilingual: true }).join('\n'),
-    /unexpected hreflang="es" alternate link/,
+    /unexpected hreflang="it" alternate link/,
   );
 });
 
-test('auditHtmlHreflangReciprocity rejects matching unpublished es hreflang', () => {
+test('auditHtmlHreflangReciprocity rejects matching unpublished it hreflang', () => {
   const origin = 'https://webview-native-ui.com';
   const english = normalizePublicUrl(origin, `${origin}/support`);
   const japanese = normalizePublicUrl(origin, `${origin}/ja/support`);
-  const spanish = normalizePublicUrl(origin, `${origin}/es/support`);
-  const sitemapLocs = new Set([english, japanese, spanish]);
+  const italian = normalizePublicUrl(origin, `${origin}/it/support`);
+  const sitemapLocs = new Set([english, japanese, italian]);
   const shared = new Map<string, string>([
     ['en', english],
     ['ja', japanese],
     ['x-default', english],
-    ['es', spanish],
+    ['it', italian],
   ]);
 
   const errors = auditHtmlHreflangReciprocity(
@@ -175,7 +175,7 @@ test('auditHtmlHreflangReciprocity rejects matching unpublished es hreflang', ()
     ]),
     sitemapLocs,
   );
-  assert.match(errors.join('\n'), /unexpected hreflang="es" alternate link/);
+  assert.match(errors.join('\n'), /unexpected hreflang="it" alternate link/);
 });
 
 test('auditHreflangKeys requires all published languages and x-default', () => {

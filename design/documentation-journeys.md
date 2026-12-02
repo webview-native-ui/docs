@@ -45,7 +45,7 @@ choices, not compulsory chapters. Every task page must explain its starting stat
 and changes, when the code runs, the expected result and how to verify it. Reference links
 supplement the task rather than carrying its essential implementation.
 
-Keep existing routes and heading links working in all four languages. Changing a navigation
+Keep existing routes and heading links working in all published languages. Changing a navigation
 label must not require a URL migration. Package selection and the existing sliding navigation
 remain available independently of tutorial progress.
 
@@ -101,7 +101,7 @@ behavior from inferred native behavior; do not claim a native build or device te
 | Layout notification and reversal            | The setup listener applies initial placement, follows notifications and removes reserved spacing when the resolver returns no edge.                                                   |
 | Custom component                            | The Web counter, reader, native registration and existing startup form one executable path separately for iOS and Android, including the change from the combined startup guard.      |
 | Migration                                   | A reader can identify applicable changes and verify completion without installing features they do not use.                                                                           |
-| Navigation and localization                 | Home, sidebar, package entry, direct URLs and heading links agree; all four languages expose equivalent actions.                                                                      |
+| Navigation and localization                 | Home, sidebar, package entry, direct URLs and heading links agree; all published languages expose equivalent actions.                                                                 |
 | Desktop and mobile reading                  | Navigation and code stay usable without page-wide overflow.                                                                                                                           |
 
 Return failures and repeat after corrections. Approval means the documented acceptance criteria

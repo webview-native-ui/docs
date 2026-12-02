@@ -9,6 +9,8 @@ const labels = {
   ja: ['通知', '音量', 'バイブレーション'],
   fr: ['Notifications', 'Volume', 'Vibration'],
   de: ['Mitteilungen', 'Lautstärke', 'Vibration'],
+  es: ['Notificaciones', 'Volumen', 'Vibración'],
+  zh: ['通知', '音量', '振动'],
 };
 const lang = window.frameElement?.getAttribute('lang') ?? 'en';
 document.documentElement.lang = lang;

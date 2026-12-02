@@ -2535,11 +2535,1281 @@ export const PROJECTS_DE = [
   }
 ] as const;
 
+export const PROJECT_CATEGORIES_ES = [
+  {
+    "id": "frontend-tools",
+    "label": "Temas",
+    "description": "Temas de iOS y diseño Material, movimiento y diseño de layout para Ionic.",
+    "order": 10
+  },
+  {
+    "id": "plugins",
+    "label": "Plugins",
+    "description": "Elija la integración nativa de UI para su aplicación: Capacitor o Cordova.",
+    "order": 20
+  },
+  {
+    "id": "developer-tools",
+    "label": "Herramientas de desarrollo",
+    "description": "Plazamiento y ciclo de vida compartidos de UI para los plugins Capacitor y Cordova.",
+    "order": 40
+  }
+] as const;
+
+export const PROJECTS_ES = [
+  {
+    "id": "webview-native-ui-engine",
+    "slug": "webview-native-ui-engine",
+    "shortName": "WebView Native UI Engine",
+    "packageName": "@webview-native-ui/engine",
+    "repositoryUrl": "https://github.com/webview-native-ui/engine",
+    "category": "developer-tools",
+    "icon": "app",
+    "version": "1.0.11",
+    "description": "Posicionamiento de Native UI, seguimiento del desplazamiento y proyección web para los autores de plugins Capacitor y Cordova.",
+    "path": "/projects/webview-native-ui-engine",
+    "pages": [
+      {
+        "title": "Primeros pasos",
+        "navTitle": "Primeros pasos",
+        "slug": "readme",
+        "section": "Primeros pasos",
+        "path": "/projects/webview-native-ui-engine/docs/readme"
+      },
+      {
+        "title": "Vista general de la documentación",
+        "navTitle": "Vista general de la documentación",
+        "slug": "overview",
+        "section": "Primeros pasos",
+        "path": "/projects/webview-native-ui-engine/docs/overview"
+      },
+      {
+        "title": "Conceptos y límites",
+        "navTitle": "Conceptos y límites",
+        "slug": "concepts",
+        "section": "Primeros pasos",
+        "path": "/projects/webview-native-ui-engine/docs/concepts"
+      },
+      {
+        "title": "Controles compartidos para adaptadores nativos",
+        "navTitle": "Controles compartidos para adaptadores nativos",
+        "slug": "controls",
+        "section": "Uso",
+        "path": "/projects/webview-native-ui-engine/docs/controls"
+      },
+      {
+        "title": "Inicialización básica",
+        "navTitle": "Inicialización básica",
+        "slug": "getting-started/initialization",
+        "section": "Primeros pasos",
+        "path": "/projects/webview-native-ui-engine/docs/getting-started/initialization"
+      },
+      {
+        "title": "Integración del plugin de Capacitor",
+        "navTitle": "Integración del plugin de Capacitor",
+        "slug": "getting-started/capacitor",
+        "section": "Primeros pasos",
+        "path": "/projects/webview-native-ui-engine/docs/getting-started/capacitor"
+      },
+      {
+        "title": "Integración del plugin de Cordova",
+        "navTitle": "Integración del plugin de Cordova",
+        "slug": "getting-started/cordova",
+        "section": "Primeros pasos",
+        "path": "/projects/webview-native-ui-engine/docs/getting-started/cordova"
+      },
+      {
+        "title": "Configuración del registro",
+        "navTitle": "Configuración del registro",
+        "slug": "configuration",
+        "section": "Configuración",
+        "path": "/projects/webview-native-ui-engine/docs/configuration"
+      },
+      {
+        "title": "Notificaciones",
+        "navTitle": "Notificaciones",
+        "slug": "configuration/events",
+        "section": "Configuración",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/events"
+      },
+      {
+        "title": "Enlaces de valores",
+        "navTitle": "Enlaces de valores",
+        "slug": "configuration/values",
+        "section": "Configuración",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/values"
+      },
+      {
+        "title": "Momento de la captura",
+        "navTitle": "Momento de la captura",
+        "slug": "configuration/capture",
+        "section": "Configuración",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/capture"
+      },
+      {
+        "title": "Superposiciones de Ionic",
+        "navTitle": "Superposiciones de Ionic",
+        "slug": "configuration/ionic-overlays",
+        "section": "Configuración",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/ionic-overlays"
+      },
+      {
+        "title": "Pausar y reanudar superposiciones personalizadas",
+        "navTitle": "Pausar y reanudar superposiciones personalizadas",
+        "slug": "configuration/pause-resume",
+        "section": "Configuración",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/pause-resume"
+      },
+      {
+        "title": "Elige una API avanzada",
+        "navTitle": "Elige una API avanzada",
+        "slug": "advanced",
+        "section": "API avanzadas",
+        "path": "/projects/webview-native-ui-engine/docs/advanced"
+      },
+      {
+        "title": "Superficies de página y modales",
+        "navTitle": "Superficies de página y modales",
+        "slug": "advanced/renderer",
+        "section": "API avanzadas",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/renderer"
+      },
+      {
+        "title": "Proyección web y procesamiento por lotes",
+        "navTitle": "Proyección web y procesamiento por lotes",
+        "slug": "advanced/web-projection",
+        "section": "API avanzadas",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/web-projection"
+      },
+      {
+        "title": "Transferencia al control nativo",
+        "navTitle": "Transferencia al control nativo",
+        "slug": "advanced/native-handoff",
+        "section": "API avanzadas",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/native-handoff"
+      },
+      {
+        "title": "Posicionamiento diferido en Android",
+        "navTitle": "Posicionamiento diferido en Android",
+        "slug": "advanced/android-placement",
+        "section": "API avanzadas",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/android-placement"
+      },
+      {
+        "title": "Serialización de actualizaciones y recuperación",
+        "navTitle": "Serialización de actualizaciones y recuperación",
+        "slug": "advanced/update-queue",
+        "section": "API avanzadas",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/update-queue"
+      },
+      {
+        "title": "Contrato y ciclo de vida de la proyección",
+        "navTitle": "Contrato y ciclo de vida de la proyección",
+        "slug": "reference/projection",
+        "section": "Referencia",
+        "path": "/projects/webview-native-ui-engine/docs/reference/projection"
+      },
+      {
+        "title": "Compatibilidad con contenedores de proyección",
+        "navTitle": "Compatibilidad con contenedores de proyección",
+        "slug": "reference/containers",
+        "section": "Referencia",
+        "path": "/projects/webview-native-ui-engine/docs/reference/containers"
+      },
+      {
+        "title": "Intención de presentación observable",
+        "navTitle": "Intención de presentación observable",
+        "slug": "reference/state",
+        "section": "Referencia",
+        "path": "/projects/webview-native-ui-engine/docs/reference/state"
+      },
+      {
+        "title": "Captura y límites de plataforma",
+        "navTitle": "Captura y límites de plataforma",
+        "slug": "reference/platforms",
+        "section": "Referencia",
+        "path": "/projects/webview-native-ui-engine/docs/reference/platforms"
+      },
+      {
+        "title": "Desarrollo y lanzamientos",
+        "navTitle": "Desarrollo y lanzamientos",
+        "slug": "maintenance",
+        "section": "Desarrollo",
+        "path": "/projects/webview-native-ui-engine/docs/maintenance"
+      }
+    ]
+  },
+  {
+    "id": "ionic-theme-ios27",
+    "slug": "ionic-theme-ios27",
+    "shortName": "Ionic Theme iOS27",
+    "packageName": "@rdlabo/ionic-theme-ios27",
+    "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
+    "category": "frontend-tools",
+    "icon": "theme",
+    "version": "2.3.0-0",
+    "description": "Estilo, movimiento y diseño web para iOS 27 en Ionic.",
+    "path": "/projects/ionic-theme-ios27",
+    "pages": [
+      {
+        "title": "Ionic Theme iOS27",
+        "navTitle": "Primeros pasos",
+        "slug": "readme",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-ios27/docs/readme"
+      },
+      {
+        "title": "Configurar el tema de iOS 27",
+        "navTitle": "Instalación del tema",
+        "slug": "setup",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-ios27/docs/setup"
+      },
+      {
+        "title": "Configuración del tema",
+        "navTitle": "Configuración del tema",
+        "slug": "configuration",
+        "section": "Referencia",
+        "path": "/projects/ionic-theme-ios27/docs/configuration"
+      },
+      {
+        "title": "Configuración del tema de Cordova",
+        "navTitle": "Configuración de Cordova",
+        "slug": "cordova",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-ios27/docs/cordova"
+      },
+      {
+        "title": "Temas adaptativos",
+        "navTitle": "Temas adaptativos",
+        "slug": "adaptive-themes",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios27/docs/adaptive-themes"
+      },
+      {
+        "title": "Añadir Native UI",
+        "navTitle": "Añadir Native UI",
+        "slug": "add-native-ui",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-ios27/docs/add-native-ui"
+      },
+      {
+        "title": "Uso de ion-item-group",
+        "navTitle": "Uso de ion-item-group",
+        "slug": "using-ion-item-group",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios27/docs/using-ion-item-group"
+      },
+      {
+        "title": "Marcado y clases especiales",
+        "navTitle": "Marcado y clases especiales",
+        "slug": "special-markup",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios27/docs/special-markup"
+      },
+      {
+        "title": "Mantener listas coherentes con ESLint",
+        "navTitle": "Mantener listas coherentes con ESLint",
+        "slug": "eslint",
+        "section": "Desarrollo",
+        "path": "/projects/ionic-theme-ios27/docs/eslint"
+      },
+      {
+        "title": "Funciones",
+        "navTitle": "Funciones",
+        "slug": "features",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios27/docs/features"
+      },
+      {
+        "title": "Animación",
+        "navTitle": "Animación",
+        "slug": "animation",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios27/docs/animation"
+      },
+      {
+        "title": "Disposición de Vertical Bars",
+        "navTitle": "Disposición de Vertical Bars",
+        "slug": "vertical-bars-layout",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios27/docs/vertical-bars-layout"
+      },
+      {
+        "title": "Migración del tema",
+        "navTitle": "Migración del tema",
+        "slug": "migration",
+        "section": "Migración",
+        "path": "/projects/ionic-theme-ios27/docs/migration"
+      }
+    ]
+  },
+  {
+    "id": "capacitor-native-ui",
+    "slug": "capacitor-native-ui",
+    "shortName": "Capacitor Native UI",
+    "packageName": "@webview-native-ui/capacitor-plugin",
+    "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
+    "category": "plugins",
+    "icon": "app",
+    "version": "9.0.0-0",
+    "description": "Native UI, Android, Dynamic Color y contenido nativo personalizado para las aplicaciones WebView.",
+    "path": "/projects/capacitor-native-ui",
+    "pages": [
+      {
+        "title": "Primeros pasos",
+        "navTitle": "Primeros pasos",
+        "slug": "readme",
+        "section": "Primeros pasos",
+        "path": "/projects/capacitor-native-ui/docs/readme"
+      },
+      {
+        "title": "Configuración de Ionic",
+        "navTitle": "Configuración de Ionic",
+        "slug": "setup",
+        "section": "Primeros pasos",
+        "path": "/projects/capacitor-native-ui/docs/setup"
+      },
+      {
+        "title": "Inicio de la aplicación y disposición según el dispositivo",
+        "navTitle": "Inicio de la aplicación y disposición según el dispositivo",
+        "slug": "device-layout",
+        "section": "Uso",
+        "path": "/projects/capacitor-native-ui/docs/device-layout"
+      },
+      {
+        "title": "Native UI sin Ionic",
+        "navTitle": "Native UI sin Ionic",
+        "slug": "framework-independent",
+        "section": "Primeros pasos",
+        "path": "/projects/capacitor-native-ui/docs/framework-independent"
+      },
+      {
+        "title": "Vertical Bars con tu tema actual",
+        "navTitle": "Vertical Bars con tu tema actual",
+        "slug": "ionic-vertical-bars",
+        "section": "Primeros pasos",
+        "path": "/projects/capacitor-native-ui/docs/ionic-vertical-bars"
+      },
+      {
+        "title": "Native UI",
+        "navTitle": "Native UI",
+        "slug": "native-ui",
+        "section": "Referencia",
+        "path": "/projects/capacitor-native-ui/docs/native-ui"
+      },
+      {
+        "title": "Configuración",
+        "navTitle": "Configuración",
+        "slug": "configuration",
+        "section": "Referencia",
+        "path": "/projects/capacitor-native-ui/docs/configuration"
+      },
+      {
+        "title": "Apariencia clara y oscura",
+        "navTitle": "Apariencia clara y oscura",
+        "slug": "appearance",
+        "section": "Uso",
+        "path": "/projects/capacitor-native-ui/docs/appearance"
+      },
+      {
+        "title": "Android Dynamic Color",
+        "navTitle": "Colores dinámicos en Android",
+        "slug": "dynamic-colors",
+        "section": "Uso",
+        "path": "/projects/capacitor-native-ui/docs/dynamic-colors"
+      },
+      {
+        "title": "Vertical Bars",
+        "navTitle": "Vertical Bars",
+        "slug": "vertical-bars",
+        "section": "Uso",
+        "path": "/projects/capacitor-native-ui/docs/vertical-bars"
+      },
+      {
+        "title": "Extensiones de Native UI locales a la aplicación (experimental)",
+        "navTitle": "Extensiones de Native UI locales a la aplicación (experimental)",
+        "slug": "native-ui-extensions",
+        "section": "Uso",
+        "path": "/projects/capacitor-native-ui/docs/native-ui-extensions"
+      },
+      {
+        "title": "Referencia de extensiones de Native UI",
+        "navTitle": "Referencia de extensiones de Native UI",
+        "slug": "native-ui-extension-reference",
+        "section": "Referencia",
+        "path": "/projects/capacitor-native-ui/docs/native-ui-extension-reference"
+      },
+      {
+        "title": "Migración",
+        "navTitle": "Migración",
+        "slug": "migration",
+        "section": "Migración",
+        "path": "/projects/capacitor-native-ui/docs/migration"
+      }
+    ]
+  },
+  {
+    "id": "ionic-theme-ios26",
+    "slug": "ionic-theme-ios26",
+    "shortName": "Ionic Theme iOS26",
+    "packageName": "@rdlabo/ionic-theme-ios26",
+    "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
+    "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
+    "category": "frontend-tools",
+    "icon": "theme",
+    "version": "9.5.0",
+    "description": "Estilo de diseño para aplicaciones Ionic en iOS 26.",
+    "path": "/projects/ionic-theme-ios26",
+    "pages": [
+      {
+        "title": "Primeros pasos",
+        "navTitle": "Primeros pasos",
+        "slug": "readme",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-ios26/docs/readme"
+      },
+      {
+        "title": "Configurar el tema para iOS 26",
+        "navTitle": "Instalación del tema",
+        "slug": "setup",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-ios26/docs/setup"
+      },
+      {
+        "title": "Configuración del tema",
+        "navTitle": "Configuración del tema",
+        "slug": "configuration",
+        "section": "Referencia",
+        "path": "/projects/ionic-theme-ios26/docs/configuration"
+      },
+      {
+        "title": "Uso de ion-item-group",
+        "navTitle": "Uso de ion-item-group",
+        "slug": "using-ion-item-group",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios26/docs/using-ion-item-group"
+      },
+      {
+        "title": "Marcado y clases especiales",
+        "navTitle": "Marcado y clases especiales",
+        "slug": "special-markup",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios26/docs/special-markup"
+      },
+      {
+        "title": "Mantener listas coherentes con ESLint",
+        "navTitle": "Mantener listas coherentes con ESLint",
+        "slug": "eslint",
+        "section": "Desarrollo",
+        "path": "/projects/ionic-theme-ios26/docs/eslint"
+      },
+      {
+        "title": "Funciones",
+        "navTitle": "Funciones",
+        "slug": "features",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios26/docs/features"
+      },
+      {
+        "title": "Animación experimental",
+        "navTitle": "Animación experimental",
+        "slug": "experimental-animation",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios26/docs/experimental-animation"
+      },
+      {
+        "title": "Soporte para iOS 18",
+        "navTitle": "iOS 18",
+        "slug": "ios-18",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-ios26/docs/ios-18"
+      },
+      {
+        "title": "Migración",
+        "navTitle": "Migración",
+        "slug": "migration",
+        "section": "Migración",
+        "path": "/projects/ionic-theme-ios26/docs/migration"
+      },
+      {
+        "title": "Pruebas de capturas de pantalla de extremo a extremo",
+        "navTitle": "Pruebas de capturas de pantalla de extremo a extremo",
+        "slug": "e2e-testing",
+        "section": "Desarrollo",
+        "path": "/projects/ionic-theme-ios26/docs/e2e-testing"
+      },
+      {
+        "title": "API",
+        "navTitle": "API",
+        "slug": "api",
+        "section": "Referencia",
+        "path": "/projects/ionic-theme-ios26/docs/api"
+      }
+    ]
+  },
+  {
+    "id": "ionic-theme-md3",
+    "slug": "ionic-theme-md3",
+    "shortName": "Ionic Theme MD3",
+    "packageName": "@rdlabo/ionic-theme-md3",
+    "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
+    "category": "frontend-tools",
+    "icon": "theme",
+    "version": "9.3.0",
+    "description": "Estilo de Material Design 3 para aplicaciones Ionic.",
+    "path": "/projects/ionic-theme-md3",
+    "pages": [
+      {
+        "title": "Primeros pasos",
+        "navTitle": "Primeros pasos",
+        "slug": "readme",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-md3/docs/readme"
+      },
+      {
+        "title": "Configurar el tema MD3",
+        "navTitle": "Instalación del tema",
+        "slug": "setup",
+        "section": "Primeros pasos",
+        "path": "/projects/ionic-theme-md3/docs/setup"
+      },
+      {
+        "title": "Configuración del tema",
+        "navTitle": "Configuración del tema",
+        "slug": "configuration",
+        "section": "Referencia",
+        "path": "/projects/ionic-theme-md3/docs/configuration"
+      },
+      {
+        "title": "Apariencia de los ajustes de Android",
+        "navTitle": "Apariencia de los ajustes de Android",
+        "slug": "android-settings",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-md3/docs/android-settings"
+      },
+      {
+        "title": "Colores dinámicos en Android",
+        "navTitle": "Colores dinámicos en Android",
+        "slug": "dynamic-colors",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-md3/docs/dynamic-colors"
+      },
+      {
+        "title": "Sistema de colores",
+        "navTitle": "Sistema de colores",
+        "slug": "color-system",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-md3/docs/color-system"
+      },
+      {
+        "title": "Uso de ion-item-group",
+        "navTitle": "Uso de ion-item-group",
+        "slug": "using-ion-item-group",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-md3/docs/using-ion-item-group"
+      },
+      {
+        "title": "Marcado especial",
+        "navTitle": "Marcado especial",
+        "slug": "special-markup",
+        "section": "Uso",
+        "path": "/projects/ionic-theme-md3/docs/special-markup"
+      },
+      {
+        "title": "Mantener listas coherentes con ESLint",
+        "navTitle": "Mantener listas coherentes con ESLint",
+        "slug": "eslint",
+        "section": "Desarrollo",
+        "path": "/projects/ionic-theme-md3/docs/eslint"
+      },
+      {
+        "title": "Migración",
+        "navTitle": "Migración",
+        "slug": "migration",
+        "section": "Migración",
+        "path": "/projects/ionic-theme-md3/docs/migration"
+      },
+      {
+        "title": "Pruebas de capturas de pantalla de extremo a extremo",
+        "navTitle": "Pruebas de capturas de pantalla de extremo a extremo",
+        "slug": "e2e-testing",
+        "section": "Desarrollo",
+        "path": "/projects/ionic-theme-md3/docs/e2e-testing"
+      },
+      {
+        "title": "API",
+        "navTitle": "API",
+        "slug": "api",
+        "section": "Referencia",
+        "path": "/projects/ionic-theme-md3/docs/api"
+      }
+    ]
+  },
+  {
+    "id": "cordova-native-ui",
+    "slug": "cordova-native-ui",
+    "shortName": "Cordova Native UI",
+    "packageName": "@webview-native-ui/cordova-plugin",
+    "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
+    "category": "plugins",
+    "icon": "app",
+    "version": "0.1.7",
+    "description": "Native UI para Cordova, con integración de tema estándar HTML y opcional Ionic.",
+    "path": "/projects/cordova-native-ui",
+    "pages": [
+      {
+        "title": "Empezar a usar Cordova",
+        "navTitle": "Primeros pasos",
+        "slug": "readme",
+        "section": "Primeros pasos",
+        "path": "/projects/cordova-native-ui/docs/readme"
+      }
+    ]
+  }
+] as const;
+
+export const PROJECT_CATEGORIES_ZH = [
+  {
+    "id": "frontend-tools",
+    "label": "主题",
+    "description": "iOS和Material Design主题、动画以及Ionic的布局。",
+    "order": 10
+  },
+  {
+    "id": "plugins",
+    "label": "插件",
+    "description": "为您的应用程序选择原生UI集成：Capacitor还是Cordova。",
+    "order": 20
+  },
+  {
+    "id": "developer-tools",
+    "label": "开发工具",
+    "description": "Capacitor和Cordova插件的共享原生UI布局及生命周期。",
+    "order": 40
+  }
+] as const;
+
+export const PROJECTS_ZH = [
+  {
+    "id": "webview-native-ui-engine",
+    "slug": "webview-native-ui-engine",
+    "shortName": "WebView Native UI Engine",
+    "packageName": "@webview-native-ui/engine",
+    "repositoryUrl": "https://github.com/webview-native-ui/engine",
+    "category": "developer-tools",
+    "icon": "app",
+    "version": "1.0.11",
+    "description": "Native UI 用于以下目的的 Capacitor 和 Cordova 插件作者 。",
+    "path": "/projects/webview-native-ui-engine",
+    "pages": [
+      {
+        "title": "快速入门",
+        "navTitle": "快速入门",
+        "slug": "readme",
+        "section": "快速入门",
+        "path": "/projects/webview-native-ui-engine/docs/readme"
+      },
+      {
+        "title": "文档概览",
+        "navTitle": "文档概览",
+        "slug": "overview",
+        "section": "快速入门",
+        "path": "/projects/webview-native-ui-engine/docs/overview"
+      },
+      {
+        "title": "概念与限制",
+        "navTitle": "概念与限制",
+        "slug": "concepts",
+        "section": "快速入门",
+        "path": "/projects/webview-native-ui-engine/docs/concepts"
+      },
+      {
+        "title": "原生适配器共用的控件",
+        "navTitle": "原生适配器共用的控件",
+        "slug": "controls",
+        "section": "用法",
+        "path": "/projects/webview-native-ui-engine/docs/controls"
+      },
+      {
+        "title": "基本初始化",
+        "navTitle": "基本初始化",
+        "slug": "getting-started/initialization",
+        "section": "快速入门",
+        "path": "/projects/webview-native-ui-engine/docs/getting-started/initialization"
+      },
+      {
+        "title": "集成 Capacitor 插件",
+        "navTitle": "集成 Capacitor 插件",
+        "slug": "getting-started/capacitor",
+        "section": "快速入门",
+        "path": "/projects/webview-native-ui-engine/docs/getting-started/capacitor"
+      },
+      {
+        "title": "集成 Cordova 插件",
+        "navTitle": "集成 Cordova 插件",
+        "slug": "getting-started/cordova",
+        "section": "快速入门",
+        "path": "/projects/webview-native-ui-engine/docs/getting-started/cordova"
+      },
+      {
+        "title": "注册设置",
+        "navTitle": "注册设置",
+        "slug": "configuration",
+        "section": "配置",
+        "path": "/projects/webview-native-ui-engine/docs/configuration"
+      },
+      {
+        "title": "通知",
+        "navTitle": "通知",
+        "slug": "configuration/events",
+        "section": "配置",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/events"
+      },
+      {
+        "title": "值绑定",
+        "navTitle": "值绑定",
+        "slug": "configuration/values",
+        "section": "配置",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/values"
+      },
+      {
+        "title": "捕获时机",
+        "navTitle": "捕获时机",
+        "slug": "configuration/capture",
+        "section": "配置",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/capture"
+      },
+      {
+        "title": "Ionic 浮层",
+        "navTitle": "Ionic 浮层",
+        "slug": "configuration/ionic-overlays",
+        "section": "配置",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/ionic-overlays"
+      },
+      {
+        "title": "暂停和恢复自定义浮层",
+        "navTitle": "暂停和恢复自定义浮层",
+        "slug": "configuration/pause-resume",
+        "section": "配置",
+        "path": "/projects/webview-native-ui-engine/docs/configuration/pause-resume"
+      },
+      {
+        "title": "选择高级 API",
+        "navTitle": "选择高级 API",
+        "slug": "advanced",
+        "section": "高级 API",
+        "path": "/projects/webview-native-ui-engine/docs/advanced"
+      },
+      {
+        "title": "页面和模态视图",
+        "navTitle": "页面和模态视图",
+        "slug": "advanced/renderer",
+        "section": "高级 API",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/renderer"
+      },
+      {
+        "title": "Web 投影与批处理",
+        "navTitle": "Web 投影与批处理",
+        "slug": "advanced/web-projection",
+        "section": "高级 API",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/web-projection"
+      },
+      {
+        "title": "交由原生控件处理",
+        "navTitle": "交由原生控件处理",
+        "slug": "advanced/native-handoff",
+        "section": "高级 API",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/native-handoff"
+      },
+      {
+        "title": "Android 延迟定位",
+        "navTitle": "Android 延迟定位",
+        "slug": "advanced/android-placement",
+        "section": "高级 API",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/android-placement"
+      },
+      {
+        "title": "更新串行化与恢复",
+        "navTitle": "更新串行化与恢复",
+        "slug": "advanced/update-queue",
+        "section": "高级 API",
+        "path": "/projects/webview-native-ui-engine/docs/advanced/update-queue"
+      },
+      {
+        "title": "投影约定与生命周期",
+        "navTitle": "投影约定与生命周期",
+        "slug": "reference/projection",
+        "section": "参考",
+        "path": "/projects/webview-native-ui-engine/docs/reference/projection"
+      },
+      {
+        "title": "投影容器支持",
+        "navTitle": "投影容器支持",
+        "slug": "reference/containers",
+        "section": "参考",
+        "path": "/projects/webview-native-ui-engine/docs/reference/containers"
+      },
+      {
+        "title": "可观察的呈现意图",
+        "navTitle": "可观察的呈现意图",
+        "slug": "reference/state",
+        "section": "参考",
+        "path": "/projects/webview-native-ui-engine/docs/reference/state"
+      },
+      {
+        "title": "捕获与平台限制",
+        "navTitle": "捕获与平台限制",
+        "slug": "reference/platforms",
+        "section": "参考",
+        "path": "/projects/webview-native-ui-engine/docs/reference/platforms"
+      },
+      {
+        "title": "开发与发布",
+        "navTitle": "开发与发布",
+        "slug": "maintenance",
+        "section": "开发",
+        "path": "/projects/webview-native-ui-engine/docs/maintenance"
+      }
+    ]
+  },
+  {
+    "id": "ionic-theme-ios27",
+    "slug": "ionic-theme-ios27",
+    "shortName": "Ionic Theme iOS27",
+    "packageName": "@rdlabo/ionic-theme-ios27",
+    "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
+    "category": "frontend-tools",
+    "icon": "theme",
+    "version": "2.3.0-0",
+    "description": "适用于Ionic的iOS 27风格设计、动画效果以及网页布局。",
+    "path": "/projects/ionic-theme-ios27",
+    "pages": [
+      {
+        "title": "Ionic主题iOS27",
+        "navTitle": "快速入门",
+        "slug": "readme",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-ios27/docs/readme"
+      },
+      {
+        "title": "设置 iOS 27主题",
+        "navTitle": "安装主题",
+        "slug": "setup",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-ios27/docs/setup"
+      },
+      {
+        "title": "主题配置",
+        "navTitle": "主题配置",
+        "slug": "configuration",
+        "section": "参考",
+        "path": "/projects/ionic-theme-ios27/docs/configuration"
+      },
+      {
+        "title": "Cordova主题设置",
+        "navTitle": "Cordova 配置",
+        "slug": "cordova",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-ios27/docs/cordova"
+      },
+      {
+        "title": "自适应主题",
+        "navTitle": "自适应主题",
+        "slug": "adaptive-themes",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios27/docs/adaptive-themes"
+      },
+      {
+        "title": "添加 Native UI",
+        "navTitle": "添加 Native UI",
+        "slug": "add-native-ui",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-ios27/docs/add-native-ui"
+      },
+      {
+        "title": "使用 ion-item-group",
+        "navTitle": "使用 ion-item-group",
+        "slug": "using-ion-item-group",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios27/docs/using-ion-item-group"
+      },
+      {
+        "title": "特殊标记与类名",
+        "navTitle": "特殊标记与类名",
+        "slug": "special-markup",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios27/docs/special-markup"
+      },
+      {
+        "title": "使用 ESLint 保持列表结构一致",
+        "navTitle": "使用 ESLint 保持列表结构一致",
+        "slug": "eslint",
+        "section": "开发",
+        "path": "/projects/ionic-theme-ios27/docs/eslint"
+      },
+      {
+        "title": "功能",
+        "navTitle": "功能",
+        "slug": "features",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios27/docs/features"
+      },
+      {
+        "title": "动画",
+        "navTitle": "动画",
+        "slug": "animation",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios27/docs/animation"
+      },
+      {
+        "title": "Vertical Bars 布局",
+        "navTitle": "Vertical Bars 布局",
+        "slug": "vertical-bars-layout",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios27/docs/vertical-bars-layout"
+      },
+      {
+        "title": "主题迁移",
+        "navTitle": "主题迁移",
+        "slug": "migration",
+        "section": "迁移",
+        "path": "/projects/ionic-theme-ios27/docs/migration"
+      }
+    ]
+  },
+  {
+    "id": "capacitor-native-ui",
+    "slug": "capacitor-native-ui",
+    "shortName": "Capacitor Native UI",
+    "packageName": "@webview-native-ui/capacitor-plugin",
+    "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
+    "category": "plugins",
+    "icon": "app",
+    "version": "9.0.0-0",
+    "description": "Native UI、Android、Dynamic Color以及适用于WebView应用程序的自定义原生内容。",
+    "path": "/projects/capacitor-native-ui",
+    "pages": [
+      {
+        "title": "快速入门",
+        "navTitle": "快速入门",
+        "slug": "readme",
+        "section": "快速入门",
+        "path": "/projects/capacitor-native-ui/docs/readme"
+      },
+      {
+        "title": "Ionic 配置",
+        "navTitle": "Ionic 配置",
+        "slug": "setup",
+        "section": "快速入门",
+        "path": "/projects/capacitor-native-ui/docs/setup"
+      },
+      {
+        "title": "应用启动与设备布局",
+        "navTitle": "应用启动与设备布局",
+        "slug": "device-layout",
+        "section": "用法",
+        "path": "/projects/capacitor-native-ui/docs/device-layout"
+      },
+      {
+        "title": "不使用 Ionic 的 Native UI",
+        "navTitle": "不使用 Ionic 的 Native UI",
+        "slug": "framework-independent",
+        "section": "快速入门",
+        "path": "/projects/capacitor-native-ui/docs/framework-independent"
+      },
+      {
+        "title": "在现有主题中使用 Vertical Bars",
+        "navTitle": "在现有主题中使用 Vertical Bars",
+        "slug": "ionic-vertical-bars",
+        "section": "快速入门",
+        "path": "/projects/capacitor-native-ui/docs/ionic-vertical-bars"
+      },
+      {
+        "title": "Native UI",
+        "navTitle": "Native UI",
+        "slug": "native-ui",
+        "section": "参考",
+        "path": "/projects/capacitor-native-ui/docs/native-ui"
+      },
+      {
+        "title": "配置",
+        "navTitle": "配置",
+        "slug": "configuration",
+        "section": "参考",
+        "path": "/projects/capacitor-native-ui/docs/configuration"
+      },
+      {
+        "title": "浅色与深色外观",
+        "navTitle": "浅色与深色外观",
+        "slug": "appearance",
+        "section": "用法",
+        "path": "/projects/capacitor-native-ui/docs/appearance"
+      },
+      {
+        "title": "Android Dynamic Color",
+        "navTitle": "Android 动态配色",
+        "slug": "dynamic-colors",
+        "section": "用法",
+        "path": "/projects/capacitor-native-ui/docs/dynamic-colors"
+      },
+      {
+        "title": "Vertical Bars",
+        "navTitle": "Vertical Bars",
+        "slug": "vertical-bars",
+        "section": "用法",
+        "path": "/projects/capacitor-native-ui/docs/vertical-bars"
+      },
+      {
+        "title": "应用内 Native UI 扩展（实验性）",
+        "navTitle": "应用内 Native UI 扩展（实验性）",
+        "slug": "native-ui-extensions",
+        "section": "用法",
+        "path": "/projects/capacitor-native-ui/docs/native-ui-extensions"
+      },
+      {
+        "title": "Native UI 扩展参考",
+        "navTitle": "Native UI 扩展参考",
+        "slug": "native-ui-extension-reference",
+        "section": "参考",
+        "path": "/projects/capacitor-native-ui/docs/native-ui-extension-reference"
+      },
+      {
+        "title": "迁移",
+        "navTitle": "迁移",
+        "slug": "migration",
+        "section": "迁移",
+        "path": "/projects/capacitor-native-ui/docs/migration"
+      }
+    ]
+  },
+  {
+    "id": "ionic-theme-ios26",
+    "slug": "ionic-theme-ios26",
+    "shortName": "Ionic Theme iOS26",
+    "packageName": "@rdlabo/ionic-theme-ios26",
+    "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
+    "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
+    "category": "frontend-tools",
+    "icon": "theme",
+    "version": "9.5.0",
+    "description": "Ionic应用程序的iOS 26设计风格。",
+    "path": "/projects/ionic-theme-ios26",
+    "pages": [
+      {
+        "title": "快速入门",
+        "navTitle": "快速入门",
+        "slug": "readme",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-ios26/docs/readme"
+      },
+      {
+        "title": "设置 iOS 26主题",
+        "navTitle": "安装主题",
+        "slug": "setup",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-ios26/docs/setup"
+      },
+      {
+        "title": "主题配置",
+        "navTitle": "主题配置",
+        "slug": "configuration",
+        "section": "参考",
+        "path": "/projects/ionic-theme-ios26/docs/configuration"
+      },
+      {
+        "title": "使用 ion-item-group",
+        "navTitle": "使用 ion-item-group",
+        "slug": "using-ion-item-group",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios26/docs/using-ion-item-group"
+      },
+      {
+        "title": "特殊标记与类名",
+        "navTitle": "特殊标记与类名",
+        "slug": "special-markup",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios26/docs/special-markup"
+      },
+      {
+        "title": "使用 ESLint 保持列表结构一致",
+        "navTitle": "使用 ESLint 保持列表结构一致",
+        "slug": "eslint",
+        "section": "开发",
+        "path": "/projects/ionic-theme-ios26/docs/eslint"
+      },
+      {
+        "title": "功能",
+        "navTitle": "功能",
+        "slug": "features",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios26/docs/features"
+      },
+      {
+        "title": "实验性动画",
+        "navTitle": "实验性动画",
+        "slug": "experimental-animation",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios26/docs/experimental-animation"
+      },
+      {
+        "title": "支持 iOS 18",
+        "navTitle": "iOS 18",
+        "slug": "ios-18",
+        "section": "用法",
+        "path": "/projects/ionic-theme-ios26/docs/ios-18"
+      },
+      {
+        "title": "迁移",
+        "navTitle": "迁移",
+        "slug": "migration",
+        "section": "迁移",
+        "path": "/projects/ionic-theme-ios26/docs/migration"
+      },
+      {
+        "title": "端到端截图测试",
+        "navTitle": "端到端截图测试",
+        "slug": "e2e-testing",
+        "section": "开发",
+        "path": "/projects/ionic-theme-ios26/docs/e2e-testing"
+      },
+      {
+        "title": "API",
+        "navTitle": "API",
+        "slug": "api",
+        "section": "参考",
+        "path": "/projects/ionic-theme-ios26/docs/api"
+      }
+    ]
+  },
+  {
+    "id": "ionic-theme-md3",
+    "slug": "ionic-theme-md3",
+    "shortName": "Ionic Theme MD3",
+    "packageName": "@rdlabo/ionic-theme-md3",
+    "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
+    "category": "frontend-tools",
+    "icon": "theme",
+    "version": "9.3.0",
+    "description": "适用于Ionic应用程序的Material Design 3风格设计。",
+    "path": "/projects/ionic-theme-md3",
+    "pages": [
+      {
+        "title": "快速入门",
+        "navTitle": "快速入门",
+        "slug": "readme",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-md3/docs/readme"
+      },
+      {
+        "title": "设置 MD3 主题",
+        "navTitle": "安装主题",
+        "slug": "setup",
+        "section": "快速入门",
+        "path": "/projects/ionic-theme-md3/docs/setup"
+      },
+      {
+        "title": "主题配置",
+        "navTitle": "主题配置",
+        "slug": "configuration",
+        "section": "参考",
+        "path": "/projects/ionic-theme-md3/docs/configuration"
+      },
+      {
+        "title": "Android 设置界面外观",
+        "navTitle": "Android 设置界面外观",
+        "slug": "android-settings",
+        "section": "用法",
+        "path": "/projects/ionic-theme-md3/docs/android-settings"
+      },
+      {
+        "title": "Android 动态配色",
+        "navTitle": "Android 动态配色",
+        "slug": "dynamic-colors",
+        "section": "用法",
+        "path": "/projects/ionic-theme-md3/docs/dynamic-colors"
+      },
+      {
+        "title": "色彩系统",
+        "navTitle": "色彩系统",
+        "slug": "color-system",
+        "section": "用法",
+        "path": "/projects/ionic-theme-md3/docs/color-system"
+      },
+      {
+        "title": "使用 ion-item-group",
+        "navTitle": "使用 ion-item-group",
+        "slug": "using-ion-item-group",
+        "section": "用法",
+        "path": "/projects/ionic-theme-md3/docs/using-ion-item-group"
+      },
+      {
+        "title": "特殊标记",
+        "navTitle": "特殊标记",
+        "slug": "special-markup",
+        "section": "用法",
+        "path": "/projects/ionic-theme-md3/docs/special-markup"
+      },
+      {
+        "title": "使用 ESLint 保持列表结构一致",
+        "navTitle": "使用 ESLint 保持列表结构一致",
+        "slug": "eslint",
+        "section": "开发",
+        "path": "/projects/ionic-theme-md3/docs/eslint"
+      },
+      {
+        "title": "迁移",
+        "navTitle": "迁移",
+        "slug": "migration",
+        "section": "迁移",
+        "path": "/projects/ionic-theme-md3/docs/migration"
+      },
+      {
+        "title": "端到端截图测试",
+        "navTitle": "端到端截图测试",
+        "slug": "e2e-testing",
+        "section": "开发",
+        "path": "/projects/ionic-theme-md3/docs/e2e-testing"
+      },
+      {
+        "title": "API",
+        "navTitle": "API",
+        "slug": "api",
+        "section": "参考",
+        "path": "/projects/ionic-theme-md3/docs/api"
+      }
+    ]
+  },
+  {
+    "id": "cordova-native-ui",
+    "slug": "cordova-native-ui",
+    "shortName": "Cordova Native UI",
+    "packageName": "@webview-native-ui/cordova-plugin",
+    "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
+    "category": "plugins",
+    "icon": "app",
+    "version": "0.1.7",
+    "description": "适用于 Cordova 的 Native UI 功能，同时支持标准 HTML 和可选的 Ionic 主题集成。",
+    "path": "/projects/cordova-native-ui",
+    "pages": [
+      {
+        "title": "开始使用 Cordova",
+        "navTitle": "快速入门",
+        "slug": "readme",
+        "section": "快速入门",
+        "path": "/projects/cordova-native-ui/docs/readme"
+      }
+    ]
+  }
+] as const;
+
 export const PROJECT_CATEGORIES_BY_LOCALE = {
   en: PROJECT_CATEGORIES_EN,
   ja: PROJECT_CATEGORIES_JA,
   fr: PROJECT_CATEGORIES_FR,
   de: PROJECT_CATEGORIES_DE,
+  es: PROJECT_CATEGORIES_ES,
+  zh: PROJECT_CATEGORIES_ZH,
 } as const;
 
 export const PROJECTS_BY_LOCALE = {
@@ -2547,4 +3817,6 @@ export const PROJECTS_BY_LOCALE = {
   ja: PROJECTS_JA,
   fr: PROJECTS_FR,
   de: PROJECTS_DE,
+  es: PROJECTS_ES,
+  zh: PROJECTS_ZH,
 } as const;

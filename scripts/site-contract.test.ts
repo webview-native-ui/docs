@@ -1,3 +1,4 @@
+import { PUBLISHED_DOCS_LOCALES } from '../shared/docs-locales';
 import { applyTutorial, completedSetup, tutorialBaselines } from './tutorial-states';
 import { GUIDE_CHAPTERS } from '../shared/guide-navigation';
 import assert from 'node:assert/strict';
@@ -448,7 +449,7 @@ test('Engine guides keep shared source images and localized navigation in every 
   );
   const version = installedVersion(definition.packageName);
   const sourceRef = definition.englishDocsRef ?? `v${version}`;
-  for (const locale of ['en', 'ja', 'fr', 'de']) {
+  for (const { code: locale } of PUBLISHED_DOCS_LOCALES) {
     const { PROJECT: project } = await import(
       `../projects/docs/src/app/generated/projects/webview-native-ui-engine.${locale}.generated.ts`
     );
@@ -517,7 +518,7 @@ test('old Engine guide URLs permanently redirect to the reorganized guides in ev
 test('all published internal document links resolve within this standalone site', async () => {
   const paths = new Set<string>();
   const documents: { name: string; html: string }[] = [];
-  for (const locale of ['en', 'ja', 'fr', 'de']) {
+  for (const { code: locale } of PUBLISHED_DOCS_LOCALES) {
     const prefix = locale === 'en' ? '' : `/${locale}`;
     paths.add(prefix);
     paths.add(`${prefix}/support`);
@@ -529,10 +530,11 @@ test('all published internal document links resolve within this standalone site'
       name: `standard-setup/${locale}`,
       html: STANDARD_SETUP[locale as keyof typeof STANDARD_SETUP].html,
     });
-    const { GUIDE_CONTENT } =
+    const { guideLoaders } =
       await import('../projects/docs/src/app/generated/guide-content.generated');
+    const guides = await guideLoaders[locale]();
     for (const chapter of GUIDE_CHAPTERS) {
-      const guide = GUIDE_CONTENT[chapter.id][locale];
+      const guide = guides[chapter.id];
       documents.push({
         name: `guides/${chapter.id}/${locale}`,
         html:
@@ -575,7 +577,7 @@ test('standard setup uses public CSS presets and one shared iOS initializer', as
   const { runInNewContext } = await import('node:vm');
   const ios = { mode: 'ios', navAnimation: () => 'native-synchronized-animation' };
   const md = { mode: 'md', navAnimation: () => 'md-animation' };
-  for (const locale of ['en', 'ja', 'fr', 'de']) {
+  for (const { code: locale } of PUBLISHED_DOCS_LOCALES) {
     const source = await readFile(`projects/docs/src/guides/${locale}/standard-setup.md`, 'utf8');
     assert.doesNotMatch(
       source,

@@ -13,10 +13,12 @@ import { auditHtmlHreflangReciprocity, expectedJsonLdTypes } from './seo-audit';
 import { resolveGeneratedHeadingId } from './markdown-headings';
 import { prepareDocsStaticAssets } from './static-prepare';
 
-test('code synchronization resolves French and German accent headings', async () => {
+test('code synchronization resolves localized heading IDs', async () => {
   for (const [heading, id] of [
     ['Écouter le résultat', 'écouter-le-résultat'],
     ['Über Änderungen', 'über-änderungen'],
+    ['Más información', 'más-información'],
+    ['配置应用', '配置应用'],
   ]) {
     const document = new JSDOM(await markdownToHtml(`## ${heading}`)).window.document;
     const generatedId = document.querySelector('h2')!.id;
@@ -39,7 +41,7 @@ test('static output excludes unpublished locale assets while preserving publishe
       await writeFile(join(source, '404.html'), `404 ${prefix || 'en'}`);
       await writeFile(join(target, '404.html'), 'copied asset');
       await writeFile(join(target, 'index.html'), `page ${prefix || 'en'}`);
-      for (const nested of ['ja', 'fr', 'de']) {
+      for (const nested of DOCS_LOCALES.map(({ subPath }) => subPath).filter(Boolean)) {
         await mkdir(join(target, nested), { recursive: true });
         await writeFile(join(target, nested, '404.html'), 'unreviewed asset');
       }
@@ -61,7 +63,7 @@ test('static output excludes unpublished locale assets while preserving publishe
         await readFile(join(output, prefix, 'index.html'), 'utf8'),
         `page ${prefix || 'en'}`,
       );
-      for (const unpublished of ['fr', 'de']) {
+      for (const unpublished of ['fr', 'de', 'es', 'zh']) {
         await assert.rejects(access(join(output, prefix, unpublished)), { code: 'ENOENT' });
       }
     }
@@ -74,9 +76,9 @@ test('static output excludes unpublished locale assets while preserving publishe
 test('registered translations require reviewed metadata', () => {
   assert.deepEqual(
     DOCS_LOCALES.filter(({ requiresSourceReview }) => requiresSourceReview).map(({ code }) => code),
-    ['fr', 'de'],
+    ['fr', 'de', 'es', 'zh'],
   );
-  for (const locale of ['fr', 'de'] as const) {
+  for (const locale of ['fr', 'de', 'es', 'zh'] as const) {
     assert.throws(
       () => localize({ en: 'Unreviewed fixture metadata', ja: '未レビュー' }, locale),
       new RegExp(`Missing ${locale} translation`),
@@ -96,6 +98,8 @@ test('locale paths support all registered languages without duplicate prefixes',
   assert.equal(resolveDocsLocale('fr-FR'), 'fr');
   assert.equal(resolveDocsLocale('de_DE'), 'de');
   assert.equal(resolveDocsLocale('en-US'), 'en');
+  assert.equal(resolveDocsLocale('es-MX'), 'es');
+  assert.equal(resolveDocsLocale('zh-Hans'), 'zh');
 });
 
 test('publication requires matching Angular builds and locale paths', () => {

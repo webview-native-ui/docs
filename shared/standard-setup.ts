@@ -4,4 +4,6 @@ export const STANDARD_SETUP_LABELS = {
   ja: 'アプリに導入する',
   fr: 'Configurer l’application',
   de: 'App einrichten',
+  es: 'Configura tu aplicación',
+  zh: '配置应用',
 } as const;

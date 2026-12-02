@@ -5,6 +5,8 @@ const notes: Record<DocsLocale, string> = {
   ja: '**注記**　依存パッケージの Capacitor 9 対応が完了次第、その対応版を取り込み、npm の `latest` タグでリリースします。',
   fr: '**Note :** Dès que les dépendances prendront en charge Capacitor 9, nous intégrerons leurs versions compatibles et publierons la version pour Capacitor 9 sur npm avec le tag `latest`.',
   de: '**Hinweis:** Sobald die Abhängigkeiten Capacitor 9 unterstützen, übernehmen wir die kompatiblen Versionen und veröffentlichen die Ausgabe für Capacitor 9 auf npm mit dem Tag `latest`.',
+  es: '**Nota:** Cuando las dependencias sean compatibles con Capacitor 9, incorporaremos esas versiones y publicaremos la actualización en npm con la etiqueta `latest`.',
+  zh: '**说明**　待依赖包支持 Capacitor 9 后，我们会集成兼容版本，并在 npm 上以 `latest` 标签发布。',
 };
 
 export function addCapacitorReleaseNote(markdown: string, locale: DocsLocale): string {

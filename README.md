@@ -1,10 +1,10 @@
 # WebView Native UI documentation
 
-Four-language documentation for Engine, Capacitor Native UI, Cordova Native UI, Ionic Theme iOS27, iOS26, and MD3.
+Multilingual documentation for Engine, Capacitor Native UI, Cordova Native UI, Ionic Theme iOS27, iOS26, and MD3.
 Production origin: https://webview-native-ui.com.
 
 Requires Node.js 24 and npm 11. Run `npm ci`, then `npm start` (English), `npm run start:ja`,
-`npm run start:fr`, or `npm run start:de`.
+`npm run start:fr`, `npm run start:de`, `npm run start:es`, or `npm run start:zh`.
 
 ```sh
 npm run docs:generate
@@ -21,7 +21,7 @@ and contract tests were extracted from [rdlabo-dev/website](https://github.com/r
 The MIT license and original attribution are retained. See [MIGRATION.md](MIGRATION.md).
 
 Project metadata and immutable package source refs live in `scripts/project-manifest.ts`.
-Japanese, French, and German translations remain in `projects/docs/src/<project>/docs/<locale>`;
+Japanese, French, German, Spanish, and Simplified Chinese translations remain in `projects/docs/src/<project>/docs/<locale>`;
 portal-owned English and shared samples live alongside those directories. Package-owned English
 continues to be fetched from its pinned upstream source. Generation reads tracked portal-owned
 sources locally so a fresh checkout can build without already-published files in this repository.

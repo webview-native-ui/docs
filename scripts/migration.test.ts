@@ -1,3 +1,4 @@
+import { PUBLISHED_DOCS_LOCALES } from '../shared/docs-locales';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -10,7 +11,7 @@ test('publishes documentation at the canonical origin', () => {
 
 test('all migrated languages point portal edit links at the new repository', async () => {
   for (const project of projectDefinitions) {
-    for (const locale of ['en', 'ja', 'fr', 'de']) {
+    for (const { code: locale } of PUBLISHED_DOCS_LOCALES) {
       const { PROJECT } = await import(
         `../projects/docs/src/app/generated/projects/${project.id}.${locale}.generated.ts`
       );

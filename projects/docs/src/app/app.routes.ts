@@ -1,3 +1,4 @@
+import { guideResolver } from './docs/guide.resolver';
 import { GUIDE_CHAPTERS } from '../../../../shared/guide-navigation';
 import { inject, LOCALE_ID } from '@angular/core';
 import { Router, Routes } from '@angular/router';
@@ -64,6 +65,7 @@ export const routes: Routes = [
   ...GUIDE_CHAPTERS.map((chapter) => ({
     path: `guides/${chapter.id}`,
     data: { chapter: chapter.id },
+    resolve: { guide: guideResolver },
     loadComponent: () => import('./docs/guide-page').then((module) => module.GuidePageComponent),
   })),
   { path: 'components', loadComponent: componentPage },

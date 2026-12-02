@@ -439,14 +439,13 @@ test('builds bounded search indexes for every published language with the compon
     }),
   );
   assert.ok(
-    // Aggregate of all four locales: 1,040 canonical pages, including seven new
-    // Engine, Cordova, and color guides, currently produce about 6.009 MiB.
-    sizes.reduce((total, size) => total + size, 0) < 6.1 * 1024 * 1024,
-    'Search bundle must remain under 6.10 MiB across all published locales',
+    sizes.reduce((total, size) => total + size, 0) <
+      1.525 * PUBLISHED_DOCS_LOCALES.length * 1024 * 1024,
+    'Search bundle must stay within its per-language size budget',
   );
 });
 
-test('ships the WebView Native UI brand in all four languages and static 404 pages', async () => {
+test('ships the WebView Native UI brand in all published languages and static 404 pages', async () => {
   for (const { code, subPath } of PUBLISHED_DOCS_LOCALES) {
     const prefix = subPath ? `/${subPath}` : '';
     const root = join('dist/docs/browser', subPath);

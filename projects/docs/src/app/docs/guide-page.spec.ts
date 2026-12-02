@@ -1,3 +1,4 @@
+import { guideResolver } from './guide.resolver';
 import { APP_BASE_HREF } from '@angular/common';
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -28,6 +29,7 @@ describe('Task guides', () => {
               path: `guides/${item.id}`,
               component: GuidePageComponent,
               data: { chapter: item.id },
+      resolve: { guide: guideResolver },
             })),
           ),
         ],

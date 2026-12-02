@@ -1,3 +1,4 @@
+import { PUBLISHED_DOCS_LOCALES } from '../shared/docs-locales';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
@@ -10,7 +11,7 @@ import {
 } from './tutorial-states';
 
 const frameworks = ['angular', 'react', 'vue'] as const;
-const locales = ['en', 'ja', 'fr', 'de'];
+const locales = PUBLISHED_DOCS_LOCALES.map(({ code }) => code);
 const guides = ['standard-setup', 'appearance', 'extensions', 'migration'];
 const canonicalImports = (code: string) => {
   const lines = code.split('\n');
