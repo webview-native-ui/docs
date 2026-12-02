@@ -268,7 +268,7 @@ Se mantienen las opciones de exclusión; estas son distintas de la configuració
 
 Los atributos de selección no se heredan. El aspecto sigue la prioridad “botón-entonces-grupo” descrita a continuación. Un atributo nunca hace disponible marcado no compatible o un rail nativo que falte.
 
-El raíl comparte un aspecto claro/oscuro en todos los controles proyectados. Consulte [Aspecto de las barras verticales compartidas](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance#shared-vertical-bars-appearance) al configurar su tema web.
+El raíl comparte un aspecto claro/oscuro en todos los controles proyectados. Consulte [Aspecto compartido de Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance#shared-vertical-bars-appearance) al configurar su tema web.
 
 ### Seleccionar apariencia del botón
 

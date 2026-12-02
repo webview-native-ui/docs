@@ -2853,7 +2853,7 @@ export const PROJECTS_ES = [
     "category": "plugins",
     "icon": "app",
     "version": "9.0.0-0",
-    "description": "Native UI, Android, Dynamic Color y contenido nativo personalizado para las aplicaciones WebView.",
+    "description": "Native UI, Android Dynamic Color y contenido nativo personalizado para aplicaciones WebView.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
       {
@@ -2914,7 +2914,7 @@ export const PROJECTS_ES = [
       },
       {
         "title": "Android Dynamic Color",
-        "navTitle": "Colores dinámicos en Android",
+        "navTitle": "Android Dynamic Color",
         "slug": "dynamic-colors",
         "section": "Uso",
         "path": "/projects/capacitor-native-ui/docs/dynamic-colors"
@@ -3090,7 +3090,7 @@ export const PROJECTS_ES = [
       },
       {
         "title": "Colores dinámicos en Android",
-        "navTitle": "Colores dinámicos en Android",
+        "navTitle": "Android Dynamic Color",
         "slug": "dynamic-colors",
         "section": "Uso",
         "path": "/projects/ionic-theme-md3/docs/dynamic-colors"
@@ -3487,7 +3487,7 @@ export const PROJECTS_ZH = [
     "category": "plugins",
     "icon": "app",
     "version": "9.0.0-0",
-    "description": "Native UI、Android、Dynamic Color以及适用于WebView应用程序的自定义原生内容。",
+    "description": "适用于 WebView 应用的 Native UI、Android Dynamic Color 和自定义原生内容。",
     "path": "/projects/capacitor-native-ui",
     "pages": [
       {
@@ -3548,7 +3548,7 @@ export const PROJECTS_ZH = [
       },
       {
         "title": "Android Dynamic Color",
-        "navTitle": "Android 动态配色",
+        "navTitle": "Android Dynamic Color",
         "slug": "dynamic-colors",
         "section": "用法",
         "path": "/projects/capacitor-native-ui/docs/dynamic-colors"
@@ -3724,7 +3724,7 @@ export const PROJECTS_ZH = [
       },
       {
         "title": "Android 动态配色",
-        "navTitle": "Android 动态配色",
+        "navTitle": "Android Dynamic Color",
         "slug": "dynamic-colors",
         "section": "用法",
         "path": "/projects/ionic-theme-md3/docs/dynamic-colors"

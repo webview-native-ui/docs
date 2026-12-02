@@ -31,7 +31,7 @@ El plugin.
 Lea [Inicialización básica](getting-started/initialization.md) para conocer los requisitos mínimos.
 Y se requieren ciertas entradas. Luego, elija uno de los guías de plataforma-y-marcador:
 
-- [Plugin de condensadores](getting-started/capacitor.md): dependencias, conexiones nativas del plugin, reenvío de eventos y desinstalación.
+- [Plugin de Capacitor](getting-started/capacitor.md): dependencias, conexiones nativas del plugin, reenvío de eventos y desinstalación.
 - [Plugin de Cordova](getting-started/cordova.md): el mismo proceso de registro, inicio y manejo de recursos con Cordova.
 
 Ninguna de las rutas requiere un segundo envoltorio de Engine en el lado del desarrollador ni funciones avanzadas.

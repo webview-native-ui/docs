@@ -25,7 +25,7 @@ iPhone Duo 的支持功能以及 Vertical Bars 功能在版本 2.0.0 起已稳�
 
 ### 1. 安装并加载独立样式表
 
-从您现有的Ionic应用程序开始（Ionic `>=9 <10`，Capacitor 9）。现有的可折叠安装必须满足[设备布局API要求](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable)：版本9.x。同时安装Native UI、布局样式表包以及所需的设备状态插件。
+从您现有的Ionic应用程序开始（Ionic `>=9 <10`，Capacitor 9）。已安装的 Foldable 版本必须满足[设备布局API要求](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable)：版本9.x。同时安装Native UI、布局样式表包以及所需的设备状态插件。
 
 ```bash
 npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9

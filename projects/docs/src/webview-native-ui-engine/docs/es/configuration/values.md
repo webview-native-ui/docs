@@ -92,7 +92,7 @@ Las claves todavía utilizan los atributos de datos predeterminados.
 
 Cuando los enlaces de propiedad apuntan a un elemento personalizado autónomo (como `<my-toggle>`)
 Eso aún no está definido, el
-La motora espera a que se defina antes de leer y asignar valores. Esto mantiene
+El Engine espera a que se defina antes de leer y asignar valores. Esto mantiene
 Una tarea temprana: ocultar el setter eventual de la componente. Se vuelve a verificar el DOM.
 Propiedad y actualizaciones pendientes después de la espera. Las asociaciones solo de atributos pueden reflejar
 Valores antes de que el elemento personalizado se defina. Defina elementos incorporados personalizados (como

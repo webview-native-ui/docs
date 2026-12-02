@@ -78,6 +78,17 @@ test('README API signatures and HTML code cannot be rewritten', () => {
   );
 });
 
+test('docgen method tables preserve callable names and return types across translations', () => {
+  const signature = '| **resume** | () =&gt; Promise&lt;void&gt; |';
+  const source = `${signature} Releases this suspension. |`;
+  const validate = (row: string) =>
+    assertReviewedDocsTranslation(source, translation(row, docsSourceRevision(source)), 'es/API');
+  const localized = `${signature} Libera esta suspensión. |`;
+  assert.doesNotThrow(() => validate(localized));
+  assert.throws(() => validate(localized.replace('resume', 'continuar')), /identifiers/);
+  assert.throws(() => validate(localized.replace('Promise', 'Promesa')), /signatures/);
+});
+
 test('option headings do not turn following prose into a semantic API signature', () => {
   const source = '### `method`\n\n- Type: `string`\n';
   const target = translation('### `method`\n\n- Type : `string`\n', docsSourceRevision(source));

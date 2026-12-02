@@ -45,7 +45,7 @@ npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @erkamyaman
 }
 ```
 
-或者,使用 Sass 文件的相对路径,其中含有 `meta.load-css()` 安装的软件包,例如 `../node_modules/@rdlabo/ionic-theme-ios27/src/styles/default-variables` 调自 `src/styles.scss`调整 `../` 文件位置的前缀, 并对每个主题导入应用相同的更改 。
+也可以在包含 `meta.load-css()` 的 Sass 文件中使用指向已安装包的相对路径。例如，从 `src/styles.scss` 引用 `../node_modules/@rdlabo/ionic-theme-ios27/src/styles/default-variables`。根据文件位置调整 `../` 前缀，并对每个主题的导入做相同修改。
 
 ### 选择了哪些样式？
 
@@ -81,7 +81,7 @@ function loadIOSAnimations() {
 provideIonicAngular(isPlatform('ios') ? loadIOSAnimations() : {});
 ```
 
-For Ionic 9 Angular, import `isPlatform` 和 `provideIonicAngular` 调自 `@ionic/angular`。反应和 Vue 可以将相同的选项传递给 `setupIonicReact` 或者 `IonicVue` 初始化过程中。 在服务器发送的应用程序中, 在浏览器初始化时运行选择 。
+在 Ionic 9 Angular 应用中，从 `@ionic/angular` 导入 `isPlatform` 和 `provideIonicAngular`。在 React 或 Vue 应用中，初始化时可将相同的选项传给 `setupIonicReact` 或 `IonicVue`。使用服务端渲染时，请在浏览器初始化期间选择主题。
 
 页面过渡半径默认值为`0`。原生应用可以在测量了WebView之后进行更新。
 
@@ -163,4 +163,4 @@ function loadAnimations() {
 provideIonicAngular(loadAnimations());
 ```
 
-For Ionic 9 Angular, import `isPlatform` 和 `provideIonicAngular` 调自 `@ionic/angular`。反应和 Vue 可以将相同的返回选项传递到 `setupIonicReact` 或者 `IonicVue`如果 Sass 无法在 `meta.load-css()`,使用 `stylePreprocessorOptions.includePaths` 或上文所述的相对路径设置。
+在 Ionic 9 Angular 应用中，从 `@ionic/angular` 导入 `isPlatform` 和 `provideIonicAngular`。React 或 Vue 应用可以将返回的选项传给 `setupIonicReact` 或 `IonicVue`。如果 Sass 无法在 `meta.load-css()` 中解析包，请按上文配置 `stylePreprocessorOptions.includePaths` 或使用相对路径。

@@ -54,7 +54,7 @@ CSS颜色混合。这种衍生版本属于那些被要求的变体，而非…�
 角色遵循Ionic的规范。不需要单独的注册或完整的方案。
 
 Material You是这些值的其中一个可选提供者。详情请参阅
-[Android动态颜色](dynamic-colors.md)用于原生获取和外观控制。
+[Android Dynamic Color](dynamic-colors.md)用于原生获取和外观控制。
 该提供商保留了 Material 的 `on*` 角色用于 MD3 组件；Ionic 命名
 颜色使用提供的`onPrimary`、`onSecondary`、`onTertiary`和`onError`函数。
 对比值，其中Ionic的对比计算作为每个角色的回退方案。

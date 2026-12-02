@@ -287,4 +287,4 @@ appearance 保存了 enableDynamicColors 方法返回的对象。下一次更改
 
 对于需要打印或导出 PDFs 的应用程序，请检查调色板或明暗模式的变化是否会影响输出颜色。如有需要，请使用独立的打印调色板。同时，请检查实际设置以及应用程序的主界面。
 
-请参阅[动态颜色参考](/projects/capacitor-native-ui/docs/dynamic-colors)以获取颜色映射信息。
+请参阅[Dynamic Color 参考](/projects/capacitor-native-ui/docs/dynamic-colors)以获取颜色映射信息。

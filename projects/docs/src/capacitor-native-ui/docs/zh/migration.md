@@ -221,7 +221,7 @@ Ionic过渡适配器现在属于`@rdlabo/ionic-theme-ios27`。将`withNativeUISh
 
 使用 `withNativeUITransition()` 可以在保留现有 Ionic 导航动画的同时，协调 Native UI 控制功能。
 
-- If you already import `iosTransitionAnimation` 调自 `@rdlabo/ionic-theme-ios27`, keep the [动画设置包](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#use-the-themes-ios-animation); 无需进行任何配置更改。现在它内部使用了共享适配器；无需添加另一个包装层。
+- 如果已从 `@rdlabo/ionic-theme-ios27` 导入 `iosTransitionAnimation`，请保留现有的[主题动画设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#use-the-themes-ios-animation)。该动画已在内部使用共享适配器，无需修改配置或再添加一层包装。
 - 如果您使用 Ionic 的默认动画，而无需 `navAnimation` 选项，请遵循[保留 Ionic 的默认动画](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#keep-ionics-default-animation)。该示例从过渡模式中选择 Ionic 标准的 iOS 或 MD 构建器。
 - 如果您在 Native UI 或独立的垂直控制区域中使用自定义导航动画，在配置 Ionic 时请使用现有的构建工具：
 
@@ -297,4 +297,4 @@ const shell = await enableNativeUI({ controls: 'verticalOnly' });
 
 ## 网页布局所有权
 
-导入 `setVerticalBarsLayout` 和 `applyFoldStateClasses` 调自 `@rdlabo/ionic-theme-ios27` for theme CSS. Replace `setVerticalControlAreaPlacement({ edge, nativeEdge, inset })` 与 `setVerticalBarsLayout({ edge, inset })`. Native UI now reads availability from its own device metrics; `nativeEdge` is ignored by the deprecated compatibility helper. Normal startup, disabled rails and teardown do not remove theme classes or alter reserved Web spacing. An unavailable native rail keeps the application’s Web rail layout; applications wanting a horizontal layout must select it themselves. Native-only applications can continue to use their own layout CSS.
+从 `@rdlabo/ionic-theme-ios27` 导入 `setVerticalBarsLayout` 和 `applyFoldStateClasses` 以配置主题 CSS。将 `setVerticalControlAreaPlacement({ edge, nativeEdge, inset })` 改为 `setVerticalBarsLayout({ edge, inset })`。Native UI 现在根据设备信息判断原生侧栏是否可用；旧版兼容函数会忽略 `nativeEdge`。常规启动、禁用侧栏和清理操作均会保留主题类和 Web 布局预留的空间。原生侧栏不可用时会沿用应用的 Web 侧栏布局。如需水平布局，由应用自行选择。仅使用原生控件的应用可继续使用自己的布局 CSS。

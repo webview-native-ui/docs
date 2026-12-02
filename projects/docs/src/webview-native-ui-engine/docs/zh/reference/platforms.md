@@ -51,7 +51,7 @@ paint 确认被拒绝。
 
 ## Android 库
 
-Android 使用套格 Android 图书馆,作为 AAR 通过马文而不是 Capacitor 插件登记。 发布坐标为 `io.github.webview-native-ui:engine:<version>`以下列方式建立并核实当地的马文出版物:
+Android 端使用 Gradle 构建 Android 库，并通过 Maven 以 AAR 的形式分发。它不通过 Capacitor 的插件注册机制安装。发布坐标为 `io.github.webview-native-ui:engine:<version>`。使用以下命令构建并验证本地 Maven 发布：
 
 ```sh
 android/gradlew -p android testDebugUnitTest assembleRelease connectedDebugAndroidTest publishReleasePublicationToVerificationRepository

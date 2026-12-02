@@ -5,7 +5,7 @@ sourceRevision: "54d521aeb1c1b1bf071a735248e42100c3f0f096e00fb143422a93a46407287
 
 # 将 Native UI 添加到您的主题中
 
-对于 iOS 原生 UI 和 Android 动态颜色，请使用 [WebView 原生 UI 标准设置](https://webview-native-ui.com/standard-setup)。该页面可将原生 UI 添加到现有的 iOS 主题中。
+对于 iOS 原生 UI 和 Android Dynamic Color，请使用 [WebView Native UI 标准设置](https://webview-native-ui.com/standard-setup)。该页面可将原生 UI 添加到现有的 iOS 主题中。
 
 已经在 Capacitor 应用中使用 `@rdlabo/ionic-theme-ios27` 主题了吗？在保持主题样式、网页内容和路由配置的同时，为 iOS 平台添加原生控件。不支持的控件、浏览器以及 Android 平台则保留其网页外观。
 
@@ -23,7 +23,7 @@ sourceRevision: "54d521aeb1c1b1bf071a735248e42100c3f0f096e00fb143422a93a46407287
 npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-保留来自[主题设置](setup.md)的样式表，其中包括垂直条布局。使用Foldable 9.x与Capacitor 9。Capacitor的默认插件发现需要直接依赖；仅通过主题安装的副本无法注册原生插件。
+保留来自[主题设置](setup.md)的样式表，其中包括 Vertical Bars 布局。使用Foldable 9.x与Capacitor 9。Capacitor的默认插件发现需要直接依赖；仅通过主题安装的副本无法注册原生插件。
 
 ## 2. 启用原生控件
 

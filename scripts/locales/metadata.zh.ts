@@ -16,7 +16,7 @@ export const METADATA_ZH: Readonly<Record<string, string>> = {
     '在需要时采用深色模式样式，并逐个迁移组件。',
   'Advanced APIs': '高级 API',
   'Android Settings appearance': 'Android 设置界面外观',
-  'Android dynamic colors': 'Android 动态配色',
+  'Android dynamic colors': 'Android Dynamic Color',
   Animation: '动画',
   'App-local Native UI extensions (experimental)': '应用内 Native UI 扩展（实验性）',
   'Application startup and device layout': '应用启动与设备布局',
@@ -85,7 +85,7 @@ export const METADATA_ZH: Readonly<Record<string, string>> = {
     'Native UI 用于以下目的的 Capacitor 和 Cordova 插件作者 。',
   'Native UI without Ionic': '不使用 Ionic 的 Native UI',
   'Native UI, Android Dynamic Color and custom native content for WebView apps.':
-    'Native UI、Android、Dynamic Color以及适用于WebView应用程序的自定义原生内容。',
+    '适用于 WebView 应用的 Native UI、Android Dynamic Color 和自定义原生内容。',
   'Native handoff': '交由原生控件处理',
   Notifications: '通知',
   'Observable presentation intent': '可观察的呈现意图',
@@ -116,7 +116,7 @@ export const METADATA_ZH: Readonly<Record<string, string>> = {
   'Update serialization and recovery': '更新串行化与恢复',
   Usage: '用法',
   'Use built-in native controls on iOS, read Android Dynamic Color, or build custom SwiftUI and Compose content.':
-    '在 iOS 上使用内置的本地控件，阅读 Android 和 Dynamic Color，或者构建自定义的 SwiftUI 并组合内容。',
+    '使用 iOS 的内置原生控件，读取 Android Dynamic Color 调色板，或使用 SwiftUI 和 Compose 构建自定义内容。',
   'Use iOS-oriented navigation animations and Liquid Glass interaction effects.':
     '使用面向iOS的导航动画和Liquid Glass交互效果。',
   'Using ion-item-group': '使用 ion-item-group',

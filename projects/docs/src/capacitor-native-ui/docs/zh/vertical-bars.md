@@ -106,7 +106,7 @@ SwiftUI界面被裁剪并测试了与系统栏的兼容性。网页内容在该�
 
 ### 原生弹出窗口（仅适用于 Vertical Bars）
 
-土著普普罗波的演示仅限于为被接受的本地人而固定的普普普波的 Vertical Bars `ion-button` 独立的控件可用 Vertical Bars 运行时间; 完整 Native UI 不需要。 在启动运行时( 运行时间) 明确启用它( )`popover` 默认默认值 `false`):
+只有以 Vertical Bars 已接管的原生 `ion-button` 为锚点时，弹出层才支持原生显示。独立的 Vertical Bars 运行时也支持此功能，无需启用完整的 Native UI。启动运行时时请显式启用该选项（`popover` 默认为 `false`）：
 
 ```ts
 import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
@@ -268,7 +268,7 @@ Ionic DOM容器不重新定义导航角色。主题会进行转发。
 
 选择属性不会继承。外观遵循以下描述的按钮-然后-组优先级。某个属性永远不会使不支持的标记或缺失的原生 rails 可用。
 
-这些轨道在投影控件上具有相同的明暗外观。在配置您的Web主题时，请参阅[共享垂直条外观](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance#shared-vertical-bars-appearance)。
+这些轨道在投影控件上具有相同的明暗外观。在配置您的Web主题时，请参阅[共享 Vertical Bars 外观](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance#shared-vertical-bars-appearance)。
 
 ### 选择按钮外观
 
@@ -424,7 +424,7 @@ disableVerticalControlArea() => Promise<void>
 
 #### VerticalBarEdge
 
-沿阅读方向的逻辑边缘，与UIVerticalBarEdge和电容可折叠功能相匹配。
+按阅读方向确定的逻辑边缘，与 UIVerticalBarEdge 和 capacitor-foldable 的定义一致。
 
 <code>'leading' | 'trailing' | null</code>
 

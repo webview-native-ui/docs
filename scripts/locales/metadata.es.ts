@@ -16,7 +16,7 @@ export const METADATA_ES: Readonly<Record<string, string>> = {
     'Adopte estilos en modo oscuro y migre los componentes, componente por componente, cuando sea necesario.',
   'Advanced APIs': 'API avanzadas',
   'Android Settings appearance': 'Apariencia de los ajustes de Android',
-  'Android dynamic colors': 'Colores dinámicos en Android',
+  'Android dynamic colors': 'Android Dynamic Color',
   Animation: 'Animación',
   'App-local Native UI extensions (experimental)':
     'Extensiones de Native UI locales a la aplicación (experimental)',
@@ -89,7 +89,7 @@ export const METADATA_ES: Readonly<Record<string, string>> = {
     'Posicionamiento de Native UI, seguimiento del desplazamiento y proyección web para los autores de plugins Capacitor y Cordova.',
   'Native UI without Ionic': 'Native UI sin Ionic',
   'Native UI, Android Dynamic Color and custom native content for WebView apps.':
-    'Native UI, Android, Dynamic Color y contenido nativo personalizado para las aplicaciones WebView.',
+    'Native UI, Android Dynamic Color y contenido nativo personalizado para aplicaciones WebView.',
   'Native handoff': 'Transferencia al control nativo',
   Notifications: 'Notificaciones',
   'Observable presentation intent': 'Intención de presentación observable',
@@ -120,7 +120,7 @@ export const METADATA_ES: Readonly<Record<string, string>> = {
   'Update serialization and recovery': 'Serialización de actualizaciones y recuperación',
   Usage: 'Uso',
   'Use built-in native controls on iOS, read Android Dynamic Color, or build custom SwiftUI and Compose content.':
-    'Utilice los controles nativos integrados en iOS, lea los contenidos de Android y Dynamic Color, o cree controles personalizados en SwiftUI y componga el contenido.',
+    'Utilice los controles nativos de iOS, lea la paleta de Android Dynamic Color o cree contenido personalizado con SwiftUI y Compose.',
   'Use iOS-oriented navigation animations and Liquid Glass interaction effects.':
     'Utilice animaciones de navegación orientadas a iOS y efectos de interacción de Liquid Glass.',
   'Using ion-item-group': 'Uso de ion-item-group',

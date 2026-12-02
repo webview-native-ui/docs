@@ -13,7 +13,7 @@ sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4c
 
 已经在使用`@rdlabo/capacitor-native-ui`吗？请遵循[包重命名迁移指南](/docs/migration#move-to-the-new-npm-package)。
 
-要完成一个结合 iOS 原生 UI 和 Android 动态颜色的完整 Ionic 应用设置，请参考 [WebView 原生 UI 标准设置](https://webview-native-ui.com/standard-setup)。
+要完成一个结合 iOS 原生 UI 和 Android Dynamic Color 的完整 Ionic 应用设置，请参考 [WebView Native UI 标准设置](https://webview-native-ui.com/standard-setup)。
 
 ## 单独指南
 
@@ -35,7 +35,7 @@ sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4c
 
 ### 2. 使用 Dynamic Color
 
-阅读 Android 的设备调色板，并通过你的主题进行应用。单独使用 [动态颜色指南](https://webview-native-ui.com/projects/capacitor-native-ui/docs/dynamic-colors)来设置外观偏好和颜色映射。
+阅读 Android 的设备调色板，并通过你的主题进行应用。单独使用 [Dynamic Color 指南](https://webview-native-ui.com/projects/capacitor-native-ui/docs/dynamic-colors)来设置外观偏好和颜色映射。
 
 ### 3. 打造属于你自己的 Native UI
 
@@ -43,7 +43,7 @@ sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4c
 
 ## 需求
 
-原生启动需要 Capacitor 9 以及 iOS 或 Android 项目。Android 扩展需要 API 26 及以上版本以及 Kotlin/Compose。普通原生渲染需要 iOS 26 及以上版本以及 Xcode 26 及以上版本。Ionic 适配器要求使用 `>=8.8.1 <10` 版本的 Ionic，并且在 Ionic 9 上进行了自动的端到端验证；`/core` HTML 适配器不需要使用 Ionic 或主题包。[垂直条](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars)和[扩展位置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#content-and-placement-are-independent)还有额外的设备要求。
+原生启动需要 Capacitor 9 以及 iOS 或 Android 项目。Android 扩展需要 API 26 及以上版本以及 Kotlin/Compose。普通原生渲染需要 iOS 26 及以上版本以及 Xcode 26 及以上版本。Ionic 适配器要求使用 `>=8.8.1 <10` 版本的 Ionic，并且在 Ionic 9 上进行了自动的端到端验证；`/core` HTML 适配器不需要使用 Ionic 或主题包。[Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars)和[扩展位置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#content-and-placement-are-independent)还有额外的设备要求。
 
 对于标准控件，请遵循您的标记设置指南；Ionic和HTML适配器使用不同的导入语句。对于自定义原生内容，请直接参考[扩展指南](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions)。
 
@@ -52,7 +52,7 @@ sourceRevision: "9ec34ce9f004854e364e6100960095de3fbc8f2a5bcdb7cf217ec440d3cbc4c
 - [支持的Ionic控件](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui#supported-markup)以及回退行为。
 - [配置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/configuration)：默认设置、选定控件、仅Rail模式以及实时更改。
 - [明暗外观](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance)：继承Web主题，配置自定义HTML，了解共享导轨外观。
-- [垂直条](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars)：适用性、外观以及运行时API。
+- [Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars)：适用性、外观以及运行时API。
 - [迁移](https://webview-native-ui.com/projects/capacitor-native-ui/docs/migration)：包名称、导入内容以及原生项目的更新。
 
 ## 开发

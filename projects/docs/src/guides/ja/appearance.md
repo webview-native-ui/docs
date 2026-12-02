@@ -146,7 +146,7 @@ enableDynamicColorsへ明暗の初期値を渡し、返り値をappearanceに入
 
 ### Angular / Ionic 9
 
-Signal Formsのモデルに現在の設定値を入れます。トグルがモデルを更新すると、effectからsetAppearancePreferencesを呼んでアプリへ反映します。
+現在の設定値で Signal Forms のモデルを初期化します。トグルでモデルの値を変更すると、effect が setAppearancePreferences を呼び出し、変更をアプリに反映します。
 
 <!-- prettier-ignore -->
 ```diff:src/app/appearance.page.ts

@@ -3,7 +3,7 @@ title: "设置 iOS 26主题"
 sourceRevision: "5a0170e657821e3a2014ce51612a5dd29e2b6b543f2cb3bfbe401f003a830056"
 ---
 
-应用 iOS 现有主题的26个主题 Ionic 9 Angular, Reactor 或 Vue App。此页面只安装主题。 Native UI 启动, 本地 Capacitor 项目和项目 Foldable 不需要配置。 保留应用程序的现有路线和事件处理程序 。
+在现有的 Ionic 9 Angular、React 或 Vue 应用中安装 iOS 26 主题。仅安装主题时无需启动 Native UI、创建 Capacitor 原生项目或配置 Foldable。保留应用现有的路由和事件处理程序。
 
 
 这些差异使用的是一个带有无参数Ionic初始化器的现有应用程序。请保留所有未显示的路由器、提供程序和渲染代码。如果您已经传递了应用程序选项，请在那些选项之前添加预设，这样您的自定义设置才能保留下来。示例的src/global.css意味着您现有的全局样式表（例如Angular的src/global.scss）；请编辑该文件，而不是创建另一个样式表。

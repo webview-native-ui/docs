@@ -44,7 +44,7 @@ Utilice la [configuración](docs/configuration.md) para establecer ajustes indiv
 - [Uso de ion-item-group](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/using-ion-item-group): marcado para listas inseridas.
 - [Animación](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/animation): efectos de pestañas, segmentos y búsqueda.
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/eslint): detecta estructuras de listas no compatibles.
-- [Disposición de barras verticales](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout): espaciado, orientación del texto en dirección contraria, ubicación del dispositivo, postura y paneles divididos.
+- [Disposición de Vertical Bars](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout): espaciado, orientación del texto en dirección contraria, ubicación del dispositivo, postura y paneles divididos.
 
 ## Límites del repositorio
 

@@ -8,7 +8,7 @@ sourceRevision: "b410017ab9773a01d2552e663b0f20ffb8d0a52667fe1eff2253dc11d2de8b8
 Aquí, un **renderizador** se refiere a la parte de tu plugin que crea vistas nativas y
 Actualizan su diseño y apariencia. Utilice esta guía cuando maneja múltiples productos nativos.
 Controlan, procesan sus actualizaciones en lotes y saben a qué página o modal pertenecen.
-La motora se encarga de la preparación de imágenes, la reutilización del alcance y la limpieza del traspaso, así que esas
+El Engine se encarga de la preparación de imágenes, la reutilización del alcance y la limpieza del traspaso, así que esas
 Las preocupaciones no necesitan implementaciones separadas para cada superposición.
 
 Para una vista nativa única, comienze con [Capacitor](../getting-started/capacitor.md) o
@@ -127,9 +127,9 @@ Todos los escuchadores y marcos programados se eliminan de la lista.
 
 Llamadas repetidas a `ensure` comparten la creación pendiente o la proyección existente. Eliminación,
 La desconexión del DOM o la eliminación del renderizador impide que un resultado tardío se active;
-En cambio, el Motor lo destruye. Una creación fallida puede ser reintentada. El renderizador
-La página de señales se retira a través de su ciclo de vida existente y se puede inspeccionar `keys()`.
-Y `values()` durante su paso de actualización normal. La colección no instala un
+En ese caso, el Engine lo destruye. Si la creación falla, se puede reintentar. El renderizador
+notifica la retirada de la página mediante su ciclo de vida y puede consultar `keys()`
+y `values()` durante una actualización normal. La colección no instala un
 Un segundo observador de mutaciones del DOM o una bucle de polling continuo.
 
 ## Verificar la transferencia en el renderizador consumidor

@@ -48,7 +48,7 @@ npx playwright install chromium
 npm test
 ```
 
-Lint combina una estricta verificación de TypeScript, las reglas recomendadas de ESLint/TypeScript y comprobaciones de Promesas tipadas para `src`. Las scripts y pruebas reciben verificación a nivel de sintaxis; Prettier se encarga del formato. `npm run format` aplica el formato únicamente. Los payloads de Bridge y los dobles de prueba pueden utilizar `any` explícito; la validación de los límites de producción sigue siendo necesaria. Un `void` explícito marca el trabajo en segundo plano, pero no maneja promesas rechazadas.
+Lint combina una estricta verificación de TypeScript, las reglas recomendadas de ESLint/TypeScript y comprobaciones de tipos para Promise para `src`. Los scripts y las pruebas reciben verificación a nivel de sintaxis; Prettier se encarga del formato. `npm run format` aplica el formato únicamente. Los payloads de Bridge y los dobles de prueba pueden utilizar `any` explícito; la validación de los límites de producción sigue siendo necesaria. Un `void` explícito marca el trabajo en segundo plano, pero no maneja promesas rechazadas.
 
 Las comprobaciones nativas se ejecutan en las tareas de CI de la plataforma: `npm run lint:swift` utiliza node-swiftlint con la configuración de Capacitor en macOS (`brew install swiftlint`); `npm run lint:android` ejecuta comprobaciones de formato de Kotlin y Android Lint, donde los avisos se consideran errores (JDK 21 y Android SDK 36). Utilice `npm run format:swift` y `npm run format:kotlin` para aplicar el formato nativo. Kotlin utiliza ktfmt, ya que el complemento Prettier para Kotlin no puede analizar los dispositivos nativos existentes.
 

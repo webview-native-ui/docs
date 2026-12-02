@@ -13,7 +13,7 @@ Con Capacitor 9, las configuraciones predeterminadas de npm instalan el plugin c
 
 ¿Ya está utilizando `@rdlabo/capacitor-native-ui`? Siga la [guía de migración para el cambio de nombre del paquete](/docs/migration#move-to-the-new-npm-package).
 
-Para una configuración completa de una aplicación Ionic que combine la interfaz de usuario nativa de iOS con el color dinámico de Android, siga la [configuración estándar de la interfaz de usuario nativa de WebView](https://webview-native-ui.com/standard-setup).
+Para una configuración completa de una aplicación Ionic que combine la interfaz de usuario nativa de iOS con Android Dynamic Color, siga la [configuración estándar de la interfaz de usuario nativa de WebView](https://webview-native-ui.com/standard-setup).
 
 ## Guías individuales
 
@@ -35,7 +35,7 @@ La interfaz nativa presenta el control web original de forma nativa, manteniendo
 
 ### 2. Utilice Dynamic Color
 
-Lea la paleta de dispositivos de Android y aplíquela a su tema. Utilice la [Guía de colores dinámicos](https://webview-native-ui.com/projects/capacitor-native-ui/docs/dynamic-colors) para esta función, así como para las preferencias de apariencia y el mapeo de colores.
+Lea la paleta de dispositivos de Android y aplíquela a su tema. Utilice la [Guía de Dynamic Color](https://webview-native-ui.com/projects/capacitor-native-ui/docs/dynamic-colors) para esta función, así como para las preferencias de apariencia y el mapeo de colores.
 
 ### 3. Construye tu propio Native UI.
 
@@ -43,7 +43,7 @@ Puedes renderizar tu propio contenido SwiftUI o Android Compose a través de [ex
 
 ## Requisitos
 
-La inicialización nativa requiere Capacitor 9 y un proyecto en iOS o Android. Las extensiones para Android requieren API 26+ y Kotlin/Compose. La renderización nativa tradicional requiere iOS 26+ y Xcode 26+. El adaptador Ionic declara que se necesita Ionic `>=8.8.1 <10`, con validación automática de todo el proceso en Ionic 9; el adaptador HTML `/core` no requiere ningún paquete de tema ni de Ionic. [Barras verticales](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars) y [ubicación de las extensiones](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#content-and-placement-are-independent) tienen requisitos adicionales del dispositivo.
+La inicialización nativa requiere Capacitor 9 y un proyecto en iOS o Android. Las extensiones para Android requieren API 26+ y Kotlin/Compose. La renderización nativa tradicional requiere iOS 26+ y Xcode 26+. El adaptador Ionic declara que se necesita Ionic `>=8.8.1 <10`, con validación automática de todo el proceso en Ionic 9; el adaptador HTML `/core` no requiere ningún paquete de tema ni de Ionic. [Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars) y [ubicación de las extensiones](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions#content-and-placement-are-independent) tienen requisitos adicionales del dispositivo.
 
 Para controles estándar, siga la guía de configuración para su marcado; los adaptadores Ionic y HTML utilizan importaciones diferentes. Para contenido nativo personalizado, comience directamente con la [guía de extensiones](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui-extensions).
 
@@ -52,7 +52,7 @@ Para controles estándar, siga la guía de configuración para su marcado; los a
 - [Controles Ionic compatibles](https://webview-native-ui.com/projects/capacitor-native-ui/docs/native-ui#supported-markup) y comportamiento de fallo.
 - [Configuración](https://webview-native-ui.com/projects/capacitor-native-ui/docs/configuration): opciones predeterminadas, controles seleccionados, modo solo de raíles y cambios en tiempo real.
 - [Apariencia de luz y oscuridad](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance): hereda el tema web, configura HTML personalizado y comprende la apariencia del marco compartido.
-- [Barra Verticales](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars): características, apariencia y API de ejecución.
+- [Vertical Bars](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars): características, apariencia y API de ejecución.
 - [Migración](https://webview-native-ui.com/projects/capacitor-native-ui/docs/migration): nombres de paquetes, importaciones y actualizaciones del proyecto nativo.
 
 ## Desarrollo

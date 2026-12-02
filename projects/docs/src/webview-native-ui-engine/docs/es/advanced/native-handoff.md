@@ -9,7 +9,7 @@ Un renderizador existente debería reenviar sus mensajes `WebProjectionRequest` 
 al método `handle` del gestor de instantáneas nativo. Esto mantiene la validación de solicitudes,
 Conversión de coordenadas de CSS a nativa, transferencia de imágenes en caché y eliminación de copias en
 El motor. El puente sigue siendo el método Capacitor o Cordova propio del plugin; el
-La motoría no depende del objeto de llamada de ningún framework.
+El Engine no depende del objeto de llamada de ningún framework.
 
 Por ejemplo, un renderizador ya envía los botones de la barra de herramientas como una actualización nativa y
 Sabe qué vistas pertenecen a cada grupo de botones. Envía los mensajes de transferencia de imagen hacia

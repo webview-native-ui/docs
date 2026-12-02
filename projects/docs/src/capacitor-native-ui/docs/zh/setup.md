@@ -5,7 +5,7 @@ sourceRevision: "1d42db0eae1b4f0c818c9e4d650cf5bd2a46403333b4beef030648e10cb7798
 
 # 在 Ionic 应用中设置 Native UI
 
-本指南适用于使用 Capacitor 9 和 iOS 27 主题的 Ionic 应用。若希望保留当前主题，请参考 [在现有主题中设置垂直条](ionic-vertical-bars.md)。普通控件和 **垂直条默认是启用的**；设备会决定是否支持原生栏。
+本指南适用于使用 Capacitor 9 和 iOS 27 主题的 Ionic 应用。若希望保留当前主题，请参考 [在现有主题中设置 Vertical Bars](ionic-vertical-bars.md)。普通控件和 **Vertical Bars 默认是启用的**；设备会决定是否支持原生栏。
 
 ## 1. 安装软件包
 
@@ -70,7 +70,7 @@ void Foldable.addListener('layoutChange', () => void updateLayout().catch(consol
   .catch(console.error);
 ```
 
-For Angular, call `enableNativeUI()` 之后 `bootstrapApplication` 分辨率,然后将布局代码放入应用程序 shell 的现有 `afterNextRender` callback. For React or Vue, run both after the app shell renders. These steps include ordinary controls and device-adaptive Vertical Bars; no additional rail option is needed.
+在 Angular 应用中，等待 `bootstrapApplication` 完成后调用 `enableNativeUI()`，并将布局代码放在应用外壳现有的 `afterNextRender` 回调中。在 React 或 Vue 应用中，等应用外壳渲染完毕后再执行这两步。普通控件和适配设备布局的 Vertical Bars 均已包含在内。
 
 ## 4. 构建、同步和运行
 

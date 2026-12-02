@@ -44,7 +44,7 @@ The setup guide uses Ionic 9. On Ionic 8, Angular apps import `provideIonicAngul
 - [使用 ion-item-group](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/using-ion-item-group)：内嵌列表标记。
 - [动画](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/animation)：标签、分段和搜索效果。
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/eslint): 捕获不支持的列表结构。
-- [垂直条布局](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout)：间距、右左翻页、设备放置、姿态以及分割面板。
+- [Vertical Bars 布局](https://webview-native-ui.com/projects/ionic-theme-ios27/docs/vertical-bars-layout)：间距、从右到左的布局（RTL）、设备放置、姿态以及分割面板。
 
 ## 仓库边界
 

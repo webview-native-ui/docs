@@ -58,13 +58,13 @@ const projection = await createWebProjection(
 
 图像状态是这些只读数组的唯一来源。动作、缓存未命中以及图像传递的结束本身并不会将渲染器的来源返回给Web。负责处理的渲染器会自行决定如何处理被移除/不符合要求的来源、被拒绝的原生控件或已处理的资源。`painted`通知在从原生资源中移除之前会中断渲染机会；它并非复合器完成API。
 
-For composite controls, `sources` declares the exact DOM elements represented by the image and replaces the default `[element]`. 该 `element` remains the control/layout anchor; include it explicitly only when the image also represents that whole element. For a partial button group, list only the selected children so unselected siblings retain their own presentation. For searchable tabs, include the represented trigger/footer companions. `options.current(sources)` receives this same captured source set when validating presentation and restoration, so moving a companion to another context invalidates its old image even if the layout anchor remains connected.
+对于复合控件，`sources` 指定图像实际代表的 DOM 元素，并替换默认的 `[element]`。`element` 仍作为控件和布局的锚点；只有图像也代表整个锚点元素时，才需将它显式列入。对于按钮组的一部分，只列出所选子元素，让其他按钮保留原有显示。可搜索标签页还应包含图像所代表的触发器和底部元素。验证显示或恢复时，`options.current(sources)` 接收捕获时的同一组元素。因此，即使布局锚点仍连接着，将组内其他元素移到另一上下文也会使旧图像失效。
 
 该引擎会在回退容器内部准备一个非交互式的 `img`（如果存在的话，则直接位于其开放的 ShadowRoot 内部）。当 Native 可见时，该引擎会重用已解码的图像和 DOM 节点，并在作用域被退役或销毁时释放它们。该图像为 `inert`，无法被访问，且不会被用于命中测试。现有的回退节点及其子节点不会被克隆、替换、移除或分配给 `inert`/`aria-hidden`；它们的监听器、值和应用程序设置在投影过程中保持不变。`::before` 和 `::after` 仍然对应用程序可用。
 
 为现有的容器（如 `div`、`button` 或自定义元素）提供替换内容。对于 `img`、`input` 和 `video` 等替换/空元素，由于不支持作为作用域，因此应使用它们现有的备用容器。渲染器可以将同一个容器在父元素之间移动，但不得替换低级作用域的元素，也不得让两个管理器同时控制该元素。在投影过程中更改其位置时，应通过 `moved()` 方法通知管理器。
 
-该图像被完全定位在“fallback”内部，因此保留了其布局框。当图像可见时，静态主机会被定位。主机及其父元素的裁剪、变换和滤镜效果仍然生效。Open ShadowRoot插入方式绕过了内部插槽包装层，而并未涉及主机自身的裁剪处理。无法检查封闭阴影根节点；因此需要提供一个能够渲染图像的备用容器。
+该图像被完全定位在“fallback”内部，因此保留了其布局框。当图像可见时，静态主机会被定位。主机及其父元素的裁剪、变换和滤镜效果仍然生效。将图像插入开放的 ShadowRoot 绕过了内部插槽包装层，而并未涉及主机自身的裁剪处理。无法检查封闭的 shadow root；因此需要提供一个能够渲染图像的备用容器。
 
 引擎拥有的节点在整个池化生命周期中都会携带`data-native-ui-projection-node`属性。检查备用子节点的渲染器必须将这些节点排除在应用程序内容发现之外。使用MutationObserver进行无效捕获的渲染器还必须忽略这些节点的插入/删除以及属性变化，包括节点内部的更改，以及引擎拥有的`data-native-ui-snapshot-*`属性。继续观察作者内容、尺寸和禁用状态的变化；忽略对投影宿主的所有变更会隐藏真实的更新。否则，图像准备可能会自行无效，导致重复捕获/释放循环。引擎仅在处置时才会移除自己的节点。子节点的插入可能会影响备用中的结构选择器，但不会在弹性布局、网格或虚拟列表中添加与之相关的项目。
 

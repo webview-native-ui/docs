@@ -6,6 +6,7 @@ https://webview-native-ui.com. Keep `/projects/<slug>` and en/ja/fr/de/es/zh URL
 - Declare projects, pinned English source refs, pages, and metadata in `scripts/project-manifest.ts`.
 - English normally comes from the package repository at an immutable ref. Portal-owned English falls back to the tracked local source. Translations and code samples live under `projects/docs/src/<project>/docs`.
 - Preserve translated front matter `sourceRevision` unless the English source and translation have both been reviewed. Preserve executable code across languages; explanatory comments may be translated.
+- Keep framework, product and API names in their original spelling in prose, navigation, and API tables (for example, Angular signals, Signal Forms, `effect`, Compose and `resume`). Translate ordinary uses of the same words according to context.
 - Never edit generated modules or the sitemap by hand. Run `npm run docs:generate`.
 - Keep current package docs and historical iOS26 source/edit branches distinct. npm package names and public project slugs are unchanged by the repository move.
 - Related articles remain canonical on rdlabo.dev; the retained metadata is in `scripts/related-articles.ts`.

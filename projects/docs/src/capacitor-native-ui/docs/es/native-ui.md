@@ -9,7 +9,7 @@ Los proyectos de UI nativos permiten que los controles web se presenten de forma
 
 Native UI da un Ionic la navegación nativa de la aplicación y la acción controla alrededor de su contenido Web. Capacitor iOS Renders de complementos soportados fijos Ionic controles con UIKit o SwiftUI y del sistema Liquid Glass material. El contenido de la página, el desplazamiento, el estado de la aplicación y el enrutamiento permanecen en Ionic's WebView.
 
-Lea [Cómo funciona la proyección](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works) para obtener información sobre el modelo de presentación compartido y el modelo de presentación nativo. Utilice esta página como referencia para controles y API compatibles. Para la instalación inicial y un ejemplo funcional, comience con [Configuración Ionic](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup) o [Configuración HTML](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent).
+Lea [Cómo funciona la proyección](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works) para obtener información sobre el modelo que comparten el DOM y la presentación nativa. Utilice esta página como referencia para controles y API compatibles. Para la instalación inicial y un ejemplo funcional, comience con [Configuración Ionic](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup) o [Configuración HTML](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent).
 
 ## Habilitar Native UI
 
@@ -22,7 +22,7 @@ npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@n
 npx cap sync ios
 ```
 
-Utilice primero la [configuración estándar](setup.md). Su preconfiguración de temas, servicio de dispositivos y llamada de inicio única incluyen las barras verticales por defecto. Lo siguiente es la referencia de la API de ejecución, no otra llamada de inicio.
+Utilice primero la [configuración estándar](setup.md). Su preconfiguración de temas, servicio de dispositivos y llamada de inicio única incluyen las Vertical Bars por defecto. Lo siguiente es la referencia de la API de ejecución, no otra llamada de inicio.
 
 ```ts
 import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
@@ -66,7 +66,7 @@ No se requiere registro por página, lista de componentes, llamadas de callback 
 
 Esta es una función de opción. El punto de entrada de tema normal `@rdlabo/ionic-theme-ios27` no importa Capacitor. Los puntos de entrada de tiempo de ejecución nativos requieren `@capacitor/core`, incluso en construcciones de navegador. Las fuentes nativas todavía son detectadas y construidas por Capacitor's sync cuando `@webview-native-ui/capacitor-plugin` es una dependencia directa de un proyecto Capacitor, incluso si la aplicación no llama `enableNativeUI()`.
 
-El aspecto natural de luz/oscuridad se resuelve a partir del estilo calculado de cada elemento fuente. Para más información sobre la herencia de temas, prioridades, actualizaciones en tiempo real y el comportamiento de las barras verticales compartidas, consulte [Aspecto de luz y oscuridad](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance).
+El aspecto natural de luz/oscuridad se resuelve a partir del estilo calculado de cada elemento fuente. Para más información sobre la herencia de temas, prioridades, actualizaciones en tiempo real y el comportamiento compartido de Vertical Bars, consulte [Aspecto de luz y oscuridad](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance).
 
 ## Recuperación de la conexión
 
@@ -331,7 +331,7 @@ El componente integrado `iosTransitionAnimation` prepara los controles nativos a
 
 Los cambios de visualización entre el modo nativo y el modo web comparten una transición de opacidad de 180 ms, incluyendo el caso de Vertical Bars en ambas direcciones. Las visualizaciones que se envían no pueden recibir entrada ni atención del usuario. Las presentaciones modales utilizan cambios de visualización inmediatos; los controladores de búsqueda mantienen la transición gestionada por UIKit.
 
-Los cambios de pestaña omiten el proceso de transición entre la interfaz web y la interfaz nativa, de modo que una pestaña que se va eliminando no deje rastro en la siguiente pestaña. La detección se realiza utilizando la URL del router, en lugar de la pestaña aún seleccionada en `ionViewWillLeave` (y los eventos DOM `ionTabsWillChange`/`ionTabsDidChange`). Con el adaptador de navegación, las barras verticales utilizan animaciones nativas de barra de herramientas; durante un deslizamiento interactivo, la barra de herramientas original se mantiene hasta que el gesto se complete. La navegación en la barra horizontal conserva las superficies nativas correspondientes, prepara los nuevos destinos de forma nativa y desvanece las superficies que se eliminan en el lugar, junto con el progreso de la página. La cancelación invierte este proceso de desvanecimiento. La salida se realiza utilizando la opacidad; no se reproduce el efecto de desenfoque de la barra de navegación del sistema. Para conocer las reglas de identificación y el comportamiento del binario nativo anterior, consulte [correspondencia de botones de barra de herramientas](https://webview-native-ui.com/projects/capacitor-native-ui/docs/configuration#toolbar-button-correspondence).
+Los cambios de pestaña omiten el proceso de transición entre la interfaz web y la interfaz nativa, de modo que la captura de UIKit de la pestaña saliente desaparezca antes de mostrar la siguiente. La detección se realiza utilizando la URL del router, en lugar de la pestaña aún seleccionada en `ionViewWillLeave` (y los eventos DOM `ionTabsWillChange`/`ionTabsDidChange`). Con el adaptador de navegación, Vertical Bars utiliza las animaciones nativas de navegación de la barra de herramientas (push y pop); durante un deslizamiento interactivo, la barra de herramientas original se mantiene hasta que el gesto se complete. La navegación en la barra horizontal conserva las superficies nativas correspondientes, prepara los nuevos destinos de forma nativa y desvanece las superficies que se eliminan en el lugar, junto con el progreso de la página. La cancelación invierte este proceso de desvanecimiento. La salida se realiza utilizando la opacidad; no se reproduce el efecto de desenfoque de la barra de navegación del sistema. Para conocer las reglas de identificación y el comportamiento del binario nativo anterior, consulte [correspondencia de botones de barra de herramientas](https://webview-native-ui.com/projects/capacitor-native-ui/docs/configuration#toolbar-button-correspondence).
 
 Las superposiciones estándar Ionic suspenden la proyección nativa normal hasta que se realice el despido. Las Vertical Bars utilizan una política separada:
 
@@ -516,7 +516,7 @@ suspend(options?: { covered?: boolean | undefined; } | undefined) => Promise<Nat
 
 Restaura los controles web hasta que se reanude la operación. Se debe utilizar solo cuando el contexto no sea interactivo; las imágenes nativas preparadas preservan su apariencia.
 
-| Parámetros         | Escribir                                |
+| Parámetros         | Tipo                                    |
 | ------------- | ----------------------------------- |
 | **`options`** | <code>{ covered?: boolean; }</code> |
 
@@ -530,7 +530,7 @@ Restaura los controles web hasta que se reanude la operación. Se debe utilizar 
 destroy() => Promise<void>
 ```
 
-Detiene la sincronización, restaura los controles web y libera las recursos nativas.
+Detiene la sincronización, restaura los controles web y libera los recursos nativos.
 
 ---
 
@@ -538,7 +538,7 @@ Detiene la sincronización, restaura los controles web y libera las recursos nat
 
 #### NativeUIStatus
 
-| Propiedad            | Escribir                                        |
+| Propiedad            | Tipo                                            |
 | --------------- | ------------------------------------------- |
 | **`state`**     | <code>'native' \| 'stopped' \| 'web'</code> |
 | **`projected`** | <code>number</code>                         |
@@ -549,6 +549,6 @@ Detiene la sincronización, restaura los controles web y libera las recursos nat
 
 | Método     | Firma                    | Descripción:                                                                                    |
 | ---------- | ---------------------------- | ---------------------------------------------------------------------------------------------- |
-| **continuar** | () =&gt; Promesa&lt;void&gt; | Se produce una suspensión temporal. La proyección nativa se reanuda una vez que se eliminan todas las suspensiones activas. |
+| **resume** | () =&gt; Promise&lt;void&gt; | Libera esta suspensión. La proyección nativa se reanuda cuando se liberan todas las suspensiones activas. |
 
 </docgen-api>

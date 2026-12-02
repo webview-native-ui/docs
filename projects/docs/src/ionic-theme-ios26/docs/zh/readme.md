@@ -9,7 +9,7 @@ sourceRevision: "fe28a70dd3e5a307f1c8f967dd9abf34ad160f8ca54335f6c4913e5ef295d72
 
 [设置主题](https://webview-native-ui.com/projects/ionic-theme-ios26/docs/setup) · [尝试浏览器演示](https://ionic-theme-ios26.rdlabo.dev/)
 
-The setup guide shows Ionic 9. On Ionic 8 (8.8.1 or later), Angular apps import `provideIonicAngular` 调自 `@ionic/angular/standalone`.
+安装指南以 Ionic 9 为例。使用 Ionic 8（8.8.1 或更高版本）的 Angular 应用应从 `@ionic/angular/standalone` 导入 `provideIonicAngular`。
 
 <!-- rdlabo-docs-pick -->
 

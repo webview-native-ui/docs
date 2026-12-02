@@ -146,7 +146,7 @@ Wenden Sie das Beispiel Ihres Frameworks an.
 
 ### Angular / Ionic 9
 
-Initialisieren Sie das Signal-Forms-Modell mit den aktuellen Einstellungen. Ändert ein Schalter das Modell, ruft effect die Funktion setAppearancePreferences auf und aktualisiert die App.
+Initialisieren Sie das Modell von Signal Forms mit den aktuellen Einstellungen. Ändert ein Schalter das Modell, ruft effect die Funktion setAppearancePreferences auf und aktualisiert die App.
 
 <!-- prettier-ignore -->
 ```diff:src/app/appearance.page.ts

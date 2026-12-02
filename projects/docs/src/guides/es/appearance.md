@@ -139,7 +139,7 @@ Aplique el ejemplo a su framework.
 
 ### Angular / Ionic 9
 
-Inicializa el modelo de Signal Forms a partir de las preferencias actuales. Cuando se realiza un cambio de configuración, los llamados a efectos utilizan setAppearancePreferences para aplicar el cambio en la aplicación.
+Inicializa el modelo de Signal Forms con las preferencias actuales. Cuando un interruptor actualiza el modelo, effect llama a setAppearancePreferences para aplicar el cambio en la aplicación.
 
 <!-- prettier-ignore -->
 ```diff:src/app/appearance.page.ts
@@ -287,4 +287,4 @@ En iOS, verifique la luz de OS con la aplicación oscura y la combinación opues
 
 Para las aplicaciones que imprimen o exportan PDFs, verifique si los cambios en la paleta de colores o en el modo claro/oscuro afectan los colores de salida. Utilice una paleta de impresión separada cuando sea necesario. Verifique los ajustes reales y las pantallas principales de la aplicación.
 
-Consulte la [referencia de colores dinámicos](/projects/capacitor-native-ui/docs/dynamic-colors) para conocer los mapas de colores.
+Consulte la [referencia de Dynamic Color](/projects/capacitor-native-ui/docs/dynamic-colors) para conocer los mapas de colores.

@@ -5,7 +5,7 @@ sourceRevision: "1d42db0eae1b4f0c818c9e4d650cf5bd2a46403333b4beef030648e10cb7798
 
 # Configurar Native UI en una aplicación Ionic
 
-Utilice esta guía para una aplicación Ionic con Capacitor 9 y el tema iOS 27. Para mantener su tema actual, siga [Configurar barras verticales con un tema existente](ionic-vertical-bars.md). Los controles ordinarios y las **barras verticales están habilitados por defecto**; el dispositivo determina si hay una barra vertical nativa disponible.
+Utilice esta guía para una aplicación Ionic con Capacitor 9 y el tema iOS 27. Para mantener su tema actual, siga [Configurar Vertical Bars con un tema existente](ionic-vertical-bars.md). Los controles ordinarios y **Vertical Bars están habilitados por defecto**; el dispositivo determina si hay una barra vertical nativa disponible.
 
 ## 1. Instala los paquetes
 

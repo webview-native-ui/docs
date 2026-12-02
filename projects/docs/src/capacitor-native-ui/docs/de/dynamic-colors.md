@@ -7,7 +7,7 @@ title: Android Dynamic Color
 
 <a id="android-dynamic-colors"></a>
 
-Dynamische Farben sind eine unterstützte, ausdrücklich zu aktivierende API. Lesen Sie die Material You-Palette des Geräts, ohne Native UI-Projektion zu aktivieren, das Activity-Theme zu ändern oder Wallpaper-/Speicherberechtigungen anzufordern. Zum Auslesen der Farben ist Ionic nicht erforderlich. App-lokale SwiftUI-/Compose-Erweiterungen bleiben experimentell; ihr Status ist davon unabhängig.
+Die API Android Dynamic Color muss ausdrücklich aktiviert werden. Lesen Sie die Material You-Palette des Geräts, ohne Native UI-Projektion zu aktivieren, das Activity-Theme zu ändern oder Wallpaper-/Speicherberechtigungen anzufordern. Zum Auslesen der Farben ist Ionic nicht erforderlich. App-lokale SwiftUI-/Compose-Erweiterungen bleiben experimentell; ihr Status ist davon unabhängig.
 
 ## Installieren und importieren
 

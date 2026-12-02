@@ -22,7 +22,7 @@ sourceRevision: "3bd549a3c1dbed82dc6a7a49de2e46052aa608d7be3ab8990828eba2fd5926c
 
 Ionic拥有深色调的选择。可以选择`dark.system.css`、`dark.class.css`或
 `dark.always.css` 调自 `@ionic/core/css/palettes/` 根据您的应用程序外观
-政策。[Android动态颜色](dynamic-colors.md)管理`ion-palette-dark`并使用
+政策。[Android Dynamic Color](dynamic-colors.md)管理`ion-palette-dark`并使用
 `dark.class.css`.
 
 ## 直接配置动画效果

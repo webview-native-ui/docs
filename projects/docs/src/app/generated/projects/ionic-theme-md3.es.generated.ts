@@ -221,7 +221,7 @@ export const PROJECT = {
     },
     {
       "title": "Colores dinámicos en Android",
-      "navTitle": "Colores dinámicos en Android",
+      "navTitle": "Android Dynamic Color",
       "slug": "dynamic-colors",
       "file": "dynamic-colors.md",
       "section": "Uso",

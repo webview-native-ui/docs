@@ -26,8 +26,7 @@ sourceRevision: "33b555b0e7274259d03606af6961c7544bc7bdb7b627bfad770bb27971da641
 [README](../README.md#installation)。其MD排版会自动包含在内；
 不需要额外的样式表、JavaScript初始化、类或清理操作。
 
-The theme sets `--ion-default-font` 日期 于 `html.md`. Ionic's `--ion-font-family`
-除非应用程序提供自己的默认值，否则将继续使用默认设置。
+主题在 `html.md` 上设置 `--ion-default-font`。Ionic 的 `--ion-font-family` 会使用该默认值，除非应用自行指定字体：
 
 ```css
 :root {

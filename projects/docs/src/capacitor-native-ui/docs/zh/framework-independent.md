@@ -11,9 +11,9 @@ sourceRevision: "3a1679e92af07ed14c86fa0f81437b411a992a45813a46c59c6543f142de928
 
 首先了解[投影的工作原理](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works)：HTML元素作为源，而原生控件或Web代理则负责其呈现。
 
-**垂直条是标准设置的一部分。**请遵循[垂直条的设备放置设置](#device-placement-for-vertical-bars)，同时执行以下第1至4步。无需固定放置偏好，可以直接使用第3步中的运行时配置。对于希望保留在网页上的按钮，请移除显性的标记。您不需要使用Ionic、`@rdlabo/ionic-theme-ios27`或`vertical-bars.css`。
+**Vertical Bars 是标准设置的一部分。**请遵循[Vertical Bars 的设备放置设置](#device-placement-for-vertical-bars)，同时执行以下第1至4步。无需固定放置偏好，可以直接使用第3步中的运行时配置。对于希望保留在网页上的按钮，请移除显性的标记。您不需要使用Ionic、`@rdlabo/ionic-theme-ios27`或`vertical-bars.css`。
 
-对于使用 `ion-tabs`、`ion-toolbar` 或其他具有自定义主题的 Ionic 组件的应用程序中的垂直条，请使用 [Ionic 垂直条设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#try-it-in-your-existing-ionic-app)。框架（Angular、React 或 Vue）本身并不决定使用哪种适配器。
+对于使用 `ion-tabs`、`ion-toolbar` 或其他具有自定义主题的 Ionic 组件的应用程序中的 Vertical Bars，请使用 [Ionic Vertical Bars 设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#try-it-in-your-existing-ionic-app)。框架（Angular、React 或 Vue）本身并不决定使用哪种适配器。
 
 ## 1. 安装插件
 
@@ -80,7 +80,7 @@ Foldable已经包含在第一步的标准安装中。请按照以下方式将其
 
 遵循[Foldable集成](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#with-application-owned-css-or-without-ionic)：
 
-1. Use Foldable 9.x. At application startup, subscribe to `layoutChange` **之前** 将每份报告改为: `resolveVerticalBarsLayout(Foldable)` 调自 `@webview-native-ui/capacitor-plugin/integration`.
+1. 使用 Foldable 9.x。应用启动时，在首次读取布局**之前**订阅 `layoutChange`，并使用 `@webview-native-ui/capacitor-plugin/integration` 提供的 `resolveVerticalBarsLayout(Foldable)` 解析每次收到的布局。
 2. 应用解析器的`edge`和`inset` **以及 `toolbarTop`** 通过应用程序现有的布局状态和CSS来实现。保留报告中的逻辑侧的内嵌，并将工具栏定位到报告中的原点。对于未定义的字段，保留你自己的默认值；不要自行设定设备尺寸。显示变化可能会改变`toolbarTop`的值，而不会改变边缘或内嵌，这就是为什么标准连接使用`layoutChange`的原因。
 3. 在不存在或无法使用的边缘上，恢复正常的间距，并调用 `shell.disableVerticalControlArea()`；当边缘恢复时，调用 `shell.enableVerticalControlArea()`。使用应用程序的布局更新来序列化这些更改。
 
@@ -108,7 +108,7 @@ Foldable已经包含在第一步的标准安装中。请按照以下方式将其
 
 ### 替代源根的应用
 
-只有当您的应用程序卸载或替换了这个根目录时，才保留可折叠的监听器句柄，并在调用`await shell.destroy()`之前将其移除。在替换运行时环境时，请参阅[运行时配置](configuration.md#common-configurations)。
+只有当您的应用程序卸载或替换了这个根目录时，才保留Foldable 的监听器句柄，并在调用`await shell.destroy()`之前将其移除。在替换运行时环境时，请参阅[运行时配置](configuration.md#common-configurations)。
 
 ## 可选的浏览器轨道预览
 

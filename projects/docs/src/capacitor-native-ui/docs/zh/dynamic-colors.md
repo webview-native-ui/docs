@@ -7,10 +7,7 @@ sourceRevision: "3d9cdf6921c1c187a0a76004aa608a2d818d1828b1bd1dd1c689b53da7492e8
 
 <a id="android-dynamic-colors"></a>
 
-Android Dynamic Color 选择入选 API。读取设备的素材 您调色板
-无需启用 Native UI 投影功能，无需更改活动主题，也无需进行其他操作。
-壁纸/存储权限。Ionic不需要读取颜色信息。应用本地存储。
-SwiftUI/Compose扩展仍处于实验阶段；其状态是独立的。
+Android Dynamic Color 是可按需使用的 API。应用可读取设备的 Material You 调色板，无需启用 Native UI 投影、更改 Activity 主题或申请壁纸及存储权限。读取颜色无需使用 Ionic。应用内的 SwiftUI/Compose 扩展仍为实验性功能。
 
 ## 安装和导入
 
@@ -60,11 +57,7 @@ if (result.available) {
 | Android 11及更早版本 | `{ available: false, systemDark }`                               |
 | iOS / 网页              | `{ available: false, systemDark }`，无需使用原生桥接进行读取 |
 
-`systemDark`是Android配置中的夜间模式标志。在iOS/Web平台上也有类似功能。
-从`prefers-color-scheme: dark`开始，或者当`matchMedia`不可用时为false。
-当`available`为false时，没有`light`或`dark`属性。请保持你的设置不变。
-应用程序现有的调色板。原生读取失败会拒绝该承诺；它们就是如此。
-已转换为 `available: false`。
+`systemDark` 表示 Android 配置中的夜间模式。在 iOS 和 Web 上，其值来自 `prefers-color-scheme: dark`；如果 `matchMedia` 不可用，则为 false。当 `available` 为 false 时，结果不包含 `light` 和 `dark`，请继续使用应用现有的调色板。如果原生读取失败，Promise 会被拒绝，不会返回 `available: false`。
 
 ### 颜色合同
 
@@ -77,7 +70,7 @@ if (result.available) {
 - 强调和前景角色，包括主要/次要/第三级容器。
 - 错误与错误容器对。
 - Surface、surface-container层级以及surface前景。
-- 大纲、不同版本的大纲、训练赛、逆角色和固定角色。
+- 轮廓（outline）、轮廓变体、遮罩（scrim）、反色和固定颜色角色。
 
 使用 `MaterialColorRole` 表示角色名称，使用 `materialColorRoles` 来枚举这些角色。
 支持的名称。保留如`primary`这样的背景/前景对。
@@ -87,8 +80,7 @@ if (result.available) {
 
 ## 观察变化并进行清理
 
-`addDynamicColorListener(listener: () => void)` 返回一个承诺，用于...
-`PluginListenerHandle` 的 `remove(): Promise<void>` 方法。
+`addDynamicColorListener(listener: () => void)` 返回一个 Promise。其结果为 `PluginListenerHandle`，可调用该句柄的 `remove(): Promise<void>` 方法移除监听器。
 
 Android会在活动恢复和配置发生变化时发出通知。通知
 意味着**重新阅读**，而不是说颜色一定改变了。它不包含

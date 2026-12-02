@@ -11,8 +11,8 @@ sourceRevision: "41d31027302afd3d1102af693adae6b78d3f7c94305b4881ef4826216795921
 查看。这个共享监控器为所有注册项提供了覆盖决策。
 
 应用程序使用此适配器与启用了 Engine 的插件一起使用。插件作者首先
-通过[电容器](../getting-started/capacitor.md)进行集成
-[Cordova](../getting-started/cordova.md) 指南。非离子型应用程序使用自己的
+通过[Capacitor](../getting-started/capacitor.md)进行集成
+[Cordova](../getting-started/cordova.md) 指南。不使用 Ionic 的应用使用自己的
 生命周期通知，请勿安装此适配器。
 
 `/ionic`入口点提供了共享框架集成功能。它遵循Ionic的规范。

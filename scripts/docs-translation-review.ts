@@ -28,7 +28,13 @@ function protectedCode(markdown: string): string[] {
       /^#{3,4}[ \t]+(?:`(?:method|interface|type alias|enum|class|component|directive|function|module|command|stylesheet|rule)`[ \t]+(.+)|([\w$.]+\([^\n]*\)))[ \t]*$/gm,
     ),
   ].map((match) => match[1] ?? match[2]);
-  return [...inline, ...htmlCode, ...signatures].sort();
+  // Docgen also emits plain Markdown method names and signatures in interface tables.
+  const tableMethods = [
+    ...prose.matchAll(
+      /^\|[ \t]*\*\*([\w$]+)\*\*[ \t]*\|[ \t]*(\([^|\n]*?\)[ \t]*(?:=&gt;|=>)[^|\n]+?)\s*\|/gm,
+    ),
+  ].map((match) => `${match[1]} ${match[2].trim()}`);
+  return [...inline, ...htmlCode, ...signatures, ...tableMethods].sort();
 }
 
 function assertProtectedCode(english: string, translated: string, context: string): void {

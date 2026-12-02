@@ -5,7 +5,7 @@ sourceRevision: "54d521aeb1c1b1bf071a735248e42100c3f0f096e00fb143422a93a46407287
 
 # Añada Native UI a su tema.
 
-Para una interfaz de usuario nativa para iOS y colores dinámicos para Android, utilice la configuración [WebView Native UI Standard](https://webview-native-ui.com/standard-setup). Esta página añade una interfaz de usuario nativa a un tema iOS existente.
+Para una interfaz de usuario nativa para iOS y Android Dynamic Color, utilice la configuración [WebView Native UI Standard](https://webview-native-ui.com/standard-setup). Esta página añade una interfaz de usuario nativa a un tema iOS existente.
 
 ¿Ya está utilizando `@rdlabo/ionic-theme-ios27` en una aplicación Capacitor? Agregue controles nativos para iOS mientras mantiene los estilos de su tema, el contenido web y el enrutamiento. Los controles, navegadores y Android no compatibles conservarán su apariencia web.
 
@@ -23,7 +23,7 @@ El tema y Native UI están versiónados de forma independiente. Instale la versi
 npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable@9
 ```
 
-Conserva la hoja de estilo de la [configuración del tema](setup.md), que incluye el diseño de barras verticales. Utiliza Foldable 9.x con Capacitor 9. El descubrimiento de plugins en Capacitor requiere una dependencia directa; la copia instalada únicamente a través del tema no registra el plugin nativo.
+Conserva la hoja de estilo de la [configuración del tema](setup.md), que incluye el diseño de Vertical Bars. Utiliza Foldable 9.x con Capacitor 9. El descubrimiento de plugins en Capacitor requiere una dependencia directa; la copia instalada únicamente a través del tema no registra el plugin nativo.
 
 ## 2. Habilitar controles nativos
 

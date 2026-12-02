@@ -13,7 +13,7 @@ Comencemos con [cómo funciona la proyección](https://webview-native-ui.com/pro
 
 **Vertical Bars forma parte de la configuración estándar.** Siga las [instrucciones de colocación en el dispositivo](#device-placement-for-vertical-bars), junto con los pasos 1–4 a continuación. Reutilice el tiempo de ejecución del paso 3 sin una preferencia fija de colocación. Elimine los marcadores explícitos de los botones que desee mantener en la web. No necesita Ionic, `@rdlabo/ionic-theme-ios27`, ni `vertical-bars.css`.
 
-Para los barras verticales en una aplicación que utiliza `ion-tabs`, `ion-toolbar` u otras componentes de Ionic con un tema personalizado, utilice la [configuración de Barras Verticales de Ionic](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#try-it-in-your-existing-ionic-app). El framework (Angular, React o Vue) por sí solo no determina qué adaptador utilizar.
+Para usar Vertical Bars en una aplicación que utiliza `ion-tabs`, `ion-toolbar` u otras componentes de Ionic con un tema personalizado, utilice la [configuración de Vertical Bars de Ionic](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#try-it-in-your-existing-ionic-app). El framework (Angular, React o Vue) por sí solo no determina qué adaptador utilizar.
 
 ## 1. Instale el plugin
 

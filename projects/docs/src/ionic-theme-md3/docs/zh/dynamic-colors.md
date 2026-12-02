@@ -87,8 +87,7 @@ await theme.destroy(); // Unsubscribe and restore original root properties/class
 - `light`：即使设备切换到暗模式，也能保持明亮。
 - `dark`：即使设备切换到光线较暗的环境，仍然保持深色状态。
 
-原生简历/配置事件、文档简历/可见性以及浏览器
-外观变化会触发刷新。并发请求共享一个桥接读取。
+原生应用恢复运行或配置发生变化、文档恢复运行或可见性改变，以及浏览器外观变化都会触发刷新。并发请求共享一个桥接读取。
 两种方案会一起获取；未改变的调色板将跳过转换。
 未更改的属性会跳过CSS重写。刷新错误会保留最后生效的状态。
 调色板。自动刷新失败时会触发`onError`事件；调用者可以手动调用`theme.refresh()`来手动处理这种情况。
@@ -103,7 +102,7 @@ await theme.destroy(); // Unsubscribe and restore original root properties/class
 
 当`available`为false时，控制器会保留/恢复应用程序的状态。
 在仍然管理所选外观的同时，使用调色板。初始化失败
-拒绝了 `enableDynamicColors()` 的承诺，并清理了监听器；`onError`
+会使 `enableDynamicColors()` 返回的 Promise 被拒绝，并清理了监听器；`onError`
 处理自动刷新错误，而不处理初始化或显式的`refresh()`调用。
 不要让第二个外观控制器编写相同的基础类/属性。
 可选的`document`选项用于指定特定的浏览器文档。
@@ -182,9 +181,7 @@ CI 通过了 34 个单元测试和 265 个端到端测试，没有出现异常�
 
 历史集成测量（非完整主题接受度；参见[Android 16评估证据](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android16-2026-11-07.md)）。在Android 15（API 35）模拟器上验证：两种原生方案与应用方案一致。
 Ionic令牌；系统外观遵循Android风格；明确支持明暗模式
-在 OS 的变更中进行了修复。浏览器端의 E2E测试同样遵循相同的外观策略。单元测试
-封面更改了调色板，简历/配置通知，飞行中的无效处理
-未更改的更新抑制、错误以及清理操作。
+在 OS 的变更中进行了修复。浏览器 E2E 测试验证同一套外观策略。单元测试覆盖调色板变化、应用恢复运行和配置变化的通知、请求执行期间失效、跳过无变化的更新、错误处理和资源清理。
 
 在那次历史性的集成测试中，扩展的46角色API得到了验证。
 在 Android 模拟器中：每个原生角色都匹配了其 `--md-sys-color-*` 值。Ionic 8 和 9 的浏览器测试仅涵盖 Ionic 版本。

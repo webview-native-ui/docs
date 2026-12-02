@@ -12,7 +12,7 @@ Vista. Este monitor compartido proporciona esa decisión de cobertura para todas
 
 Las aplicaciones utilizan este adaptador con un plugin habilitado para Engine. Los autores del plugin primero
 Integra a través de [Capacitor](../getting-started/capacitor.md) o
-Guía de [Cordova](../getting-started/cordova.md). Las aplicaciones no iónicas utilizan sus propias
+Guía de [Cordova](../getting-started/cordova.md). Las aplicaciones que no usan Ionic utilizan sus propias
 Notificaciones de ciclo de vida y no instale este adaptador.
 
 El punto de entrada `/ionic` proporciona la integración de un framework compartido. Observa Ionic.

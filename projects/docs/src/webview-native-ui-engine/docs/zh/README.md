@@ -31,7 +31,7 @@ sourceRevision: "7ebbbea5c8145b6a73f8cdfac9b5d8cadb68978b49eed9a627ab79c91761a37
 请阅读[基本初始化](getting-started/initialization.md)以了解最小调用方式。
 并且需要输入一些信息。然后选择一个平台-框架指南：
 
-- [电容器插件](getting-started/capacitor.md)：依赖项、原生插件钩子、事件转发和清理。
+- [Capacitor 插件](getting-started/capacitor.md)：依赖项、原生插件钩子、事件转发和清理。
 - [Cordova插件](getting-started/cordova.md)：与Cordova启动和资源处理相关的相同注册过程。
 
 两条路线都不需要第二个应用端的 Engine 包装器或高级功能。

@@ -97,7 +97,7 @@ Elija el comportamiento de desplazamiento de la hoja con `expandToScroll`:
 | Configuración          | Apariencia del iPad                               | Desplazamiento y ajuste de tamaño                                                                                                                                     |
 | ---------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `false`          | Cantos inferiores flotantes y un espacio inferior de 20px. | El contenido se desplaza dentro del punto de interrupción actual; al arrastrar el control, se ajusta el tamaño de la hoja. Ionic ajusta el tamaño de la página visible en cada punto de interrupción, de modo que el CSS pueda estilizarla. |
-| `true` (predeterminado) | Diseño de Ionics con el elemento inferior adjunto.               | Comportamiento de expansión por desplazamiento.                                                                                                                                 |
+| `true` (predeterminado) | Diseño de Ionic con el elemento inferior adjunto.               | Comportamiento de expansión por desplazamiento.                                                                                                                                 |
 
 ## Posición de la barra de tabuladores
 

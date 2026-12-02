@@ -167,7 +167,7 @@ const buttons = [
 
 ## 精简标题中的经典搜索栏
 
-The theme gives iOS search bars the iOS 26 appearance by default. Add `.searchbar-classic` 中大标题下显示的查找字段 `ion-header` 与 `collapse="condense"`. It uses the conventional filled iOS appearance and collapses with the large title instead of remaining in the fixed header.
+默认情况下，iOS 搜索栏采用 iOS 26 的外观。如果设置了 `collapse="condense"`，可以在 `ion-header` 大标题下方的搜索框上添加 `.searchbar-classic`。搜索框将采用传统的 iOS 填充样式，并随大标题一起收起。
 
 将其放在一个带有颜色的工具栏中，例如 `color="light"`；经典的背景颜色是根据该颜色的对比度值来确定的。
 

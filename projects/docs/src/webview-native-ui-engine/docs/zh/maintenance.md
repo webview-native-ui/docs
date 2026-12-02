@@ -18,7 +18,7 @@ sourceRevision: "5a3174b50ea047c18e35195e9d624a4c6dcd96189d08997b0fde00c9401eef6
 - `src/projection/`: 图像传递、投影所有权、事件和样式。
 - `src/dom/`: 几何形状、滚动、可见性以及覆盖层的协调。
 
-`npm run build` 捆包 `src/native/bootstrap.ts` 与 `runtime/native-ui-engine.js`共享 WebView 运行时间 。 Android 此文件作为资产直接被软件包。 构建还将其复制到 `ios/Sources/WebViewNativeUIEngine/Resources` 因为 SwiftPM 目标目录内需要资源。 开发过程中, 两个生成的文件都被忽略, 并包含在发布标签中 。 SwiftPM 消费者不需要 Node.js。 运行 `npm run build` 在建立源检出前 Xcode编辑 TypeScript 源, 既不是生成的文件; CI 检查更新并核查运行时间 npm 和马文档案。
+`npm run build` 将 `src/native/bootstrap.ts` 打包为共享的 WebView 运行时 `runtime/native-ui-engine.js`。Android 直接将它作为资源打包。SwiftPM 要求资源位于目标目录内，因此构建过程还会将它复制到 `ios/Sources/WebViewNativeUIEngine/Resources`。开发时这两个生成文件都由 Git 忽略，但发布标签会包含它们，因此使用 SwiftPM 时无需安装 Node.js。从源码用 Xcode 构建前，请先运行 `npm run build`。请修改 TypeScript 源文件。CI 会重新生成运行时，并验证 npm 和 Maven 包中的文件。
 
 测试遵循它们所保护的职责：
 
@@ -69,7 +69,7 @@ xcodebuild -project ios/Tests/NativeUIControlsHostedTests.xcodeproj -scheme Nati
 
 ## Maven发布
 
-下 `Native UI Engine Maven Release` 以精确的引擎软件包版本在发布标签上手动发送工作流程。 `Native UI Engine` CI符号 。 AARKotlin 生成的源档案 API 和 Maven 文档元数据, 上传一次, 当中央报告时完成 `PUBLISHING` 或 `PUBLISHED`部署情况 ID 和状态变化记录在运行摘要中。 `PUBLISHING` 意指验证通过并被中央接受的发布;它不能保证手工艺品已经可以下载。此工作流程不等待分发。 npm 此工作流程的释放检查是否成功, 以确认准确发布承诺; 它不会等待 Maven Central 发布 。 现有的坐标从未被覆盖; 如果上传时间过后, 在采取进一步行动之前先检查在 Central 的记录部署 。
+在发布标签上手动运行 `Native UI Engine Maven Release` 工作流，并指定准确的 Engine 包版本。标签对应的提交必须先通过 `Native UI Engine` CI。工作流对 AAR、源码归档、生成的 Kotlin API 文档和 Maven 元数据进行签名，只上传一次。Central 报告 `PUBLISHING` 或 `PUBLISHED` 时工作流结束，运行摘要会记录部署 ID 和状态变化。`PUBLISHING` 表示 Central 已验证并接受发布，文件可能仍在分发。npm 发布前会检查同一提交的工作流是否成功，无需等待 Maven Central 分发完成。已发布的坐标不会被覆盖；如果上传超时，请先在 Central 中查看此次部署的状态。
 
 通过 `CENTRAL_USERNAME`、`CENTRAL_PASSWORD`（中央用户的令牌）、`MAVEN_SIGNING_KEY`（ASCII-armored 私钥）和 `MAVEN_SIGNING_PASSWORD` 配置仓库的 Actions 密钥。签名公钥必须对中央用户可用。GitHub 密钥仅适用于此仓库。
 

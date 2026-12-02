@@ -59,7 +59,7 @@ document.addEventListener('deviceready', async () => {
 
 当应用程序不再使用 Native UI时，调用 `await nativeUI.destroy()`。在诊断 Web 回退时，检查 `nativeUI.getStatus()`。在 iOS 上，请在 CSS 中提供安全区域间距，例如 `env(safe-area-inset-top)`；自动的滚动视图内嵌功能已禁用。
 
-For an ESM application, import `enableNativeUI` 调自 `@webview-native-ui/cordova-plugin/core` for standard HTML, or from `@webview-native-ui/cordova-plugin` for Ionic. Use one runtime entry style. Do not mix npm startup with `window.NativeUI` 启动 。
+在 ESM 应用中，使用标准 HTML 时，从 `@webview-native-ui/cordova-plugin/core` 导入 `enableNativeUI`；使用 Ionic 时，从 `@webview-native-ui/cordova-plugin` 导入。请选择一种启动方式，避免同时通过 npm 和 `window.NativeUI` 启动。
 
 ## Android Dynamic Color
 

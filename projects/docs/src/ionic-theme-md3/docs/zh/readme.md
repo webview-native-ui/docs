@@ -9,7 +9,7 @@ sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b2
 
 [设置主题](https://webview-native-ui.com/projects/ionic-theme-md3/docs/setup) · [尝试浏览器演示](https://ionic-theme-md3.rdlabo.dev/)
 
-The setup guide shows Ionic 9. On Ionic 8 (8.8.0 or later), Angular apps import `provideIonicAngular` 调自 `@ionic/angular/standalone`.
+安装指南以 Ionic 9 为例。使用 Ionic 8（8.8.0 或更高版本）的 Angular 应用应从 `@ionic/angular/standalone` 导入 `provideIonicAngular`。
 
 <!-- rdlabo-docs-pick -->
 
@@ -35,7 +35,7 @@ The setup guide shows Ionic 9. On Ionic 8 (8.8.0 or later), Angular apps import 
 
 - [结合 MD3 和 iOS 27](https://webview-native-ui.com/projects/ionic-theme-md3/docs/configuration#use-md3-and-ios-27-together) — 在 Ionic 的不同模式中共享标记。
 - [配置](https://webview-native-ui.com/projects/ionic-theme-md3/docs/configuration) — 单独的样式表、动画以及现有的模式选择。
-- [Android动态颜色](https://webview-native-ui.com/projects/ionic-theme-md3/docs/dynamic-colors) — 可选的Material You设置、明暗外观、生命周期和角色映射。
+- [Android Dynamic Color](https://webview-native-ui.com/projects/ionic-theme-md3/docs/dynamic-colors) — 可选的Material You设置、明暗外观、生命周期和角色映射。
 - [颜色系统](https://webview-native-ui.com/projects/ionic-theme-md3/docs/color-system) — Ionic调色板默认值，可选的Material角色和组件颜色分配。
 - [Android 设置外观](https://webview-native-ui.com/projects/ionic-theme-md3/docs/android-settings) — 默认几何尺寸、CSS 字体默认设置以及 Ionic 的自定义设置。
 - [使用 ion-item-group](https://webview-native-ui.com/projects/ionic-theme-md3/docs/using-ion-item-group) — 适用于 iOS 27 和 MD3 的共享 inset-list 标记。

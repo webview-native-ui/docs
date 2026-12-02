@@ -1,11 +1,13 @@
 ---
 title: "Extensiones de Native UI locales a la aplicación (experimental)"
 sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
+headingAliases:
+  "2b.-registro-de-contenido-compuesto-en-android": "2b.-registrar-contenido-de-compose-en-android"
 ---
 
 > **Experimental:** La API de la extensión, las interfaces de registro nativas y el comportamiento pueden cambiar en futuras versiones. Esto aplica tanto a las extensiones SwiftUI como a las de Kotlin/Compose, incluyendo la ubicación de `element` y `tab-accessory`.
 
-Una extensión proyecta su Web existente UI en una vista SwiftUI en contenido iOS o Jetpack Compose en Android. Mantenga ambas definiciones en su aplicación: no se requiere paquete npm, biblioteca separada, o plugin Capacitor. El elemento Web sigue siendo la fuente de verdad y la copia UI.
+Una extensión proyecta la interfaz web existente en una vista de SwiftUI en iOS o en contenido de Jetpack Compose en Android. Las definiciones se mantienen en la aplicación, sin necesidad de añadir un paquete npm, una biblioteca independiente ni un plugin de Capacitor. El elemento web sigue siendo la fuente de verdad y la interfaz de respaldo.
 
 Las extensiones utilizan el mismo [modelo de proyección](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works) que los controles integrados. Defina los datos y las acciones del DOM que se expondrán, y luego proporcione su presentación nativa.
 
@@ -113,9 +115,9 @@ struct CounterView: View {
 
 Llame a `registerAppNativeUI()` una vez desde `application(_:didFinishLaunchingWithOptions:)`, antes de que JavaScript active el shell. Gestione un error de registro allí; los nombres duplicados o vacíos serán rechazados. La fuente de Swift se compila en la aplicación, por lo que agregar o cambiar una vista requiere una reinstalación de iOS. El registro es una configuración sincrónica, no una comandación de bridge nativo.
 
-## 2b. Registro de contenido compuesto en Android
+## 2b. Registrar contenido de Compose en Android
 
-Android solo admite **extensión de elementos**. Los controles estándar de Ionic y HTML permanecen en la web, incluyendo los botones marcados de forma explícita. Las barras verticales nativas y el `tab-accessory` son características de iOS; Android puede combinar un marco web con extensión de elementos. El mismo lector de DOM, propiedades, objetivos de acción y `markForCheck()` funcionan en ambas plataformas.
+Android solo admite **extensión de elementos**. Los controles estándar de Ionic y HTML permanecen en la web, incluyendo los botones marcados de forma explícita. Las barras nativas de Vertical Bars y el `tab-accessory` son características de iOS; Android puede combinar un marco web con extensión de elementos. El mismo lector de DOM, propiedades, objetivos de acción y `markForCheck()` funcionan en ambas plataformas.
 
 Ejecute `npx cap sync android`, luego agregue el compilador Compose al archivo de compilación raíz. Capacitor 9 utiliza AGP 9.4.1 con Kotlin 2.2.10 integrado.
 
@@ -188,7 +190,7 @@ class App : Application() {
 
 El tamaño y la posición del host Compose se determinan a partir del rectángulo del DOM de origen. `context.sourceFrame` contiene píxeles CSS; `sourceFrameInDp` contiene el valor en dp de Compose, con `dpPerCSSPixel` como factor de conversión. `sourceID` y `viewportWidth` describen la fuente y la ventana de visualización actuales. `rtl` también se aplica a través de `LocalLayoutDirection`; utilice `dark` para seleccionar el tema de Compose de su aplicación. No aplique nuevamente los valores `x` y `y` de la fuente dentro de su contenido.
 
-La función `decode` se ejecuta antes de aceptar la proyección. Si esta función genera un error, esa fuente permanece en la web. Los nombres de registro vacíos o duplicados son rechazados. El contenido compuesto posee su propio estilo y accesibilidad. Reconstruye la aplicación Android después de cambiar el código Kotlin.
+La función `decode` se ejecuta antes de aceptar la proyección. Si esta función genera un error, esa fuente permanece en la web. Los nombres de registro vacíos o duplicados son rechazados. El contenido de Compose define su propio estilo y su accesibilidad. Reconstruye la aplicación Android después de cambiar el código Kotlin.
 
 ## 3. Habilitar con definiciones locales
 

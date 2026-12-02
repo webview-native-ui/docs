@@ -49,11 +49,11 @@ El motor es compatible con **iOS y Android**. Ionic y Angular son opcionales. Co
 | Comience aquí.                                                                                                                  | ¿Por qué?                                                                                   |
 | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | [Inicialización básica](https://webview-native-ui.com/projects/webview-native-ui-engine/docs/getting-started/initialization) | Regístrese de una vista nativa y su contenedor DOM con la configuración mínima requerida.         |
-| [Guía de configuración del plugin Capacitor](https://webview-native-ui.com/projects/webview-native-ui-engine/docs/getting-started/capacitor)    | Conecte el Motor a un plugin Capacitor existente.                                   |
+| [Guía de configuración del plugin Capacitor](https://webview-native-ui.com/projects/webview-native-ui-engine/docs/getting-started/capacitor)    | Conecte el Engine a un plugin Capacitor existente.                                   |
 | [Guía de plugins Cordova](https://webview-native-ui.com/projects/webview-native-ui-engine/docs/getting-started/cordova)        | Utilice el mismo ciclo de vida a través de los ganchos nativos de Cordova.                                |
 | [Documentación](https://webview-native-ui.com/projects/webview-native-ui-engine/docs/overview)                              | Encuentre los ajustes opcionales, el renderizador APIs y la referencia relacionada con el problema que necesita resolver. |
 
-Utilice versiones de la motor correspondientes en las dependencias de npm y las dependencias nativas, y mantenga los archivos de bloqueo de dependencias para construcciones reproducibles. La ubicación en Android requiere una versión superior a la API 23, y las instantáneas compuestas están disponibles a partir de la API 26+.
+Utilice la misma versión del Engine en las dependencias de npm y las dependencias nativas, y mantenga los archivos de bloqueo de dependencias para construcciones reproducibles. En Android, el posicionamiento requiere API 23 o posterior, y las capturas compuestas están disponibles a partir de API 26.
 
 ## Integración Ionic opcional
 
@@ -73,6 +73,6 @@ Para el desarrollo, verificación y publicación de repositorios, consulte [Desa
 
 ## Licencia
 
-[MIT](LICENSE). El uso comercial, la modificación y la redistribución están permitidos, siempre y cuando se cumplan los requisitos de notificación y atribución establecidos en la licencia. La licencia del Motor no modifica las licencias de las aplicaciones o complementos que dependen de él.
+[MIT](LICENSE). El uso comercial, la modificación y la redistribución están permitidos, siempre y cuando se cumplan los requisitos de notificación y atribución establecidos en la licencia. La licencia del Engine no modifica las licencias de las aplicaciones o complementos que dependen de él.
 
 Para los límites de tiempo de ejecución de control compartido y adaptadores opcionales, consulte [controles compartidos](https://webview-native-ui.com/projects/webview-native-ui-engine/docs/controls).

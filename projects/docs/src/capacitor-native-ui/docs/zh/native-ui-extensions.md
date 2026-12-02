@@ -1,11 +1,13 @@
 ---
 title: "应用内 Native UI 扩展（实验性）"
 sourceRevision: "246af58998f592bee0272edf1947c99830c6318773a8a7b55f2897914351adf3"
+headingAliases:
+  "2b.-%E5%9C%A8-android-%E4%B8%8A%E6%B3%A8%E5%86%8C%E5%90%88%E6%88%90%E5%86%85%E5%AE%B9": "2b.-%E5%9C%A8-android-%E4%B8%8A%E6%B3%A8%E5%86%8C-compose-%E5%86%85%E5%AE%B9"
 ---
 
 > **实验性版本：** 扩展API、原生注册接口以及行为可能在未来的版本中发生变化。这适用于SwiftUI和Kotlin/Compose扩展，包括`element`和`tab-accessory`的布局方式。
 
-您现有的网络的扩展工程 UI a 中 SwiftUI 视图 iOS 或 Jetpack Compose 内容内容的 Android。在应用程序中保留两个定义:否 npm 软件包,单独的库,或 Capacitor 需要插件插件。 Web 元素仍然是真理和后退的来源 UI.
+扩展可将现有 Web 界面投影为 iOS 上的 SwiftUI 视图或 Android 上的 Jetpack Compose 内容。两端的定义都放在应用中，无需额外的 npm 包、独立库或 Capacitor 插件。Web 元素仍是状态来源，并在原生视图不可用时提供界面。
 
 扩展模块使用与内置控件相同的[投影模型](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works)。定义要暴露的DOM数据和操作，然后提供它们的原生呈现方式。
 
@@ -23,7 +25,7 @@ npm install @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-folda
 - **iOS:** 请使用您的 Capacitor iOS 项目、Xcode 26 及以上版本，以及 iOS 26 及以上版本的设备或模拟器。按照步骤 1 [SwiftUI 注册](#2a-register-a-swiftui-view-on-ios)，以及步骤 3–4 进行操作。若需使用标准控件，请参考 [Ionic 设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup) 或 [HTML 设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent)。
 - **两者：** 共享第一步中的DOM读取器，并在每个平台上注册相同名称的本地内容。
 
-The TypeScript examples below use the Ionic entry. Without Ionic, import both `defineNativeUI` 和 `enableNativeUI` 调自 `@webview-native-ui/capacitor-plugin/core`.
+下面的 TypeScript 示例使用 Ionic 入口。未使用 Ionic 时，请从 `@webview-native-ui/capacitor-plugin/core` 导入 `defineNativeUI` 和 `enableNativeUI`。
 
 ## 1. 定义DOM读取器
 
@@ -113,7 +115,7 @@ struct CounterView: View {
 
 调调 `registerAppNativeUI()` 一次从 `application(_:didFinishLaunchingWithOptions:)`, before JavaScript enables the shell. Handle a registration error there; duplicate or empty names are rejected. Swift source is compiled into the app, so adding or changing a View requires an iOS rebuild. Registration is synchronous setup, not a native bridge command.
 
-## 2b. 在 Android 上注册合成内容
+## 2b. 在 Android 上注册 Compose 内容
 
 Android仅支持**元素扩展**。标准的Ionic和HTML控件仍保留在Web端，包括明确标记的按钮。Native Vertical Bars和`tab-accessory`是iOS的功能；Android可以将Web侧栏与元素扩展相结合使用。相同的DOM读取器、属性、动作目标以及`markForCheck()`在两种平台上都能正常工作。
 
@@ -188,7 +190,7 @@ class App : Application() {
 
 shell的尺寸和位置决定了Compose宿主在源DOM矩形中的位置。`context.sourceFrame`包含CSS像素；`sourceFrameInDp`包含Compose的dp值，其中`dpPerCSSPixel`是转换因子。`sourceID`和`viewportWidth`描述了当前的源和视口。`rtl`也是通过`LocalLayoutDirection`来控制的；使用`dark`可以选择应用程序的Compose主题。在内容内部不要再使用`x`和`y`来定位源元素。
 
-`decode` 回调在接收投影数据之前运行。如果它抛出异常，那么该数据将保留在 Web 上。空或重复的注册名称将被拒绝。复合内容拥有自己的样式和可访问性。在修改 Kotlin 代码后，需要重新构建 Android 应用。
+`decode` 回调在接收投影数据之前运行。如果它抛出异常，那么该数据将保留在 Web 上。空或重复的注册名称将被拒绝。Compose 内容自行定义样式和无障碍行为。在修改 Kotlin 代码后，需要重新构建 Android 应用。
 
 ## 3. 使用本地定义进行启用
 

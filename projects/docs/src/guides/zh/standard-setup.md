@@ -5,7 +5,7 @@ sourceRevision: 'abb75b024b51885de9ea9799ae3e91d6197d6a019ed8b72dffb9e1f881b561c
 
 # 配置 Ionic 应用
 
-为现有的 Ionic + Capacitor 应用配置主题：iOS 默认使用 iOS 26 主题，支持相应特性的浏览器使用 iOS 27 样式，Android 则使用 Material Design 3。本指南还介绍如何接入 iOS 原生控件、iPhone Duo 的 Vertical Bars 和 Android 动态配色。
+为现有的 Ionic + Capacitor 应用配置主题：iOS 默认使用 iOS 26 主题，支持相应特性的浏览器使用 iOS 27 样式，Android 则使用 Material Design 3。本指南还介绍如何接入 iOS 原生控件、iPhone Duo 的 Vertical Bars 和 Android Dynamic Color。
 
 ## 1. 安装软件包
 
@@ -251,7 +251,7 @@ SwiftPM会自动解析Engine。现有的CocoaPods项目使用[原生项目设置
 
 ## 5. 验证集成情况
 
-iOS原生控件需要iOS 26及以上版本以及Xcode 26及以上版本。Android动态色彩功能需要Android 12及以上版本；旧设备将保留默认调色板。原生垂直条渲染还需要[支持的设备与操作系统](/projects/capacitor-native-ui/docs/vertical-bars#native-rendering)。
+iOS原生控件需要iOS 26及以上版本以及Xcode 26及以上版本。Android Dynamic Color 功能需要Android 12及以上版本；旧设备将保留默认调色板。原生垂直条渲染还需要[支持的设备与操作系统](/projects/capacitor-native-ui/docs/vertical-bars#native-rendering)。
 
 通过设置，已启用了对支持的Ionic控件和设备布局更新的原生展示功能。请使用现有的屏幕和处理器来验证它们；无需添加工具栏操作、自定义组件或布局预览代码。
 
@@ -316,4 +316,4 @@ typeof window.inspectNativeUI;
 
 ## 单个选项
 
-如果没有这些主题，对于原生UI，请使用[现有主题设置](/projects/capacitor-native-ui/docs/ionic-vertical-bars)或[HTML设置](/projects/capacitor-native-ui/docs/framework-independent)。有关外观偏好设置和颜色映射，请参阅[动态颜色](/projects/capacitor-native-ui/docs/dynamic-colors)；有关原生UI选项，请参阅[配置](/projects/capacitor-native-ui/docs/configuration)；有关现有集成，请参阅[迁移](/projects/capacitor-native-ui/docs/migration)。
+如果没有这些主题，对于原生UI，请使用[现有主题设置](/projects/capacitor-native-ui/docs/ionic-vertical-bars)或[HTML设置](/projects/capacitor-native-ui/docs/framework-independent)。有关外观偏好设置和颜色映射，请参阅[Dynamic Color](/projects/capacitor-native-ui/docs/dynamic-colors)；有关原生UI选项，请参阅[配置](/projects/capacitor-native-ui/docs/configuration)；有关现有集成，请参阅[迁移](/projects/capacitor-native-ui/docs/migration)。

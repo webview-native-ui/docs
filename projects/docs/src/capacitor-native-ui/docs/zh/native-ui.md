@@ -22,7 +22,7 @@ npm install @webview-native-ui/capacitor-plugin@next @rdlabo/ionic-theme-ios27@n
 npx cap sync ios
 ```
 
-请先使用[标准配置](setup.md)。其主题预设、设备服务和单次启动调用默认包含垂直条。以下是运行时API参考，而非另一次启动调用：
+请先使用[标准配置](setup.md)。其主题预设、设备服务和单次启动调用默认包含 Vertical Bars。以下是运行时API参考，而非另一次启动调用：
 
 ```ts
 import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
@@ -66,7 +66,7 @@ await enableNativeUI({ stopScrollOnActivate: false });
 
 这是一个可选的功能。普通的`@rdlabo/ionic-theme-ios27`主题入口点不会导入Capacitor。原生运行时的入口点需要`@capacitor/core`，包括浏览器构建中的入口点。当`@webview-native-ui/capacitor-plugin`是Capacitor项目的直接依赖时，即使应用程序没有调用`enableNativeUI()`，Capacitor的同步功能仍然会检测并构建原生资源。
 
-每个源元素的计算样式都解决了原生明暗外观的问题。有关主题继承、优先级、实时更新以及共享的垂直条行为，请参阅[明暗外观](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance)。
+每个源元素的计算样式都解决了原生明暗外观的问题。有关主题继承、优先级、实时更新以及共享的 Vertical Bars 行为，请参阅[明暗外观](https://webview-native-ui.com/projects/capacitor-native-ui/docs/appearance)。
 
 ## 连接恢复
 
@@ -261,7 +261,7 @@ Web主题的标准外观目标包括：
 
 ### 表单和片段值
 
-For forms, retain `ion-button type="submit"` and the form's existing submit handler. An external form is still passed as `[form]="formRef"`. The plugin does not call `form.submit()`, add a second submit path or change Angular form ownership. Segment values retain their original type because the original `ion-segment-button` is clicked; programmatic value changes do not emit a synthetic `ionChange`.
+表单应保留 `ion-button type="submit"` 和已有的提交处理程序。如果按钮位于表单外，继续使用 `[form]="formRef"` 关联表单。插件不会调用 `form.submit()`、添加第二条提交路径或改变 Angular 对表单的控制。分段控件通过点击原有的 `ion-segment-button` 保留值的类型；通过代码修改值不会触发合成的 `ionChange` 事件。
 
 ### 文本和插图
 
@@ -283,7 +283,7 @@ Search registration does not bypass placement restrictions. Its searchbar and cl
 
 开启搜索保留了选中的 Ionic 标签, 并且不会自动显示键盘( `automaticallyActivatesSearch` 停止运行) 。 关闭键盘时, 输入字段或拨打 `ion-searchbar.setFocus()` 。 在进行搜索的同时, Native UI 冻结了网络布局投影, 并将Capacitor 键盘调整为 `none` ; UIKit 在会话期间拥有制表/ 搜索铬, 但没有设置框架。 关闭搜索将普通标签恢复到源位置 。 普通本地标签保持乐观选择, 直到 Web `selected` 状态赶上为止 。 输入事件和应用程序 `value` 更新会持续到桥另一端搜索结束 。 触发器解析 SVG 、 无障碍标签和搜索图标预测从 Ionic10 开始, 包括 `ion-icon name` 。
 
-Native edits pass through Ionic's input handlers, preserving `ionInput`  ⁇  `ionChange`, `ionFocus`, `ionBlur`,和 `ionClear`方案 `value` 更改不发布 `ionInput`; 区分同步应用校正和固定的本地输入。 土著编辑拥有标记文字和关节。 通过页脚的密切动作返回时保留了值,不释放 `ionCancel` 或者 `ionClear`.
+原生输入经过 Ionic 的输入处理程序，因此会保留 `ionInput` 的防抖行为，以及 `ionChange`、`ionFocus`、`ionBlur` 和 `ionClear` 事件。通过代码修改 `value` 不会触发 `ionInput`；运行时可以区分应用同步修正的值和过时的原生输入。编辑时由原生控件管理输入法组合文本和光标。通过底部的关闭操作返回时，会保留当前值，不会触发 `ionCancel` 或 `ionClear`。
 
 ### 支持的搜索配置
 
@@ -327,11 +327,11 @@ FABs保留了Ionic的`activated`、每个子元素的`show`、`close()`以及原
 
 ## 过渡与恢复
 
-The built-in `iosTransitionAnimation` prepares native controls before starting the Web animation. Supported fixed toolbar controls remain native; moving page controls return to Web presentation. Interactive progress and completion/cancellation are queued while preparation is in progress. Stationary shared tabs are retained. First render and transitions without an animation builder are covered by the startup runtime and Ionic lifecycle events. Default Ionic and custom navigation builders can use the same integration through `withNativeUITransition()`, exported by `@rdlabo/ionic-theme-ios27`. 请参阅 [连接您的导航动画](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#2-connect-your-navigation-animation) 用于设置。
+内置的 `iosTransitionAnimation` 会在 Web 动画开始前准备好原生控件。受支持的固定工具栏控件保持原生显示，随页面移动的控件则切回 Web 显示。准备期间，交互进度以及完成或取消操作会进入队列，共享的固定标签栏仍会保留。首次渲染和未提供动画构建器的过渡由启动时创建的运行时与 Ionic 生命周期事件处理。Ionic 默认和自定义导航动画都可通过 `@rdlabo/ionic-theme-ios27` 导出的 `withNativeUITransition()` 接入，详见[接入导航动画](https://webview-native-ui.com/projects/capacitor-native-ui/docs/ionic-vertical-bars#2-connect-your-navigation-animation)。
 
 普通的原生/网页切换共享 180 毫秒的不透明度渐变效果，包括 Vertical Bars 在双向切换中的表现。正在离开的视觉元素无法接收输入或获得焦点。使用“减少运动效果”和模态展示时，应采用即时切换方式；搜索控制器则保持由 UIKit 管理的过渡效果。
 
-通过Tab键切换，可以跳过Web/原生界面的过渡效果，这样即将退出的UIKit界面就不会在下一个标签页上持续显示。检测使用的是路由器URL，而不是`ionViewWillLeave`中的当前选中的标签页（以及普通的`ionTabsWillChange`/`ionTabsDidChange` DOM事件）。通过导航适配器，垂直工具栏使用原生推送/弹出工具栏动画；在交互式滑动过程中，它们会保留原始工具栏，直到手势完成。水平工具栏导航则保留相应的原生界面，原生地准备新的目的地，并在页面进度变化时淡出未匹配的输出界面。取消操作则会使界面恢复原来的状态。退出时使用的是不透明度，而不是系统导航栏的模糊效果。有关身份规则及旧版原生二进制文件的行为，请参阅[工具栏按钮对应关系](https://webview-native-ui.com/projects/capacitor-native-ui/docs/configuration#toolbar-button-correspondence)。
+切换标签页时，可以跳过Web/原生界面的过渡效果，这样即将退出的UIKit界面就不会在下一个标签页上持续显示。检测使用的是路由器URL，而不是`ionViewWillLeave`中的当前选中的标签页（以及普通的`ionTabsWillChange`/`ionTabsDidChange` DOM事件）。通过导航适配器，Vertical Bars 使用原生工具栏的 push/pop 动画；在交互式滑动过程中，它们会保留原始工具栏，直到手势完成。水平工具栏导航则保留相应的原生界面，原生地准备新的目的地，并在页面进度变化时淡出未匹配的输出界面。取消操作则会使界面恢复原来的状态。退出时使用的是不透明度，而不是系统导航栏的模糊效果。有关身份规则及旧版原生二进制文件的行为，请参阅[工具栏按钮对应关系](https://webview-native-ui.com/projects/capacitor-native-ui/docs/configuration#toolbar-button-correspondence)。
 
 标准 Ionic 覆盖层会暂停普通的原生投影功能，直到解除暂停。Vertical Bars 则采用不同的策略：
 
@@ -345,13 +345,13 @@ The built-in `iosTransitionAnimation` prepares native controls before starting t
 | 无法使用 Vertical Bars 的模态窗口                                                                       | 恢复网页渲染功能。                                                                                |
 | 显式暂停、不可用的原生布局、隐藏文档或不受支持的键盘/视图端口几何结构 | 保留现有的备用行为。                                                              |
 
-只有在每次需要上网进行关闭的覆盖之后,才能恢复土著投影。 Vertical Bars 如下所述,popover 保留了自己的 SwiftUI 演示文稿和输入处理。 不支持的可搜索- tab 配置使用现有的 Web 动画, 并用 Web 玻璃手势共享此所有权 。 CSS 支持的含有表面的运动也导致临时网络转换。
+所有需要 Web 渲染的浮层关闭后，才会恢复原生投影。下文介绍的可选 Vertical Bars 原生弹出层使用自己的 SwiftUI 视图并处理输入。不受支持的可搜索标签页配置使用已有的 Web 动画，与 Web 玻璃效果手势共用同一套控制机制。如果控件所在的受支持容器正在播放 CSS 动画，也会暂时切换至 Web 渲染。
 
 在退役过程中，源内容会被恢复，并允许其重新进行渲染，之后才会移除其原有的覆盖层。在获取过程中，只有在成功获得当前原生响应后，源内容才会被显示。延迟的响应会按照每个控件进行重新验证：现有的符合条件的控件会保留其原有的覆盖层，而内容更新则会在之后进行。只有被移除或不符合条件的源内容才会返回到网页中；新获得的源内容则需要得到明确的确认。普通的页面变更不会触发全局清除操作。UIKit的标签页实例和项目会被保留，且相同的框架/选择不会被重新应用。重复的或过期的激活操作会被丢弃。WebKit和UIKit仍然会分别进行渲染：这种实现方式避免了故意创建空白框架的情况，但无法提供与OS级别相同的原子合成保证。在推广之前，请先对应用程序支持的模拟器上的自定义过渡效果和覆盖层进行验证；未知的覆盖层系统不在自动集成合同的范围内。
 
 在一次桥接更新失败之后，运行时会保持连接状态，并使用最新的DOM进行状态同步。它不会重新执行点击或应用程序操作。正常成功的更新会保留快照去重功能。重试可能会延迟一次额外的更新尝试；每次桥接更新的超时时间为五秒，而包含在内的导航刷新则保持原有的五秒截止时间。对于支持共享连接恢复的二进制文件，如果重试失败或版本不匹配，则会等待成功握手后再进行下一次同步尝试；如果连续三次握手失败或再次同步失败，则恢复网页渲染。较旧的二进制文件在重试或版本不匹配失败后会立即恢复网页渲染。过期的导航截止时间也会停止原生投影。一旦停止，它将不会自动重新连接。`getStatus().reason`会报告失败原因；当网页回退仍然处于活动状态时，公共句柄会报告`state: 'web'`，而不是`stopped`。要故意重试，请调用该句柄的`destroy()`方法，然后再次调用`enableNativeUI()`。
 
-在必要的启动桥调用中出现失败或超时时，会返回一个Web备用处理程序。如果不禁用原生控件，可选的WebView指标可能会失败。`destroy()`函数会等待清理操作完成；重复调用会共享其完成状态。在清理过程中请求新的激活操作时，需要等待清理完成，即使应用程序调用`destroy()`时也没有等待清理完成。当下一个应用程序操作依赖于清理时，需要等待这些承诺的实现，并处理任何拒绝情况。
+在必要的启动桥调用中出现失败或超时时，会返回一个Web备用处理程序。如果不禁用原生控件，可选的WebView指标可能会失败。`destroy()`函数会等待清理操作完成；重复调用会共享其完成状态。在清理过程中请求新的激活操作时，需要等待清理完成，即使应用程序调用`destroy()`时也没有等待清理完成。当下一个应用程序操作依赖于清理时，请等待这些 Promise 完成并处理拒绝情况。
 
 用于诊断或应用程序清理：
 
@@ -549,6 +549,6 @@ destroy() => Promise<void>
 
 | 方法     | 签名                    | 描述                                                                                    |
 | ---------- | ---------------------------- | ---------------------------------------------------------------------------------------------- |
-| **简历** | () =&gt; Promise&lt;void&gt; | 此次暂停将解除。在所有主动暂停解除后，原生投影将恢复。 |
+| **resume** | () =&gt; Promise&lt;void&gt; | 此次暂停将解除。在所有主动暂停解除后，原生投影将恢复。 |
 
 </docgen-api>

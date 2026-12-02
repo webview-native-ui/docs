@@ -19,12 +19,7 @@ sourceRevision: "df25f5115089f83ef851866adc2db0f16a2ce21ac4a1eed70cb497b56c35c2b
 DOM所有权、扩展确认以及清理顺序。Cordova可以提供这些功能。
 无需导入 Capacitor，即可进行传输。Cordova 和 Native UI 插件本身则属于后续改进措施。
 
-SwiftPM exposes the optional `WebViewNativeUIControls` product, depending on `WebViewNativeUIEngine`.
-CocoaPods提供了相同的依赖项`WebViewNativeUIControls`。Android则提供了此依赖项（可选）。
-`io.github.webview-native-ui:controls` 工件来自 `android/controls`；它依赖于 `engine`。
-组合。通用引擎消费者会保留其现有的依赖项，同时最低要求为 Android 到 SDK 23。
-控件需要 Android API 24。原生适配器会创建 `NativeUIController` 并转发请求。
-以及事件。iOS接收JSON字典和完成闭包；Android接收JSONObjects。
+SwiftPM 提供可选的 `WebViewNativeUIControls`，它依赖 `WebViewNativeUIEngine`。CocoaPods 提供的 `WebViewNativeUIControls` 具有相同的依赖关系。Android 的可选构件 `io.github.webview-native-ui:controls` 位于 `android/controls`，依赖 `engine` 和 Compose。仅使用通用 Engine 时，现有依赖不变，最低要求仍为 Android API 23。控件需要 Android API 24。原生适配器创建 `NativeUIController` 并转发请求和事件。iOS 接收 JSON 字典和完成回调，Android 接收 JSONObject 对象。
 
 Ionic主题直接导入了Engine集成。Capacitor的兼容集成导出功能
 重新导出该模块。在应用程序中解析单个 Engine 版本；不要打包私有内容。

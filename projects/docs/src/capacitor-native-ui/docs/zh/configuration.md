@@ -5,7 +5,7 @@ sourceRevision: "67855a4a575832e35aa2824ae7bc41d08dce5eb4e979aa8f9fb1eec95941cb1
 
 # 配置 Native UI
 
-安装时，请使用最小化的[标准设置](setup.md)：`enableNativeUI()`默认包含普通控件和垂直条。此页面为设置参考；请勿将其扩展选项作为安装模板。首先了解[投影的工作原理](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works)，然后选择[Ionic设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup)或[HTML设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent)进行安装。
+安装时，请使用最小化的[标准设置](setup.md)：`enableNativeUI()`默认包含普通控件和 Vertical Bars。此页面为设置参考；请勿将其扩展选项作为安装模板。首先了解[投影的工作原理](https://webview-native-ui.com/projects/capacitor-native-ui/docs/readme#how-projection-works)，然后选择[Ionic设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup)或[HTML设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/framework-independent)进行安装。
 
 在应用程序的DOM加载完成后，调用`enableNativeUI()`一次。Ionic和明确标记的HTML控件共享标准的Swift渲染器。主题是可选的；网页布局、安全区域和间距属于你的应用程序或主题。
 
@@ -117,7 +117,7 @@ Vertical Bars模仿了Web页面的层次结构，并采用SwiftUI、`NavigationS
 | `root`                                 | `document.body` | 连接的源代码子树。其外部的控制元素不会被投射出来。                                                                                            |
 | `verticalBars.enabled`                 | `true`          | 在可用的情况下允许轨道投影。                                                                                                                       |
 | `verticalBars.placement`               | 省略         | 任择 `{ edge: 'leading' \| 'trailing', webHost?: HTMLElement }`. Edge is a preference, not a capability declaration.                                    |
-| `extensions`                           | `[]`            | **实验性。** 特定应用的 SwiftUI/组合扩展。与`controls`和`ionic.auto`无关；应用程序自行决定何时返回内容。   |
+| `extensions`                           | `[]`            | **实验性。** 特定应用的 SwiftUI/Compose 扩展。与`controls`和`ionic.auto`无关；应用程序自行决定何时返回内容。   |
 | `ionic.auto`                           | `true`          | 启用自动的Ionic发现功能。设置为`false`将禁用该功能，包括本地布局的启用选项。明确的`data-native-ui`源和扩展仍然保持独立。 |
 | `ionic.verticalBars.buttonProjection`  | `'system'`      | `'system'`使用原生样式；`'source'`项目支持Ionic样式。本地外观的覆盖优先生效。                                    |
 | `ionic.verticalBars.buttonDefaultFill` | `'glass'`       | `'glass'`或`'solid'`用于没有明确填充色的源样式独立Ionic按钮。明确的填充色以及组内的默认透明色具有优先级。 |
