@@ -35,7 +35,7 @@ sourceRevision: "79e7e0b178e6fd4575a71845de20170669907b6e167485038114f6683247285
 
 前景／背景のロールの組を変えるときは、両方を一緒に指定します。省略したロールは引き続き Ionic に従います。別途登録したり、完全な配色を指定したりする必要はありません。
 
-Material You はこれらの値の任意のプロバイダーの1つです。ネイティブからの取得と外観制御は[動的な色](dynamic-colors.md)を参照してください。プロバイダーは MD3 コンポーネント向けに Material の `on*` ロールを維持します。Ionic の名前付きの色は、指定された `onPrimary`、`onSecondary`、`onTertiary`、`onError` をコントラスト値に使い、ロールごとのフォールバックとして Ionic のコントラスト計算を使います。shade と tint は Ionic の計算を維持します。ネイティブ API は、独自のコンポーネントデザイン向けに任意の fixed/inverse ロールも公開しています。
+Material You の配色を使って、これらの値を設定することもできます。端末の配色を取得してライト・ダークモードを切り替える手順は [Android Dynamic Color](dynamic-colors.md) を参照してください。プロバイダーは MD3 コンポーネント向けに Material の `on*` ロールを維持します。Ionic の名前付きの色は、指定された `onPrimary`、`onSecondary`、`onTertiary`、`onError` をコントラスト値に使い、ロールごとのフォールバックとして Ionic のコントラスト計算を使います。shade と tint は Ionic の計算を維持します。ネイティブ API は、独自のコンポーネントデザイン向けに任意の fixed/inverse ロールも公開しています。
 
 独自の Sass コンポーネントでは、パッケージが公開する `src/styles` パスから `utils/colors` をインポートし、そのモジュールの名前空間で `color(secondary-container)` を使います。関数は任意のロールと同じ Ionic フォールバックを出力します。`utils/_colors.scss` のロールに対応し、未知のロールでは Sass ビルドを失敗させます。生成するコンテナのフォールバックは明示的に要求したバリアント向けです。通常のコンポーネントは自身の Ionic フォールバック順序を維持します。プレーン CSS の独自コンポーネントでは、同じ `var(--md-sys-color-..., ...)` パターンに Ionic のフォールバックを指定します。
 

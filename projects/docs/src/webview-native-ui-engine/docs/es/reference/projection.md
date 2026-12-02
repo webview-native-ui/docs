@@ -22,13 +22,7 @@ Las reglas de vida útil y destino a continuación definen ese límite.
 
 ## DOM y vida útil de la página
 
-El registro nativo es independiente del framework de JavaScript. Su selector identifica
-Un contenedor de respaldo en el documento actual; puede aparecer después de la registración.
-Cuando un framework elimina o reemplaza ese contenedor, el Motor retira el antiguo.
-Proyección y vincula el elemento que coincide actualmente. Un arrastre pendiente o dibujo nativo.
-La reconocimiento del contenedor fallecido no debe retrasar la sustitución.
-Mover el mismo elemento entre padres actualiza sus vinculaciones de desplazamiento sin
-Requiere que el plugin lo registre nuevamente.
+El registro nativo es independiente del framework de JavaScript. Su selector identifica un único contenedor de respaldo en el documento actual, que puede aparecer después del registro. Si el framework elimina o reemplaza el contenedor, el Engine retira la proyección anterior y vincula el elemento que ahora coincide con el selector. Un arrastre pendiente o una confirmación de dibujo nativo del contenedor retirado no deben retrasar su reemplazo. Al mover el mismo elemento a otro padre se actualizan sus vínculos de desplazamiento, sin que el plugin tenga que registrarlo de nuevo.
 
 Una navegación completa en HTML crea un nuevo documento y una sesión de ejecución. El nativo
 La registración instala el tiempo de ejecución en el nuevo documento y conserva el plugin.

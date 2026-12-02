@@ -15,7 +15,7 @@ sourceRevision: "ed9b62518817e3b5cdb9b2e2c43ab19c2019b4025d944f76b0a912e0939690a
 | トグルのつまみ | 状態アイコンなし | Ionic の `enableOnOffLabels`、または以下の状態アイコンヘルパー |
 | フォント | 端末内の Google Sans Flex、次に Roboto / Helvetica Neue / sans-serif | Ionic の `--ion-font-family` |
 | 戻る矢印 | Ionic で設定したアイコン | Ionic 自身のアイコン設定。テーマのアイコンは同梱しません |
-| パレット | 既存の Ionic の色の意図 | デバイスの色は別の[動的な色](dynamic-colors.md)機能 |
+| パレット | Ionic で設定した配色 | 端末の配色を使う場合は [Android Dynamic Color](dynamic-colors.md) を有効にする |
 
 ## CSS のみの既定フォント
 

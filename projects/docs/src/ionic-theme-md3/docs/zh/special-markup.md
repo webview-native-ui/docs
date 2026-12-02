@@ -165,9 +165,7 @@ Ionic的取消行为。请勿替换`cancel`、`selected`或`destructive`。
 </ion-list>
 ```
 
-该主题使用52×28像素的轨道尺寸和20像素的拇指尺寸。分组行的宽度至少为56像素。
-高度，或对于单选框行为72像素；长内容可以扩展。使用Ionic的公共CSS样式。
-应用程序规模相关的变量，并遵循[共享列表结构](https://docs.rdlabo.dev/projects/ionic-theme-md3/docs/using-ion-item-group)。
+开关的轨道为 52×28px，滑块为 20px。分组列表项的最小高度为 56px，单选项为 72px；内容超过该高度时，列表项会随之增高。请使用 Ionic 的公共 CSS 变量调整尺寸，并保留[共用的列表结构](https://docs.rdlabo.dev/projects/ionic-theme-md3/docs/using-ion-item-group)。
 
 主要主题使用本地谷歌Sans Flex字体，提供仅基于CSS的MD字体默认样式。
 在可用时采用标准回退方案，否则采用其他方式。应用程序的

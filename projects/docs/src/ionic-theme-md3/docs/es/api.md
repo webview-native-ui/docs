@@ -1,6 +1,10 @@
 ---
 title: "API"
 sourceRevision: "8b90aa3e684fdc511bdebd5cb5d359937b9e33a762e950c7cbca34010fae8df6"
+headingAliases:
+  "colores-din%C3%A1micos": "android-dynamic-color"
+  "alternar-iconos-de-estado": "iconos-de-estado-del-interruptor"
+  "preconfiguraci%C3%B3n-de-configuraci%C3%B3n-del-tema": "configuraci%C3%B3n-predefinida-del-tema"
 ---
 
 Referencia para la API de JavaScript exportada por `@rdlabo/ionic-theme-md3` v9.3.0. Los puntos de entrada CSS se encuentran documentados en el README.
@@ -13,29 +17,29 @@ Referencia para la API de JavaScript exportada por `@rdlabo/ionic-theme-md3` v9.
 
 Construye la transición de navegación de Material Design 3 para Ionic.
 
-## Colores dinámicos
+## Android Dynamic Color
 
 #### `function` enableDynamicColors
 
 `(options: DynamicColorThemeOptions) => Promise<DynamicColorTheme>`
 
-Se aplica el esquema seleccionado a la raíz del documento. Este esquema posee las propiedades inline generadas y la clase oscura hasta que se realice la limpieza. Para información sobre configuración, ciclo de vida y comportamiento de fallo, consulte [Colores dinámicos de Android](/docs/dynamic-colors).
+Aplica la paleta seleccionada al elemento raíz del documento. El controlador gestiona las propiedades de estilo en línea que genera y la clase del modo oscuro hasta que se liberan los recursos. Para la configuración, el ciclo de vida y el comportamiento de respaldo, consulte [Android Dynamic Color](/docs/dynamic-colors).
 
 #### `function` materialToIonicColors
 
 `(scheme: MaterialColorScheme) => IonicColorVariables`
 
-Asignar los colores de los materiales a las variables CSS de Ionic.
+Asigna los roles de color de Material a las variables CSS de Ionic.
 
 #### `function` materialToMd3Colors
 
 `(scheme: Partial<Record<MaterialColorRole, string>>) => IonicColorVariables`
 
-Los mapas asignaron los colores del material a las variables CSS MD3.
+Asigna los roles de color de Material que se hayan proporcionado a las variables CSS de MD3.
 
 ### Contratos de color públicos
 
-El arrayo público `materialColorRoles` enumera los roles compatibles. `MaterialColorRole` es el tipo de elemento de este array. Una `MaterialColorScheme` requiere los seis roles siguientes; otros roles son opcionales.
+El array público `materialColorRoles` enumera los roles compatibles. `MaterialColorRole` es el tipo de elemento de este array. El tipo `MaterialColorScheme` requiere los seis roles siguientes; otros roles son opcionales.
 
 ```ts
 type MaterialColorRole = (typeof materialColorRoles)[number];
@@ -79,18 +83,18 @@ interface DynamicColorTheme {
 }
 ```
 
-## Alternar iconos de estado
+## Iconos de estado del interruptor
 
 #### `function` applyToggleStateIcons
 
 `(toggle: HTMLElement) => Promise<() => void>`
 
-Se agregan iconos de estado de Configuraciones de Android a una opción de toggle en Ionic. Las etiquetas de encendido/apagado de Ionic tienen prioridad. La función devuelta elimina esta mejoría. Consulte [Apariencia de Configuraciones de Android](/docs/android-settings).
+Añade los iconos de estado de Ajustes de Android a un interruptor de Ionic ya renderizado. Las etiquetas de encendido y apagado de Ionic tienen prioridad. La función devuelta retira los iconos añadidos. Consulte [Apariencia de Configuraciones de Android](/docs/android-settings).
 
-## Preconfiguración de configuración del tema
+## Configuración predefinida del tema
 
 #### `constant` md3ThemeConfig
 
 `IonicConfig`
 
-Un objeto de configuración de Ionic listo para ser utilizado. Incluya el `md3ThemeConfig` en la inicialización de Ionic de su framework, y luego sobreescriba las propiedades individuales si es necesario. Consulte [Configuración de temas](/docs/setup) y [Configuración de temas](/docs/configuration).
+Un objeto de configuración de Ionic listo para ser utilizado. Use la sintaxis de propagación con `md3ThemeConfig` en la inicialización de Ionic de su framework, y luego sobreescriba las propiedades individuales si es necesario. Consulte [Instalación del tema](/docs/setup) y [Configuración de temas](/docs/configuration).

@@ -15,7 +15,7 @@ sourceRevision: "33b555b0e7274259d03606af6961c7544bc7bdb7b627bfad770bb27971da641
 | 功能                             | 默认主题                                                            | 应用程序定制                                                       |
 | ----------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | 工具栏、分组列表和控件 | 与 Android 一致的尺寸                                               | Ionic CSS变量与应用CSS                                         |
-| 切换拇指                        | 无状态图标                                                            | Ionic的`enableOnOffLabels`功能，或者下面的状态图标辅助功能                       |
+| 开关滑块                        | 无状态图标                                                            | Ionic的`enableOnOffLabels`功能，或者下面的状态图标辅助功能                       |
 | 字体                                | 设备本地使用 Google Sans Flex 字体，然后是 Roboto / Helvetica Neue / 无衬线字体 | Ionic `--ion-font-family`                                                       |
 | 返回按钮                          | Ionic配置好的图标                                                  | Ionic自身的图标配置；未包含主题图标                        |
 | 调色板                             | 现有的Ionic颜色意图                                              | 设备颜色是单独设置的。 [Android Dynamic Color](dynamic-colors.md) 功能 |
@@ -71,8 +71,7 @@ Ionic仍然将重点放在提示上，并管理标签页导航。
 
 ## 切换标签和可选状态图标
 
-默认轨道的尺寸为52×28像素，带有20像素的图标，且不包含勾选/复选图标。适用于Ionic的
-使用自己的开关标签，利用其公共属性：
+默认开关的轨道为 52×28px，滑块为 20px，不显示叉号或对勾。如需 Ionic 自带的开关状态标签，请设置以下公共属性：
 
 ```html
 <ion-toggle enable-on-off-labels="true">Notifications</ion-toggle>

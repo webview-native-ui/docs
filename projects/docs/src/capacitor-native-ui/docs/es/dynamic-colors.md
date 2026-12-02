@@ -77,7 +77,7 @@ Devuelve los 46 nombres en `materialColorRoles` para cada apariencia:
 - Roles de acento y primer plano, incluyendo contenedores primarios/secundarios/terciarios.
 - Pares de error y error-container.
 - Niveles de Surface, Surface-Container y前景 de Surface.
-- Esquema, variante de esquema, prueba, roles inversos y roles fijos.
+- Contorno (outline), variante de contorno (outlineVariant), capa de oscurecimiento (scrim) y roles de color inversos y fijos.
 
 Utilice `MaterialColorRole` para el nombre de la función y `materialColorRoles` para enumerar las
 Nombres compatibles. Se deben preservar los pares de fondo/frente, como `primary` y

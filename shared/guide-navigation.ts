@@ -166,7 +166,7 @@ export const GUIDE_COPY = {
     fr: 'Photothèque sur un Pixel 8a physique, avec Material Design 3 et des contrôles verts issus de la palette Dynamic Color de l’appareil.',
     de: 'Fotogalerie auf einem physischen Pixel 8a, mit Material Design 3 und grünen Bedienelementen aus der Dynamic-Color-Palette des Geräts.',
     es: 'Fototeca en un Pixel 8a físico con Material Design 3 y controles verdes de la paleta Dynamic Color del dispositivo.',
-    zh: 'Pixel 8a 真机上的照片图库使用 Material Design 3，绿色控件取色自设备的动态调色板。',
+    zh: 'Pixel 8a 真机上的照片图库使用 Material Design 3，绿色控件取色自设备的 Dynamic Color 调色板。',
   },
   showcaseCaption: {
     en: 'Native apps running on real devices',

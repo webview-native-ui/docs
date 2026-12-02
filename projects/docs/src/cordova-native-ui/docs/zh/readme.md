@@ -92,7 +92,7 @@ const scheme = await getDynamicColorScheme();
 </ion-toolbar>
 ```
 
-在支持的 iOS 本地 Vertical Bars 上, 徽章跟随源文本和 Ionic 背景和文本颜色。 网络铁路后退还保留其显示状态 。 计数和颜色变化, 隐藏和移去更新现有动作 。 对于未读指示器, 使用完全空的 `<ion-badge></ion-badge>` , 没有空的空格或内部的线断线 。 将通知状态包含在无障碍标签中 。 更新插件安装, 运行 `cordova prepare` 并重建本地应用程序 。
+在支持原生 Vertical Bars 的 iOS 设备上，徽标会使用源元素的文本以及 Ionic 的背景色和文字颜色。回退到 Web 侧栏时，徽标仍保留原有的显示状态。修改计数、颜色，或隐藏、移除徽标，都会更新现有操作按钮。要显示未读提示点，请使用完全为空的 `<ion-badge></ion-badge>`，标签之间不要留空格或换行，并在无障碍标签中说明通知状态。更新两个插件后，运行 `cordova prepare` 并重新构建原生应用。
 
 ## 下一步操作
 

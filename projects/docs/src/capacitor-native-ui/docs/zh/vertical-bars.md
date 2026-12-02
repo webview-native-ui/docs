@@ -90,7 +90,7 @@ await rail.destroy();
 
 ## 原生渲染
 
-支持的 iOS 添加版本 `.ios-theme-vertical-bars` 仅修改系统移动到有形侧轨的控制措施。 Native UI 显示符合条件的标签、后向导航、菜单按钮和工具栏动作 SwiftUI `TabView` 工具栏和工具栏,一旦应用了该类。当 OS 报导铁路边, iPhone Duo 与 iOS 27.1 或以后——它必须同意应用的定位;有不同意见的报告将栏杆保留在网上。没有设备报告的边缘,投影保留其网络的后退。 投影偏好不能让不支持的本地轨迹成为不支持的本地轨迹。 SwiftUI 适应性安置和适应性安置 Liquid Glass 外表; Ionic 标签、图标、选定/残疾状态、路线、提交表格和单击处理器的源代码。
+在支持的 iOS 版本上，添加 `.ios-theme-vertical-bars` 只会影响系统移入侧栏的控件。应用该类后，Native UI 通过 SwiftUI 的 `TabView` 和工具栏显示符合条件的标签页、返回按钮、菜单按钮及工具栏操作。在使用 iOS 27.1 或更高版本 SDK 链接的 iPhone Duo 应用中，系统报告的侧栏边缘须与应用设置的位置一致。两者不一致或设备未报告边缘时，保留 Web 侧栏。指定首选位置无法启用设备不支持的原生侧栏。SwiftUI 负责自适应布局和 Liquid Glass 外观；标签、图标、选中或禁用状态、路由、表单提交和点击处理仍由 Ionic 管理。
 
 Tab badges come from a visible `ion-badge` inside the original `ion-tab-button`. Updating its text updates the native badge; hiding or removing it clears the badge. The native rail uses SwiftUI's system badge appearance. Web fallback keeps the original Ionic tab and badge, including its CSS colors. Ionic hides empty badges by default, so an empty badge must be made visible in CSS to request a notification dot.
 
@@ -122,7 +122,7 @@ const rail = await enableNativeUI({
 
 标准的`ion-back-button`可以从固定工具栏外部延伸出来，包括路由内容或持久化的应用外壳。`ion-menu-button`和其他工具栏操作则需要一个固定的工具栏。
 
-默认 `ion-button` 当铁轨包含一个时, `ion-icon` or SVG with `slot="icon-only"`按钮必须在一个固定的按钮中 `ion-toolbar` 直接在内 `ion-header` 或者 `ion-footer`外滚动 `ion-content`.
+默认情况下，如果 `ion-button` 包含带有 `slot="icon-only"` 的 `ion-icon` 或 SVG，它就会移入侧栏。按钮必须位于固定的 `ion-toolbar` 内；该工具栏须是 `ion-header` 或 `ion-footer` 的直接子元素，并处于可滚动的 `ion-content` 之外。
 
 | 图标标记                              | 放置位置                   |
 | ---------------------------------------- | --------------------------- |
@@ -189,7 +189,7 @@ const rail = await enableNativeUI({
 | `ion-button` / `ion-menu-button` | 选择操作，包括支持的文字操作，这些操作没有仅用于图标的插槽。 | 将操作从轨道中排除。                               | `controls.button`和自动形状规则。       |
 | `ion-buttons`                    | 允许对已选中的操作进行分组。                                    | 项目中的选择动作是单独进行的。                          | `controls.buttonGroup`与资格分组相关。   |
 | `ion-back-button`                | 独立于其组选择返回导航。                             | 将此返回按钮排除在栏位之外。                         | `controls.backButton`与返回按钮的适用条件。 |
-| `ion-tab-bar`                    | 选择符合条件的铁路选项卡及其原生搜索展示方式。                | 禁用原生 Rail 标签选择；现有的 Web 布局保持不变。 | `controls.tabs`和标签栏的适用条件。           |
+| `ion-tab-bar` | 选择符合条件的侧栏标签页及其原生搜索界面。 | 禁用原生侧栏标签页选择；保留现有 Web 布局。 | `controls.tabs` 及标签栏的适用条件。 |
 
 该组的属性不会选择或排除其子元素。所有选择仍然受结构排除和轨道可用性的限制。
 

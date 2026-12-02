@@ -61,7 +61,7 @@ Jedes `MaterialColorScheme` enthält deckende sechsstellige `#RRGGBB`-Zeichenfol
 - Akzent- und Vordergrundrollen, einschließlich primary-/secondary-/tertiary-Container.
 - Fehler- und Fehlercontainer-Paare.
 - Fläche, Flächencontainerstufen und Flächenvordergründe.
-- Kontur, Konturvariante, Abdunklung sowie inverse und feste Rollen.
+- Kontur (outline), Konturvariante (outlineVariant), Abdunklung (scrim) sowie inverse und feste Rollen.
 
 Verwenden Sie `MaterialColorRole` für Rollennamen und `materialColorRoles` zum Auflisten der unterstützten Namen. Behalten Sie beim Rendern Hintergrund-/Vordergrundpaare wie `primary` und `onPrimary` bei. Die Werte stammen aus den dynamischen hellen/dunklen Farbschemata von AndroidX Material 3; das Plugin erzeugt keine Palette neu aus einer einzelnen Ausgangsfarbe und stellt keine rohen Tonwertpaletten bereit. Die Werte hängen von der Systempalette des Geräts ab.
 

@@ -53,7 +53,7 @@ const ionicConfig = {
 };
 ```
 
-モードの選択はアプリが担当します。明示していたモードに対応するテーマ設定を選ぶことで、既存のモードを維持できます。アプリ独自の設定をスプレッドの後に置き、独自のアニメーションを優先してください。Ionic 標準の画面遷移を使うための、明示的な `navAnimation: undefined` も指定できます。フレームワーク別の import は[セットアップ](setup.md)、個別 API とテーマの併用は[設定ガイド](configuration.md)を参照してください。Dynamic Colors は、引き続き Ionic の[クラスによるパレット](dynamic-colors.md)を使用します。
+モードの選択はアプリが担当します。明示していたモードに対応するテーマ設定を選ぶことで、既存のモードを維持できます。アプリ独自の設定をスプレッドの後に置き、独自のアニメーションを優先してください。Ionic 標準の画面遷移を使うための、明示的な `navAnimation: undefined` も指定できます。フレームワーク別の import は[セットアップ](setup.md)、個別 API とテーマの併用は[設定ガイド](configuration.md)を参照してください。Android Dynamic Color は、引き続き Ionic の[クラスによるパレット](dynamic-colors.md)を使用します。
 
 ## 9.2.0 への移行: Android Settings への整合
 

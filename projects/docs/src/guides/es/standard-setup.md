@@ -285,7 +285,7 @@ Reconstruye la aplicación de desarrollo y sincroniza iOS utilizando el paso 4. 
 window.inspectNativeUI();
 ```
 
-Para los controles nativos compatibles, el estado debe ser nativo y la proyección debe ser positiva. Al activar un control, se debe llamar al controlador web original una vez. La proyección es asincrónica: si la proyección inicialmente es 0, deje que la página termine de mostrarse y verifique nuevamente. Un valor persistente de 0 no verifica la renderización nativa. Si el estado permanece en modo web en una versión iOS compatible, inspeccione el motivo y verifique la sincronización/reconstrucción nativa y el soporte del control antes de completar la configuración. Se espera un fallback web en los sistemas no compatibles; asegúrese de que los controles web sigan siendo utilizables. Después de verificar, elimine el gancho temporal y restaure la llamada original a await enableNativeUI().
+Para un control nativo compatible, state debe valer native y projected debe ser mayor que 0. Al activar el control, su manejador web original debe ejecutarse una sola vez. La proyección es asíncrona: si projected vale 0 al principio, espera a que se muestre la página y vuelve a comprobarlo. Si sigue en 0, no se ha verificado la representación nativa. Si state sigue en web en una versión compatible de iOS, consulta reason y comprueba la sincronización, la compilación nativa y la compatibilidad del control. En sistemas no compatibles se espera la versión web; comprueba que sus controles funcionen. Después de la prueba, elimina la función temporal y restaura la llamada original a await enableNativeUI().
 
 ### Solo para iOS 26+ / Xcode 26+: eliminar la inspección temporal
 
@@ -299,7 +299,7 @@ Solo si se utilizó la inspección supported-iOS anterior, aplique este comando 
 +     await enableNativeUI();
 ```
 
-Desde el directorio de la aplicación, ejecute las órdenes de compilación y sincronización a continuación. Detenga la aplicación iOS en ejecución y vuelva a iniciarla. Reabra Safari Web Inspector y evalúe la expresión de la consola; el resultado esperado es “undefined”. Los controles normales y los gestores originales deben seguir funcionando. Esto limpia el enlace de ventana antiguo y lo elimina del código fuente.
+Desde el directorio de la aplicación, ejecute las órdenes de compilación y sincronización a continuación. Detenga la aplicación iOS en ejecución y vuelva a iniciarla. Reabra Safari Web Inspector y evalúe la expresión de la consola; el valor devuelto debe ser undefined. Los controles normales y los gestores originales deben seguir funcionando. Esto limpia el enlace de ventana antiguo y lo elimina del código fuente.
 
 ```sh
 npm run build

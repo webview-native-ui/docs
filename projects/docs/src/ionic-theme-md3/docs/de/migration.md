@@ -55,7 +55,7 @@ const ionicConfig = {
 };
 ```
 
-Die Anwendung ist für die Modusauswahl zuständig. Behalten Sie einen bestehenden ausdrücklichen Modus bei, indem Sie die passende Theme-Konfiguration auswählen. Platzieren Sie Anwendungseinstellungen nach dem Spread, damit eigene Animationen Vorrang haben, auch ein ausdrücklich gesetztes `navAnimation: undefined` für Ionics Standardübergang. Die Framework-Importe beschreibt die [Einrichtung](setup.md); einzelne APIs und die kombinierte Theme-Auswahl die [Konfiguration](configuration.md). Dynamic Colors verwendet weiterhin Ionics [klassenbasierte Palette](dynamic-colors.md).
+Die Anwendung ist für die Modusauswahl zuständig. Behalten Sie einen bestehenden ausdrücklichen Modus bei, indem Sie die passende Theme-Konfiguration auswählen. Platzieren Sie Anwendungseinstellungen nach dem Spread, damit eigene Animationen Vorrang haben, auch ein ausdrücklich gesetztes `navAnimation: undefined` für Ionics Standardübergang. Die Framework-Importe beschreibt die [Einrichtung](setup.md); einzelne APIs und die kombinierte Theme-Auswahl die [Konfiguration](configuration.md). Android Dynamic Color verwendet weiterhin Ionics [klassenbasierte Palette](dynamic-colors.md).
 
 ## Migration auf 9.2.0: Anpassung an Android Settings
 

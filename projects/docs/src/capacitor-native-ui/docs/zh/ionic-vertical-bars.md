@@ -117,7 +117,7 @@ npx cap sync ios
 
 请使用 Xcode 26 或更高版本进行开发，并在 iOS 26 或更高版本的模拟器或设备上运行，包括普通 iPhone。继续使用现有的 SPM 或 CocoaPods 集成方式；请参阅 [原生 UI 设置](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup#4-build-sync-and-run)。确认支持的控制项使用原生展示方式，同时现有的 Web 处理程序和导航功能仍然正常工作。如果设备报告了空边缘，则必须保持普通布局：这是已完成的集成，而不是缺失的 rails。仅当您测试原生 rails 时，建议使用支持硬件，例如 iOS 27.1 及以上的 iPhone Duo，并使用与 iOS 27.1 及以上 SDK 兼容的二进制文件。浏览器间距预览并不能证明原生 rails 的支持。
 
-**当设备报告“rail”时，您应该看到的内容：** 您现有的标签栏和符合条件的固定工具栏操作将移置到一侧。内容保持其主题，并保留测量的内边距。支持的iOS Rails使用SwiftUI；不可用的原生演示仍保留Web Rails。报告为null边缘的设备仍保持其常规布局。使用 [可选浏览器预览](#optional-browser-preview) 模拟没有设备报告的铁路情况。
+**设备报告侧栏可用时：** 现有标签栏和固定工具栏中符合条件的操作按钮会移到侧边，内容区域保留原有主题，并按测量值预留间距。在支持的 iOS 设备上，侧栏使用 SwiftUI；原生显示不可用时则保留 Web 侧栏。设备报告的边缘为 null 时，保留常规布局。没有设备报告时，可使用[浏览器预览](#optional-browser-preview)模拟侧栏。
 
 保持您现有的点击处理器、路由和组合。默认情况下,行动需要 `ion-icon` or SVG with `slot="icon-only"` 在一个固定工具栏中填写所有填充( A)`default`, `clear`, `solid`, `outline`)遵循此规则,包括提交按钮。其他动作仍为水平。使用 `.ios-theme-horizontal-only` 上 `ion-buttons` 群体或个人 `ion-button` 以保持动作水平。
 

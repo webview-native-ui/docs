@@ -5,18 +5,9 @@ sourceRevision: "04fa29373a7332571832d110c95c91ce905742829895c92dfdffcd1c43ac0a4
 
 # Serializar actualizaciones de estado y recuperar un reconocimiento perdido
 
-Use `createNativeUpdateQueue` cuando un renderizador lee el estado del DOM de forma asíncrona y
-Envía actualizaciones nativas. Los brotes de eventos deberían producir una lectura del estado actual, y una
-La segunda lectura no debe superponerse con la pasada anterior. Este ayudante es opcional: realiza
-No se deben cambiar las registraciones nativas ni otras proyecciones APIs. Se mantiene el planificador existente.
-Si el renderizador necesita una cadencia o política de recuperación diferente. La cola agrupa las solicitudes en...
-`requestAnimationFrame`: Las solicitudes que llegan durante un ciclo activan un nuevo ciclo posterior.
+Use `createNativeUpdateQueue` cuando un renderizador lea el estado del DOM de forma asíncrona y envíe actualizaciones nativas. La cola agrupa las solicitudes mediante `requestAnimationFrame`. Una ráfaga de eventos produce una sola lectura del estado actual. Si llegan solicitudes mientras esta se ejecuta, se programa otra pasada sin superponer las lecturas. El uso de la cola es opcional y no modifica los registros nativos ni las demás API de proyección. Conserve su planificador si necesita otra frecuencia o política de recuperación.
 
-Por ejemplo, un cambio de tamaño, una actualización de la selección y una mutación en el DOM llegan en un mismo frame.
-Mientras que la actualización nativa anterior aún está esperando confirmación. Coloque en cola.
-En lugar de iniciar lecturas sobrepasadas, utilice el paso de estado fresco. Si el puente pierde un
-Reconocimiento, reconciliar el estado actual antes de restaurar las actualizaciones; nunca utilizar esto.
-Haga clic en “Cola” para intentar realizar la compra nuevamente, o haga clic en un anuncio para cargarlo.
+Por ejemplo, el tamaño, la selección y el DOM pueden cambiar en un mismo fotograma mientras la actualización nativa anterior aún espera confirmación. Ponga en cola una sola lectura del estado actual. Si se pierde la confirmación del puente, concilie el estado antes de reanudar las actualizaciones. Nunca utilice esta cola para reintentar una compra, repetir un clic ni volver a cargar un anuncio.
 
 ```ts
 import { createNativeUpdateQueue } from '@webview-native-ui/engine';
@@ -45,19 +36,6 @@ updates.reconnected();
 updates.destroy();
 ```
 
-`renderer` representa el código existente de la integración. `send` se utiliza únicamente para…
-Estado reemplazable, llamado secuencialmente dentro de un paso de actualización, nunca se hace clic.
-Acciones de selección, compras o solicitudes de SDK. Una envío fallido omite los envíos restantes de ese paso y solicita uno nuevo.
-Se trata de un paso, no de una repetición de su carga útil. Si eso también falla, `reconnect: true` espera.
-Un manos a la obra externo; sin él, la cola informa de una falla terminal. Es inválido.
-La reconocimiento espera la reconciliación de inmediato. Después de la reconciliación, otro
-Un intento fallido o una confirmación inválida es terminal; una actualización completamente exitosa reinicia el proceso.
-Presupuesto de recuperación. La cola no instala un poller de conexión ni suscripciones.
+`renderer` representa el código existente de la integración. Llame a `send` de forma secuencial durante cada actualización y solo para enviar estado reemplazable. No lo use para clics, acciones de selección, compras ni solicitudes al SDK. Si un envío falla, la cola omite los envíos restantes y solicita una nueva actualización que lea el estado actual. Si esta también falla, la opción `reconnect: true` hace que la cola espere una confirmación externa de la conexión. Sin esa opción, el fallo es definitivo. Si la confirmación de una actualización es inválida, la cola espera de inmediato a que se concilie el estado. Tras la conciliación, otro intento fallido u otra confirmación inválida pone fin a la recuperación. Una actualización completa sin errores restablece el número de intentos disponibles. La cola no sondea la conexión ni crea suscripciones.
 
-Mantener los tiempos de espera en el transporte. Un tiempo de espera no cancela una operación subyacente.
-Llamada nativa: el renderizador nativo debe rechazar las revisiones obsoletas, y la conexión
-Es necesario reconciliar el estado actual antes de declarar la recuperación. La eliminación suprime.
-Envía los resultados tarde y en pasos futuros; no es posible deshacer una operación nativa que ya se ha enviado.
-Utilice `dirty` para rechazar mediciones DOM obsoletas, `running` para posponer la conexión.
-Reconciliación durante un paso, y `waiting` para detectar una recuperación pendiente.
-El renderer sigue teniendo la responsabilidad de asignar revisiones, aceptar geometrías y aplicar políticas de respaldo.
+Configure los tiempos de espera en la capa de transporte. Agotar el tiempo de espera no cancela la llamada nativa en curso. El renderizador nativo debe rechazar las revisiones obsoletas, y la comprobación de conexión debe conciliar el estado actual antes de darla por recuperada. Al liberar la cola, se descartan los resultados tardíos y se impiden futuras actualizaciones. Una operación nativa ya enviada no se puede deshacer. Use `dirty` para descartar mediciones obsoletas del DOM, `running` para posponer la conciliación de la conexión durante una actualización y `waiting` para detectar una recuperación pendiente. El renderizador sigue siendo responsable de asignar las revisiones, decidir qué geometría acepta y elegir la estrategia de respaldo.

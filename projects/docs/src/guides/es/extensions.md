@@ -110,7 +110,7 @@ Comienza desde la configuración completada y una página que ya tiene una ruta 
 
 ## 2. Definir el lector de DOM compartido
 
-El contador web funciona. Crea este nuevo archivo de lector; todas las líneas son adiciones. El nombre de su archivo app.counter debe coincidir con el registro nativo. Al final, se pueden leer los props y el botón web existente, pero aún no se ha registrado ninguna implementación nativa.
+El contador web funciona. Crea este nuevo archivo de lector; todas las líneas son adiciones. El nombre de la extensión, app.counter, debe coincidir con el registro nativo. Al final, se pueden leer los props y el botón web existente, pero aún no se ha registrado ninguna implementación nativa.
 
 <!-- prettier-ignore -->
 ```diff:src/native-ui/counter.ts
@@ -384,25 +384,25 @@ La implementación nativa seleccionada está registrada. Aplique únicamente est
 
 ## 5. Reconstruir y verificar el estado y el recurso alternativo
 
-Desde el directorio de la aplicación, construya los activos web, sincronice y luego reconstruya el proyecto nativo seleccionado en Xcode o Android Studio. Una recarga web por sí sola no puede instalar los cambios en Swift o Kotlin. Presione “Incremental” dos veces: el texto nativo y los datos web deben alcanzar 2. Desactive el botón de fuente y verifique que la activación nativa no esté disponible. El navegador debe mantener su contador web. Esta tarea está completada cuando el host seleccionado y el comportamiento web coinciden; no se requiere ningún código de diagnóstico de otra tarea.
+Desde el directorio de la aplicación, compila los recursos web, sincroniza el proyecto y vuelve a compilar el destino nativo en Xcode o Android Studio. Para instalar cambios de Swift o Kotlin hace falta una compilación nativa. Pulsa Increment dos veces y comprueba que la etiqueta nativa muestre 2 y que el atributo data-count del elemento web valga 2. Deshabilita el botón del DOM y comprueba que la acción nativa también quede deshabilitada. En el navegador debe seguir funcionando el contador web. La tarea se completa cuando el contador se comporta igual en la plataforma elegida y en la web. No hace falta añadir código de diagnóstico de otra guía.
 
 ```sh
 npm run build
 npx cap sync
 ```
 
-Después de sincronizar, reconstruye el destino nativo seleccionado en Xcode o Android Studio y reinicia la aplicación. El contador se basa en el estado de la página, por lo que una aplicación nueva comienza con 0. Abre la misma ruta Counter y presiona “Increment” dos veces: tanto la etiqueta nativa como los datos de “data-count” del elemento Web deben ser 2.
+Tras la sincronización, vuelve a compilar el destino en Xcode o Android Studio y reinicia la aplicación. El contador forma parte del estado de la página, por lo que comienza en 0. Abre la misma ruta Counter y pulsa Increment dos veces. La etiqueta nativa y el atributo data-count del elemento web deben indicar 2.
 
-Cuando esa página esté visible, ejecute esto en la consola del inspector WebView. La acción nativa “Incrementar” debe dejar de estar disponible y el número debe permanecer en 2.
+Con la página visible, ejecuta lo siguiente en la consola del inspector de la WebView. La acción nativa Increment debe quedar deshabilitada y el contador debe seguir en 2.
 
 ```js
 document.querySelector('[data-counter] button').disabled = true;
 ```
 
-Luego, restaure el botón “Fuente” en la misma consola. Debe volver a ser utilizable. Deje la función con el botón “Fuente” activado; estas operaciones en la consola no añaden código permanente a la aplicación.
+Vuelve a habilitar el botón del DOM desde la misma consola. Comprueba que se pueda pulsar de nuevo y déjalo habilitado. Estos comandos solo se ejecutan durante la prueba.
 
 ```js
 document.querySelector('[data-counter] button').disabled = false;
 ```
 
-Para otros propósitos, ubicaciones y seguimiento nativo del desplazamiento, utilice la [referencia de extensiones](/projects/capacitor-native-ui/docs/native-ui-extensions).
+Para consultar otras props, opciones de posicionamiento y el seguimiento nativo del desplazamiento, lee la [referencia de extensiones](/projects/capacitor-native-ui/docs/native-ui-extensions).

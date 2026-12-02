@@ -7,7 +7,7 @@ title: Android Dynamic Color
 
 <a id="android-dynamic-colors"></a>
 
-Android端末のMaterial Youパレットを読み取り、Web画面の配色に使えます。このAPIは単独で利用でき、IonicやNative UIの初期化、Activityのテーマ変更、壁紙やストレージへのアクセス権限は不要です。
+Android端末のMaterial Youパレットを読み取り、Web画面の配色に使えます。このAPIは単独で利用でき、IonicやNative UIの初期化、Activityのテーマ変更、壁紙やストレージへのアクセス権限は不要です。アプリ内に追加する SwiftUI / Compose 拡張は、引き続き実験的な機能です。
 
 ## インストールとインポート
 
@@ -61,7 +61,7 @@ if (result.available) {
 - primary／secondary／tertiary のコンテナを含む、アクセントと前景のロール。
 - エラーとエラーコンテナの組み合わせ。
 - サーフェス、サーフェスコンテナの各レベル、サーフェスの前景。
-- アウトライン、アウトラインのバリアント、スクリム、反転および固定ロール。
+- 輪郭（outline）、輪郭のバリエーション（outlineVariant）、背面を暗くする scrim、反転色と固定色のロール。
 
 ロール名には `MaterialColorRole`、対応する名前の列挙には `materialColorRoles` を使います。描画時は `primary` と `onPrimary` など、背景と前景の組み合わせを維持してください。値は AndroidX Material 3 の動的なライト／ダーク配色から取得します。プラグインは1つのシードカラーからパレットを再生成せず、生のトーンパレットも公開しません。値はデバイスのシステムパレットに依存します。
 

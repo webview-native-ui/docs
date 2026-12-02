@@ -55,7 +55,7 @@ const ionicConfig = {
 };
 ```
 
-L’application gère la sélection du mode. Conservez un mode explicite existant en sélectionnant la configuration du thème correspondante. Placez les réglages de l’application après le spread pour que les animations personnalisées soient prioritaires, y compris un `navAnimation: undefined` explicite pour la transition par défaut d’Ionic. Consultez l’[installation](setup.md) pour les imports des frameworks et la [configuration](configuration.md) pour les API individuelles et la sélection des thèmes combinés. Dynamic Colors continue d’utiliser la [palette par classe](dynamic-colors.md) d’Ionic.
+L’application gère la sélection du mode. Conservez un mode explicite existant en sélectionnant la configuration du thème correspondante. Placez les réglages de l’application après le spread pour que les animations personnalisées soient prioritaires, y compris un `navAnimation: undefined` explicite pour la transition par défaut d’Ionic. Consultez l’[installation](setup.md) pour les imports des frameworks et la [configuration](configuration.md) pour les API individuelles et la sélection des thèmes combinés. Android Dynamic Color continue d’utiliser la [palette par classe](dynamic-colors.md) d’Ionic.
 
 ## Migration vers 9.2.0 : alignement sur Android Settings
 

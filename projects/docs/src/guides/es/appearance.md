@@ -5,7 +5,7 @@ sourceRevision: '37887a9a5963416b81e624182183decdd98b715058a1c750da59a1194edbd2b
 
 # Añadir un selector de apariencia
 
-Añade dos interruptores, «Usar los colores del dispositivo» y «Modo oscuro», y aplica la apariencia elegida a toda la aplicación.
+Añade dos interruptores, Use device colors (usar los colores del dispositivo) y Dark mode (modo oscuro), para aplicar la apariencia elegida a toda la aplicación.
 
 Comience con una aplicación que haya completado la configuración de [Ionic app](/standard-setup). Primero, prepare el comportamiento de apariencia compartida, y luego llévelo a cabo desde los cambios en la página de configuración.
 
@@ -13,10 +13,10 @@ Comience con una aplicación que haya completado la configuración de [Ionic app
 
 Los toggles permiten elegir la fuente de la paleta y el aspecto claro/oscuro de forma independiente. Por ejemplo, los colores del dispositivo pueden utilizarse en modo claro, o los colores del tema predeterminado en modo oscuro.
 
-| Configuración                  | En                                                                | Desactivado                               |
-| ------------------------------ | ----------------------------------------------------------------- | ----------------------------------------- |
-| Uso de colores en dispositivos | Utilizar los colores disponibles en el dispositivo en Android 12+ | Usar los ajustes predeterminados del tema |
-| Modo oscuro                    | Oscuro                                                            | Light                                     |
+| Ajuste            | Activado                                                                        | Desactivado               |
+| ----------------- | ------------------------------------------------------------------------------- | ------------------------- |
+| Use device colors | Usar los colores del dispositivo si están disponibles en Android 12 o posterior | Usar los colores del tema |
+| Dark mode         | Oscuro                                                                          | Claro                     |
 
 ## Haz que la aplicación elija el aspecto claro o oscuro.
 
@@ -24,7 +24,7 @@ Cambie a src/global.css y a src/native-ui.ts, que se crearon durante la configur
 
 ### Cambie la hoja de estilo que controla el aspecto claro y oscuro.
 
-El sistema.css instalado sigue el aspecto de OS. Reemplácelo por class.css para que la aplicación pueda elegir entre el modo claro o oscuro. class.css responde a la clase ion-palette-dark, que setMode añade o elimina según sea necesario.
+La hoja system.css instalada sigue la apariencia del sistema operativo. Sustitúyela por class.css para que la aplicación pueda elegir entre modo claro y oscuro. class.css responde a la clase ion-palette-dark, que setMode añade o quita.
 
 Aplique la diferencia a su hoja de estilo global. Si Angular utiliza el archivo src/global.scss, cambie ese archivo.
 
@@ -40,7 +40,7 @@ Aplique la diferencia a su hoja de estilo global. Si Angular utiliza el archivo 
 
 ### Mantener los ajustes actuales en las variables.
 
-En src/native-ui.ts, mantén las dos configuraciones en las preferencias. deviceColors controla los colores del dispositivo; dark controla el modo oscuro. El valor inicial de dark proviene de OS cuando la aplicación se inicia.
+En src/native-ui.ts, guarda los dos ajustes en la variable preferences. deviceColors controla el uso de la paleta del dispositivo y dark controla el modo oscuro. Al arrancar, la aplicación toma el valor inicial de dark del sistema operativo.
 
 appearance almacena el objeto devuelto por enableDynamicColors. El siguiente cambio almacena ese resultado, de modo que los métodos setMode y refresh puedan utilizarse más adelante.
 
@@ -277,13 +277,13 @@ La aplicación comparte estos valores, por lo que volver a abrir la página de c
 
 En el navegador, inicie el servidor de desarrollo y recargue la página. Para las aplicaciones nativas, ejecute npm run build y npx cap sync ios o npx cap sync android según el target, luego vuelva a compilar y lance la aplicación.
 
-Primero, active y desactive el modo oscuro. El fondo y el texto en toda la aplicación deben cambiar entre el modo oscuro y el claro.
+Primero, activa y desactiva Dark mode. El fondo y el texto de toda la aplicación deben alternar entre los modos oscuro y claro.
 
-En dispositivos Android 12+ compatibles, también cambie a la opción “Usar colores del dispositivo”. Cuando esta opción está activada, se utilizan los colores del dispositivo; cuando está desactivada, se utilizan los valores predeterminados del tema. Cambie la fondo de pantalla y vuelva a la aplicación para verificar que los colores se actualicen mientras la opción está activada. En iOS, navegadores y dispositivos Android no compatibles, se utilizan los valores predeterminados del tema para ambas opciones.
+En un dispositivo compatible con Android 12 o posterior, prueba también Use device colors. Al activarlo se usa la paleta del dispositivo y al desactivarlo se usan los colores del tema. Con el interruptor activado, cambia el fondo de pantalla y vuelve a la aplicación para comprobar que los colores se actualizan. En iOS, en el navegador y en dispositivos Android no compatibles se usan los colores del tema en ambos casos.
 
 Intente todas las cuatro combinaciones: al cambiar la fuente de la paleta debe preservarse el modo claro/oscuro, y al cambiar el modo claro/oscuro debe preservarse la fuente de la paleta. Vuelva a abrir la página de configuraciones y verifique que ambas opciones todavía estén visibles.
 
-En iOS, verifique la luz de OS con la aplicación oscura y la combinación opuesta; el reloj y la batería deben seguir siendo legibles. Si se está conectando una persistencia existente, actualice SystemBars al restablecer las preferencias y verifique nuevamente después de reiniciar.
+En iOS, prueba el sistema en modo claro con la aplicación en modo oscuro y después la combinación inversa. El reloj y el indicador de batería deben seguir siendo legibles. Si ya guardas los ajustes, actualiza SystemBars al restaurarlos y vuelve a comprobarlo tras reiniciar.
 
 Para las aplicaciones que imprimen o exportan PDFs, verifique si los cambios en la paleta de colores o en el modo claro/oscuro afectan los colores de salida. Utilice una paleta de impresión separada cuando sea necesario. Verifique los ajustes reales y las pantallas principales de la aplicación.
 

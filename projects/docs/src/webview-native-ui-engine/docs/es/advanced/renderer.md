@@ -134,12 +134,7 @@ Un segundo observador de mutaciones del DOM o una bucle de polling continuo.
 
 ## Verificar la transferencia en el renderizador consumidor
 
-Ejecutar una superposición de apertura, desmontaje, un modal en movimiento y eliminación del propietario durante
-Restauración. El fondo y el primer plano deben conservar sus propios controles; un tarde
-La reconocimiento no debe restaurar al propietario fallecido. Cambie la posición sin cambiar
-Se realiza una revisión de la apariencia para verificar la reutilización de imágenes, luego se cambia el contenido o las dimensiones para verificar.
-Anulación. También ejercite las imágenes faltantes: el recurso de respaldo ordinario debe permanecer
-Disponible sin retrasar el inicio de la superposición.
+Pruebe la apertura y el cierre de una capa superpuesta, el movimiento de un modal y la retirada de un propietario durante la restauración. El fondo y el primer plano deben conservar sus propios controles, y una confirmación tardía no debe restaurar un propietario que ya se ha retirado. Para comprobar la reutilización de imágenes, cambie la posición sin modificar la apariencia. Después, cambie el contenido o las dimensiones y compruebe que la imagen deja de ser válida. Pruebe también el caso de una imagen ausente: la presentación de respaldo debe seguir disponible sin retrasar la apertura de la capa.
 
 El Motor coordina la propiedad, pero solo la aplicación que la consume puede verificarla.
 Sus opciones de capa y colocación nativa. Implemente el lado nativo utilizando el

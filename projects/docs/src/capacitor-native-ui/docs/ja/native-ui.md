@@ -4,7 +4,7 @@ title: Native UI
 
 # Native UI
 
-iOSでは、対応するツールバーやタブバーのコントロールをUIKitまたはSwiftUIで描画できます。ページの内容、スクロール、状態、画面遷移はWebViewが管理します。DOMとネイティブ表示の対応は[投影の仕組み](../README.md#how-projection-works)を参照してください。
+iOS では、対応する固定ツールバーやタブバーのコントロールを UIKit または SwiftUI で描画し、システムの Liquid Glass マテリアルを適用します。ページの内容、スクロール、状態、画面遷移はWebViewが管理します。DOMとネイティブ表示の対応は[投影の仕組み](../README.md#how-projection-works)を参照してください。
 
 独自のビューを登録する[拡張API](native-ui-extensions.md)は実験的な機能です。
 

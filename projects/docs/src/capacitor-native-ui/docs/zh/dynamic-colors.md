@@ -70,7 +70,7 @@ if (result.available) {
 - 强调和前景角色，包括主要/次要/第三级容器。
 - 错误与错误容器对。
 - Surface、surface-container层级以及surface前景。
-- 轮廓（outline）、轮廓变体、遮罩（scrim）、反色和固定颜色角色。
+- 轮廓（outline）、轮廓变体（outlineVariant）、遮罩（scrim）、反色和固定颜色角色。
 
 使用 `MaterialColorRole` 表示角色名称，使用 `materialColorRoles` 来枚举这些角色。
 支持的名称。保留如`primary`这样的背景/前景对。

@@ -61,7 +61,7 @@ Chaque `MaterialColorScheme` contient des chaînes opaques à six chiffres `#RRG
 - Rôles d’accentuation et de premier plan, y compris les conteneurs primary/secondary/tertiary.
 - Paires d’erreur et de conteneur d’erreur.
 - Surface, niveaux de conteneur de surface et premiers plans de surface.
-- Contour, variante de contour, voile, rôles inverses et fixes.
+- Contour (outline), variante de contour (outlineVariant), voile (scrim), rôles inverses et fixes.
 
 Utilisez `MaterialColorRole` pour un nom de rôle et `materialColorRoles` pour énumérer les noms pris en charge. Préservez les paires arrière-plan/premier plan comme `primary` et `onPrimary` lors du rendu. Les valeurs proviennent des palettes dynamiques claires/sombres d’AndroidX Material 3 ; le plugin ne régénère pas de palette à partir d’une couleur de départ et n’expose pas de palettes tonales brutes. Les valeurs dépendent de la palette système de l’appareil.
 

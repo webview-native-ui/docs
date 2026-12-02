@@ -1,6 +1,10 @@
 ---
 title: "API"
 sourceRevision: "8b90aa3e684fdc511bdebd5cb5d359937b9e33a762e950c7cbca34010fae8df6"
+headingAliases:
+  "%E5%8A%A8%E6%80%81%E9%A2%9C%E8%89%B2": "android-dynamic-color"
+  "%E5%85%AC%E5%BC%80%E9%A2%9C%E8%89%B2%E5%90%88%E5%90%8C": "%E5%85%AC%E5%85%B1%E9%A2%9C%E8%89%B2%E7%B1%BB%E5%9E%8B"
+  "%E5%88%87%E6%8D%A2%E7%8A%B6%E6%80%81%E5%9B%BE%E6%A0%87": "%E5%BC%80%E5%85%B3%E7%9A%84%E7%8A%B6%E6%80%81%E5%9B%BE%E6%A0%87"
 ---
 
 参考 `@rdlabo/ionic-theme-md3` v9.3.0 导出的 JavaScript API。CSS 相关入口点已在 README 文档中详细说明。
@@ -13,27 +17,27 @@ sourceRevision: "8b90aa3e684fdc511bdebd5cb5d359937b9e33a762e950c7cbca34010fae8df
 
 为Ionic构建Material Design 3导航过渡效果。
 
-## 动态颜色
+## Android Dynamic Color
 
 #### `function` enableDynamicColors
 
 `(options: DynamicColorThemeOptions) => Promise<DynamicColorTheme>`
 
-将所选方案应用于文档根元素。该元素将拥有生成的内联属性和深色类，直到清理操作完成。有关设置、生命周期和回退行为的信息，请参见[Android动态颜色](/docs/dynamic-colors)。
+将所选配色方案应用于文档根元素。控制器负责管理生成的内联样式属性和深色模式类，直到清理资源。有关设置、生命周期和回退行为，请参阅 [Android Dynamic Color](/docs/dynamic-colors)。
 
 #### `function` materialToIonicColors
 
 `(scheme: MaterialColorScheme) => IonicColorVariables`
 
-将 Maps 中的材料颜色角色映射到 Ionic CSS 变量中。
+将 Material 颜色角色映射为 Ionic 的 CSS 变量。
 
 #### `function` materialToMd3Colors
 
 `(scheme: Partial<Record<MaterialColorRole, string>>) => IonicColorVariables`
 
-地图将材料颜色角色映射到 MD3 CSS 变量中。
+将传入的 Material 颜色角色映射为 MD3 的 CSS 变量。
 
-### 公开颜色合同
+### 公共颜色类型
 
 公开的 `materialColorRoles` 数组列出了支持的角色。`MaterialColorRole` 是其元素类型。一个 `MaterialColorScheme` 需要以下六个角色；其他角色是可选的。
 
@@ -79,7 +83,7 @@ interface DynamicColorTheme {
 }
 ```
 
-## 切换状态图标
+## 开关的状态图标
 
 #### `function` applyToggleStateIcons
 
@@ -93,4 +97,4 @@ interface DynamicColorTheme {
 
 `IonicConfig`
 
-一个可立即使用的Ionic配置对象。将`md3ThemeConfig`对象注入到你的框架的Ionic初始化函数中，然后根据需要覆盖个别属性。请参阅[主题设置](/docs/setup)和[主题配置](/docs/configuration)。
+一个可立即使用的Ionic配置对象。在框架的 Ionic 初始化配置中展开 `md3ThemeConfig` 对象，然后根据需要覆盖个别属性。请参阅[主题设置](/docs/setup)和[主题配置](/docs/configuration)。

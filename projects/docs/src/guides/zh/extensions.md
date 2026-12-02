@@ -384,25 +384,25 @@ Web计数器功能正常。请创建这个新的读取文件；所有行都是�
 
 ## 5. 重建并验证状态和备用方案
 
-从应用程序目录中，构建Web资源，同步后，在Xcode或Android Studio中重新构建选定的原生项目；仅重新加载Web内容无法安装Swift或Kotlin的更改。双击“增量”按钮：原生文本和Web数据计数必须达到2。禁用“源代码”按钮，并确认原生激活功能不可用。浏览器必须保留其Web计数器。当选定的主机和Web行为一致时，此任务即完成；无需从其他任务中获取诊断代码。
+在应用目录中构建 Web 资源并同步，然后用 Xcode 或 Android Studio 重新构建选定的原生项目。修改 Swift 或 Kotlin 后，需要重新构建原生项目才能生效。点按 Increment 两次，确认原生标签和 Web 元素的 data-count 属性均为 2。禁用 DOM 中的按钮后，确认原生按钮也无法触发。在浏览器中，Web 计数器应仍可使用。所选平台和 Web 的行为一致时，即可完成验证。无需添加其他指南中的诊断代码。
 
 ```sh
 npm run build
 npx cap sync
 ```
 
-同步后，在 Xcode 或 Android Studio 中重新构建选定的原生目标，然后重新启动应用程序。计数器与页面状态相关，因此新启动的应用程序计数器为 0。打开相同的 Counter 路由，并点击两次“Increment”按钮：此时，无论是原生标签还是 Web 元素的数据计数都应为 2。
+同步后，在 Xcode 或 Android Studio 中重新构建选定的原生目标并重启应用。计数器属于页面状态，重新启动后从 0 开始。打开同一个 Counter 页面，点按 Increment 两次。原生标签和 Web 元素的 data-count 属性都应为 2。
 
-当该页面可见时，在 WebView 检查器控制台中运行此操作。原生版本的“Increment”操作必须变得不可用，且计数应保持在 2。
+保持页面打开，在 WebView 检查器的控制台中运行以下代码。原生按钮 Increment 应变为不可用，计数应保持为 2。
 
 ```js
 document.querySelector('[data-counter] button').disabled = true;
 ```
 
-然后在同一个控制台中恢复“源”按钮。它必须再次可以使用。保持“源”按钮启用的功能不变；这些控制台操作不会添加永久性的应用程序代码。
+在同一个控制台中重新启用 DOM 中的按钮，确认可以再次点按。验证结束后让按钮保持启用；这些命令仅用于本次测试。
 
 ```js
 document.querySelector('[data-counter] button').disabled = false;
 ```
 
-对于其他道具、放置方式以及原生滚动跟踪，请参考[扩展参考](/projects/capacitor-native-ui/docs/native-ui-extensions)。
+其他 props、放置选项和原生滚动跟踪的用法见[扩展参考](/projects/capacitor-native-ui/docs/native-ui-extensions)。
