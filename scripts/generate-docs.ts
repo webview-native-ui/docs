@@ -1,4 +1,3 @@
-import { addCapacitorReleaseNote } from './capacitor-release-note';
 import { repairDisplayDiffSpacing } from './documented-diffs';
 import { GUIDE_CHAPTERS } from '../shared/guide-navigation';
 import { generateStandardSetup } from './standard-setup';
@@ -628,7 +627,7 @@ async function generateProject(
     if (page.demo && codes.length) {
       throw new Error(`${context} cannot combine an interactive demo with scroll-synced code`);
     }
-    const preparedDocgen = prepareDocgenMarkdown(addCapacitorReleaseNote(expanded, locale));
+    const preparedDocgen = prepareDocgenMarkdown(expanded);
     let html = rewriteInternalLinks(
       await markdownToHtml(repairDisplayDiffSpacing(preparedDocgen.markdown, page.diffFormat)),
       project,

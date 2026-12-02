@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars-Layout"
-sourceRevision: "fb2db46c55193d951ac652d1d9f688c16d1e3af05d3736f322c191e875facf87"
+sourceRevision: "95a4b874154e7bc6eaf5220191f31363fed85835e0408fa638a529b46d3f45e0"
 ---
 
 # Vertical Bars-Layout
@@ -8,7 +8,7 @@ sourceRevision: "fb2db46c55193d951ac652d1d9f688c16d1e3af05d3736f322c191e875facf8
 Dieses optionale Theme-Stylesheet übernimmt Web-Abstände und Positionierung um eine vertikale Seitenleiste. Es lässt sich mit Ihrem bestehenden Theme verwenden, ohne die vollständige iOS-27-Darstellung zu laden. Natives Rendering und Zustandssynchronisierung stellt separat [Capacitor Native UI](/capacitor-native-ui/docs/vertical-bars) bereit.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ```scss

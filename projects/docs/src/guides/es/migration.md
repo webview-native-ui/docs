@@ -1,6 +1,6 @@
 ---
 title: 'Configuración recomendada'
-sourceRevision: '269060a093ec151f2c7d07475dccaa9f11e57566a84dee8c5b8ba27f673f5c95'
+sourceRevision: '2f2fa28f3b1869b982f49c67c26420bd39282f967a42eea50a00645f55bb5220'
 ---
 
 # Configuración recomendada
@@ -11,7 +11,7 @@ Para la actualización desde Capacitor 8, comience por [Migraciones](/guides/mig
 
 ## 1. Comprueba los paquetes instalados
 
-Usa Node.js 24 o posterior y una [aplicación con Capacitor 9](https://capacitorjs.com/docs/updating/9-0) para iOS 16 o posterior, o Android API 26 o posterior (compileSdk 37). Instala el tema de iOS 27 desde `next`. En aplicaciones existentes, sustituye el paquete anterior del plugin y actualiza las importaciones.
+Usa Node.js 24 o posterior y una [aplicación con Capacitor 9](https://capacitorjs.com/docs/updating/9-0) para iOS 16 o posterior, o Android API 26 o posterior (compileSdk 37). En aplicaciones existentes, sustituye el paquete anterior del plugin y actualiza las importaciones.
 
 Para una aplicación basada en Ionic 9 y Capacitor 9, enumere los temas y plugins instalados para seleccionar los paquetes que se actualizarán en el paso 2. Para Cordova, consulte la [guía de plugins de Cordova](/projects/cordova-native-ui/docs/readme).
 
@@ -27,7 +27,7 @@ Para la aplicación combinada Ionic + Capacitor, actualice estos paquetes juntos
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@latest @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Si su aplicación utiliza la interfaz de usuario nativa incluida en un tema de iOS 27 anterior, siga la [guía de migración de paquetes](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation).

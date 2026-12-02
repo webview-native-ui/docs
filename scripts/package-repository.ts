@@ -101,10 +101,7 @@ export async function pinPackageSourceLinks(
           /@webview-native-ui\/capacitor-plugin(?:@(?:next|latest))?(?=\s|$)/g,
           '@webview-native-ui/capacitor-plugin@9',
         )
-        .replace(
-          /@rdlabo\/ionic-theme-ios27(?:@latest)?(?=\s|$)/g,
-          '@rdlabo/ionic-theme-ios27@next',
-        )
+        .replace(/@rdlabo\/ionic-theme-ios27@(?:next|latest)(?=\s|$)/g, '@rdlabo/ionic-theme-ios27')
         .replace(
           /@erkamyaman\/capacitor-foldable(?:@latest)?(?=\s|$)/g,
           '@erkamyaman/capacitor-foldable@9',

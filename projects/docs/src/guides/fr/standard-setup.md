@@ -1,6 +1,6 @@
 ---
 title: 'Configurer une application Ionic'
-sourceRevision: '0f7ac7488f279863b3275b28b2f09c33b88ebf3da88638006620d3a9472ac324'
+sourceRevision: '9f0692fe0ed7874b9517a6aaff288b14285f52c0d2bf8a2288a22a3a80d01581'
 headingAliases:
   'avant-de-commencer': '1.-installer-les-paquets'
   'verify-installation': '5.-v%C3%A9rifier-l%E2%80%99int%C3%A9gration'
@@ -14,11 +14,11 @@ Configurez une application Ionic + Capacitor existante avec iOS 26 comme thème 
 
 ## 1. Installer les paquets
 
-Utilisez Node.js 24 ou ultérieur et une [application Capacitor 9](https://capacitorjs.com/docs/updating/9-0) ciblant iOS 16+ ou Android API 26+ (compileSdk 37). Installez le thème iOS 27 depuis `next`. Dans une application existante, remplacez l’ancien paquet du plugin et mettez à jour ses imports.
+Utilisez Node.js 24 ou ultérieur et une [application Capacitor 9](https://capacitorjs.com/docs/updating/9-0) ciblant iOS 16+ ou Android API 26+ (compileSdk 37). Dans une application existante, remplacez l’ancien paquet du plugin et mettez à jour ses imports.
 
 ```sh
 npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios26 \
-  @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 \
+  @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 \
   @erkamyaman/capacitor-foldable@9
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: "Migration"
-sourceRevision: "8a02719a6c5fe107eb8ea1c68bc6a561eb380070d28203cd1e2533a28e996eac"
+sourceRevision: "d0003ff451fbaf8f8b0066b018e24664e4526f2a75ea5f2122ce6857903923af"
 ---
 
 # Migration
@@ -64,7 +64,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 Aktualisieren Sie bei Anwendungen mit Gerätegeometrie für die Seitenleiste oder Native UI alle drei Pakete einschließlich Foldable. Sie werden unabhängig versioniert; verwenden Sie gemäß der Peer-Abhängigkeit des Themes kompatible Versionen:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Der folgende Resolver-Import liefert Layoutwerte, ohne die native Projektion zu aktivieren. Reine Theme-Anwendungen ohne geräteseitige Leiste können den Schritt zur Gerätegeometrie überspringen.
@@ -142,13 +142,13 @@ Das Theme und Native UI werden unabhängig versioniert. Wählen Sie bei gemeinsa
 Aktualisieren Sie bei reinen Theme-Apps das Theme-Paket. Behalten Sie bestehende Theme-Importe und CSS-/Sass-Pfade; ausschließlich für das Theme sind weder nativer Start noch Plugin-Einrichtung nötig.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 Installieren Sie bei Apps mit Theme und nativen Bedienelementen beide als direkte Anwendungsabhängigkeiten:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Für native Bedienelemente mit Ihrer bestehenden Web-Darstellung folgen Sie [Nur Native UI](setup.md). Installieren Sie das native Paket direkt und behalten Sie Ihre Web-Stile. Das Plugin benötigt zur Auswahl unterstützter Bedienelemente keine Theme-Variablen mehr; Web-Layout bleibt Aufgabe Ihrer App oder Ihres Themes. Nativer Start benötigt Capacitor 9. Der Ionic-Adapter benötigt Ionic 8.8.1 oder neuer innerhalb von Ionic 8 oder 9; `/core` benötigt kein Ionic.

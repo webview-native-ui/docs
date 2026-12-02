@@ -1,6 +1,6 @@
 ---
 title: "添加 Native UI"
-sourceRevision: "3e05bf6dc01d68c74f4f1647572850aec7c49e4765eadfcdce6e018de29b8e3e"
+sourceRevision: "d98b78bfc06dbd66c61277fa670ec0e638760334b0c7fb67fc015f06e1ceb5cd"
 ---
 
 # 将 Native UI 添加到您的主题中
@@ -20,7 +20,7 @@ sourceRevision: "3e05bf6dc01d68c74f4f1647572850aec7c49e4765eadfcdce6e018de29b8e3
 该主题与 Native UI 是独立版本控制的。请安装与主题所声明的依赖项兼容的 Native UI 版本，并将 Foldable 作为单独的应用程序依赖项进行安装。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 保留来自[主题设置](setup.md)的样式表，其中包括 Vertical Bars 布局。使用Foldable 9.x与Capacitor 9。Capacitor的默认插件发现需要直接依赖；仅通过主题安装的副本无法注册原生插件。

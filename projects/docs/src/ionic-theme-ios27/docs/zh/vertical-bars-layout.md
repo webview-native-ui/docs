@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars 布局"
-sourceRevision: "fb2db46c55193d951ac652d1d9f688c16d1e3af05d3736f322c191e875facf87"
+sourceRevision: "95a4b874154e7bc6eaf5220191f31363fed85835e0408fa638a529b46d3f45e0"
 ---
 
 # Vertical Bars 布局
@@ -8,7 +8,7 @@ sourceRevision: "fb2db46c55193d951ac652d1d9f688c16d1e3af05d3736f322c191e875facf8
 此可选的主题样式表具有垂直栏周围的网页间距和定位功能。它可以与您现有的主题一起使用，而无需加载完整的iOS 27外观。原生渲染和状态同步则由[Capacitor Native UI](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/vertical-bars)单独提供。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ```scss

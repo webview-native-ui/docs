@@ -1,6 +1,6 @@
 ---
 title: "Migración del tema"
-sourceRevision: "d3261ec4f1e19e9d0d81a979b8c4b17884f22bbf6dc69083a74498fa29b9da1b"
+sourceRevision: "31154f86f75fb5a6879a4313ec33dfbf59766b6768536728e5cb4294af38e3dc"
 ---
 
 Esta guía abarca las actualizaciones del tema para iOS 27 y su integración con Capacitor. Para Cordova, instale el tema por separado y siga la [guía de configuración de Cordova](cordova.md).
@@ -79,13 +79,13 @@ Esta sección abarca la misma actualización tanto en las guías del tema como e
 En aplicaciones que solo se basan en temas, actualice el tema:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next
+npm install @rdlabo/ionic-theme-ios27
 ```
 
 Para aplicaciones que utilizan la geometría de rieles del dispositivo o Native UI, actualice los tres paquetes, incluyendo Foldable. Estos están versiónados de forma independiente; utilice versiones compatibles de acuerdo con las dependencias entre temas.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 La importación del resolutor a continuación proporciona valores de diseño sin activar la proyección nativa. Las aplicaciones exclusivamente temáticas que no cuentan con un riel de dispositivos pueden omitir el paso de geometría de dispositivos.
@@ -147,7 +147,7 @@ Añada el paquete nativo como una dependencia de aplicación directa, actualice 
 Instale Foldable junto con el tema como parte de la configuración estándar:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 Sustituye la disposición del dispositivo anterior, APIs, por las suscripciones Foldable:
@@ -171,7 +171,7 @@ Para una aplicación que utiliza `@rdlabo/ionic-theme-ios26`, la migración reco
 Mantenga el paquete iOS 26 y agregue iOS 27. El nuevo tema requiere `@ionic/core` 8.8.1 o posterior (Ionic 8 o 9).
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ### 2. Hacer que los estilos sean adaptables.

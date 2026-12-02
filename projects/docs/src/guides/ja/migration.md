@@ -1,6 +1,6 @@
 ---
 title: '推奨構成'
-sourceRevision: '269060a093ec151f2c7d07475dccaa9f11e57566a84dee8c5b8ba27f673f5c95'
+sourceRevision: '2f2fa28f3b1869b982f49c67c26420bd39282f967a42eea50a00645f55bb5220'
 headingAliases:
   '4.-%E5%A4%96%E8%A6%B3%E3%81%AE%E6%96%B9%E9%87%9D%E3%82%92%E4%BF%9D%E3%81%A3%E3%81%A6%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E3%82%92%E6%95%B4%E7%90%86%E3%81%99%E3%82%8B': '3.-%E9%85%8D%E8%89%B2%E3%82%92%E4%BF%9D%E3%81%A3%E3%81%A6%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%92%E6%95%B4%E7%90%86%E3%81%99%E3%82%8B'
 ---
@@ -13,7 +13,7 @@ Capacitor 8 から更新する場合は、先に[バージョン別の移行手�
 
 ## 1. 使用中のパッケージを確認する
 
-Node.js 24 以降と [Capacitor 9 のアプリ](https://capacitorjs.com/docs/updating/9-0)を使用します。iOS は 16 以上、Android は API 26 以上（compileSdk 37）が必要です。iOS 27 テーマは `next` から導入します。既存アプリでは旧プラグインパッケージと import を置き換えてください。
+Node.js 24 以降と [Capacitor 9 のアプリ](https://capacitorjs.com/docs/updating/9-0)を使用します。iOS は 16 以上、Android は API 26 以上（compileSdk 37）が必要です。既存アプリでは旧プラグインパッケージと import を置き換えてください。
 
 Ionic 9・Capacitor 9 のアプリで、手順2の更新対象となるテーマとプラグインを確認します。Cordova アプリは [Cordova プラグインのガイド](/projects/cordova-native-ui/docs/readme)を参照してください。
 
@@ -27,7 +27,7 @@ npm ls @rdlabo/capacitor-native-ui @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@latest @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 旧iOS 27テーマに内蔵されたNative UIを使っている場合は、[パッケージの移行ガイド](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation)に従ってください。

@@ -1,6 +1,6 @@
 ---
 title: "Migración"
-sourceRevision: "8a02719a6c5fe107eb8ea1c68bc6a561eb380070d28203cd1e2533a28e996eac"
+sourceRevision: "d0003ff451fbaf8f8b0066b018e24664e4526f2a75ea5f2122ce6857903923af"
 ---
 
 # Migración
@@ -64,7 +64,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 Para aplicaciones que utilizan la geometría de rieles del dispositivo o Native UI, actualice los tres paquetes, incluyendo Foldable. Estos están versiónados de forma independiente; utilice versiones compatibles de acuerdo con las dependencias entre temas.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 La importación del resolutor a continuación proporciona valores de diseño sin activar la proyección nativa. Las aplicaciones exclusivamente temáticas que no cuentan con un riel de dispositivos pueden omitir el paso de geometría de dispositivos.
@@ -142,13 +142,13 @@ El tema y la interfaz nativa se versionan de forma independiente. Al utilizar am
 Para aplicaciones que solo utilizan temas, actualice el paquete del tema. Mantenga las importaciones de temas existentes y los caminos de CSS/Sass; no es necesario configurar el inicio nativo ni utilizar plugins para el uso exclusivo con temas.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 Para las aplicaciones que utilizan tanto el tema como los controles nativos, instale ambos como dependencias directas de la aplicación:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Para controles nativos con el aspecto web existente, siga [Solo UI nativo](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup). Instale el paquete nativo directamente y mantenga los estilos web existentes. El plugin ya no requiere variables de tema para seleccionar controles compatibles; el diseño web sigue siendo responsabilidad de su aplicación o tema. El inicio nativo requiere Capacitor 9. El adaptador Ionic requiere Ionic 8.8.1 o posterior en Ionic 8 o 9; la entrada `/core` no requiere Ionic.

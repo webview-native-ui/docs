@@ -1,6 +1,6 @@
 ---
 title: "Disposición de Vertical Bars"
-sourceRevision: "fb2db46c55193d951ac652d1d9f688c16d1e3af05d3736f322c191e875facf87"
+sourceRevision: "95a4b874154e7bc6eaf5220191f31363fed85835e0408fa638a529b46d3f45e0"
 ---
 
 # Disposición de Vertical Bars
@@ -8,7 +8,7 @@ sourceRevision: "fb2db46c55193d951ac652d1d9f688c16d1e3af05d3736f322c191e875facf8
 Esta hoja de estilo de tema opcional incluye espaciamientos y posicionamiento en la web alrededor de una barra vertical. Puede utilizarse con su tema existente sin cargar todo el aspecto de iOS 27. La renderización nativa y la sincronización de estados son proporcionadas por separado por [Capacitor Native UI](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/vertical-bars).
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ```scss

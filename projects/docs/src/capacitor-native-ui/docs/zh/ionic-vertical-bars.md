@@ -1,6 +1,6 @@
 ---
 title: "在现有主题中使用 Vertical Bars"
-sourceRevision: "ded0f1d356357bd09dd1370e1be96325cf6dea4ade9f27eef6e833ddfa5416e2"
+sourceRevision: "786e190c3a622d45a7599e4eeaf1ddf6c23081b24059e67ae26ad2e394af5637"
 ---
 
 Vertical Bars是默认Native UI设置的一部分。请使用本指南来保留应用程序现有的Web主题，而不是采用标准的iOS 27主题预设。您可以根据应用程序的组件选择相应的设置，无论您使用的是Angular、React、Vue还是其他框架。
@@ -28,7 +28,7 @@ iPhone Duo 的支持功能以及 Vertical Bars 功能在版本 2.0.0 起已稳�
 从您现有的Ionic应用程序开始（Ionic `>=9 <10`，Capacitor 9）。已安装的 Foldable 版本必须满足[设备布局API要求](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable)：版本9.x。同时安装Native UI、布局样式表包以及所需的设备状态插件。
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 保留现有的主题导入。将此代码添加到你的全局Sass文件中：

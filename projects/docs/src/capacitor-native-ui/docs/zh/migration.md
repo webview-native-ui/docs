@@ -1,6 +1,6 @@
 ---
 title: "迁移"
-sourceRevision: "8a02719a6c5fe107eb8ea1c68bc6a561eb380070d28203cd1e2533a28e996eac"
+sourceRevision: "d0003ff451fbaf8f8b0066b018e24664e4526f2a75ea5f2122ce6857903923af"
 ---
 
 # 迁移
@@ -64,7 +64,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 对于使用设备导轨几何结构或 Native UI 的应用程序，需要更新所有三个软件包，包括 Foldable。这些软件包具有独立的版本控制；请根据主题的相互依赖关系选择兼容的版本。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 以下的解析器导入提供了布局值，但不启用原生投影。仅主题的应用程序，如果没有设备导轨，可以跳过设备几何形状步骤。
@@ -142,13 +142,13 @@ Native UI在2.0.0版本中从预览版升级为正式支持。实验性扩展功
 对于仅包含主题的应用程序，请更新主题包。保留现有的主题导入和CSS/Sass路径；仅使用主题时不需要进行原生启动或插件设置。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 对于同时使用主题和原生控件的应用程序，需将两者都作为直接的应用程序依赖项进行安装：
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 对于具有现有Web外观的原生控件，请遵循[仅原生UI](https://webview-native-ui.com/projects/capacitor-native-ui/docs/setup)。直接安装原生包，并保持现有的Web样式。该插件不再需要主题变量来选择支持的控件；Web布局由您的应用程序或主题负责。原生启动需要Capacitor 9。Ionic适配器需要Ionic 8.8.1或更高版本（在Ionic 8或9中）；`/core`条目不需要Ionic。

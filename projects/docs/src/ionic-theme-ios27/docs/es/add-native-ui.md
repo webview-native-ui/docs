@@ -1,6 +1,6 @@
 ---
 title: "Añadir Native UI"
-sourceRevision: "3e05bf6dc01d68c74f4f1647572850aec7c49e4765eadfcdce6e018de29b8e3e"
+sourceRevision: "d98b78bfc06dbd66c61277fa670ec0e638760334b0c7fb67fc015f06e1ceb5cd"
 ---
 
 # Añada Native UI a su tema.
@@ -20,7 +20,7 @@ Esta guía asume que se trata de una aplicación Capacitor 9 con un proyecto iOS
 El tema y Native UI están versiónados de forma independiente. Instale la versión Native UI, compatible con la dependencia declarada del tema, e instale Foldable como una dependencia de aplicación separada.
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Conserva la hoja de estilo de la [configuración del tema](setup.md), que incluye el diseño de Vertical Bars. Utiliza Foldable 9.x con Capacitor 9. El descubrimiento de plugins en Capacitor requiere una dependencia directa; la copia instalada únicamente a través del tema no registra el plugin nativo.

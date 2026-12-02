@@ -6,7 +6,7 @@ For the upgrade from Capacitor 8, start with [Migrations](/guides/migrations).
 
 ## 1. Record the installed packages
 
-Use Node.js 24 or later and a [Capacitor 9 app](https://capacitorjs.com/docs/updating/9-0) with iOS 16+ or Android API 26+ (compileSdk 37). Install the iOS 27 theme from `next`. For an existing app, replace the old plugin package and update its imports.
+Use Node.js 24 or later and a [Capacitor 9 app](https://capacitorjs.com/docs/updating/9-0) with iOS 16+ or Android API 26+ (compileSdk 37). For an existing app, replace the old plugin package and update its imports.
 
 For an Ionic 9 and Capacitor 9 app, list the installed themes and plugins to select the packages to update in step 2. For Cordova, see the [Cordova plugin guide](/projects/cordova-native-ui/docs/readme).
 
@@ -22,7 +22,7 @@ For the combined Ionic + Capacitor app, update these packages together, keeping 
 
 ```sh
 npm uninstall @rdlabo/capacitor-native-ui
-npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26@latest @rdlabo/ionic-theme-ios27@latest @rdlabo/ionic-theme-md3@latest @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 If your app uses the Native UI bundled with an older iOS 27 theme, follow the [package migration guide](/projects/ionic-theme-ios27/docs/migration#native-ui-package-separation).

@@ -79,13 +79,13 @@ const ionicConfig = {
 テーマだけを使うアプリでは、テーマを更新します。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next
+npm install @rdlabo/ionic-theme-ios27
 ```
 
 デバイスのレール寸法や Native UI を使うアプリでは、Foldable を含む3つのパッケージをすべて更新します。これらは独立してバージョン管理されています。テーマの peer dependency に従って互換性のあるバージョンを使ってください。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 以下のリゾルバーのインポートは、ネイティブ投影を有効にせずレイアウト値を取得します。デバイスのレールを使わないテーマ専用アプリでは、デバイス寸法の手順を省略できます。
@@ -147,7 +147,7 @@ npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9
 標準セットアップの一部として、テーマと一緒に Foldable をインストールします。
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 従来のデバイスレイアウト API を Foldable の購読に置き換えます。
@@ -171,7 +171,7 @@ npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
 iOS 26 パッケージを残して iOS 27 を追加します。新しいテーマには `@ionic/core` 8.8.1 以降（Ionic 8 または 9）が必要です。
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ### 2. スタイルを環境に応じて切り替える

@@ -211,7 +211,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0-0",
+    "version": "2.3.0",
     "description": "iOS 27 styling, motion, and Web layout for Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -845,7 +845,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0-0",
+    "version": "2.3.0",
     "description": "Ionic向けのiOS 27スタイル、アニメーション、Webレイアウト。",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -1479,7 +1479,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0-0",
+    "version": "2.3.0",
     "description": "Styles, animations et disposition Web iOS 27 pour Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -2113,7 +2113,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0-0",
+    "version": "2.3.0",
     "description": "iOS-27-Stile, Animationen und Web-Layout für Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -2747,7 +2747,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0-0",
+    "version": "2.3.0",
     "description": "Estilo, movimiento y diseño web para iOS 27 en Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -3381,7 +3381,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0-0",
+    "version": "2.3.0",
     "description": "适用于Ionic的iOS 27风格设计、动画效果以及网页布局。",
     "path": "/projects/ionic-theme-ios27",
     "pages": [

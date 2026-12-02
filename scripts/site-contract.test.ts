@@ -309,7 +309,7 @@ test('separates iOS 26 and iOS 27 documentation, source branches, and screenshot
     assert.equal(project.demoUrl, 'https://ionic-theme-ios27.rdlabo.dev/');
     assert.equal(
       project.releaseNotesUrl,
-      'https://github.com/webview-native-ui/ionic-theme-ios27/releases/tag/ios27-v2.3.0-0',
+      'https://github.com/webview-native-ui/ionic-theme-ios27/releases/tag/ios27-v2.3.0',
     );
     assert.ok((project.overviewHtml.match(/<img /g) ?? []).length > 0);
     assert.doesNotMatch(project.overviewHtml, /&lt;img|src="\.\//);

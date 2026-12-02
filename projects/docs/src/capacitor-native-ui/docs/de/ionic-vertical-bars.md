@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars mit Ihrem bestehenden Theme"
-sourceRevision: "ded0f1d356357bd09dd1370e1be96325cf6dea4ade9f27eef6e833ddfa5416e2"
+sourceRevision: "786e190c3a622d45a7599e4eeaf1ddf6c23081b24059e67ae26ad2e394af5637"
 headingAliases:
   '4.-erstellen%2C-synchronisieren-und-auf-iphone-duo-ausf%C3%BChren': '4.-erstellen%2C-synchronisieren-und-unter-ios-ausf%C3%BChren'
 ---
@@ -30,7 +30,7 @@ Unterstützung für iPhone Duo und Vertical Bars sind ab Version 2.0.0 stabil.
 Beginnen Sie mit Ihrer bestehenden Ionic-App (Ionic `>=9 <10`, Capacitor 9). Bestehende Foldable-Installationen müssen die [Gerätelayout-API-Anforderung](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable) erfüllen: Version 9.x. Installieren Sie Native UI, das Layout-Stylesheet-Paket und das erforderliche Gerätezustands-Plugin zusammen:
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Behalten Sie Ihre vorhandenen Theme-Imports bei. Ergänzen Sie in Ihrer globalen Sass-Datei Folgendes:

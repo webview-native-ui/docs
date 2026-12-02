@@ -13,7 +13,7 @@ title: Ionic アプリで Native UI をセットアップする
 ## 1. パッケージをインストールする
 
 ```sh
-npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 Capacitor 9 と iOS プロジェクトを持つ既存の Ionic アプリを使います。標準構成は iOS 27 テーマのプリセットと、Foldable 9.xを使用します。

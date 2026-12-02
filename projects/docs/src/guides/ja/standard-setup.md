@@ -1,6 +1,6 @@
 ---
 title: 'Ionicアプリに導入する'
-sourceRevision: '0f7ac7488f279863b3275b28b2f09c33b88ebf3da88638006620d3a9472ac324'
+sourceRevision: '9f0692fe0ed7874b9517a6aaff288b14285f52c0d2bf8a2288a22a3a80d01581'
 headingAliases:
   '%E5%85%A8%E5%AF%BE%E8%B1%A1%EF%BC%9A%E5%B0%8E%E5%85%A5%E5%AE%8C%E4%BA%86%E3%81%AE%E7%A2%BA%E8%AA%8D': '%E7%AB%AF%E6%9C%AB%E3%81%94%E3%81%A8%E3%81%AE%E5%8B%95%E4%BD%9C'
   '5.-%E5%B0%8E%E5%85%A5%E7%B5%90%E6%9E%9C%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B': '5.-%E3%83%86%E3%83%BC%E3%83%9E%E3%81%A8%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E5%8B%95%E4%BD%9C%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B'
@@ -18,11 +18,11 @@ Ionic 9・Capacitor 9のアプリに、iOSとAndroidのテーマを追加しま�
 
 ## 1. パッケージをインストールする
 
-Node.js 24 以降と [Capacitor 9 のアプリ](https://capacitorjs.com/docs/updating/9-0)を使用します。iOS は 16 以上、Android は API 26 以上（compileSdk 37）が必要です。iOS 27 テーマは `next` から導入します。既存アプリでは旧プラグインパッケージと import を置き換えてください。
+Node.js 24 以降と [Capacitor 9 のアプリ](https://capacitorjs.com/docs/updating/9-0)を使用します。iOS は 16 以上、Android は API 26 以上（compileSdk 37）が必要です。既存アプリでは旧プラグインパッケージと import を置き換えてください。
 
 ```sh
 npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios26 \
-  @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 \
+  @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 \
   @erkamyaman/capacitor-foldable@9
 ```
 

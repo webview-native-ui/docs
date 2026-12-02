@@ -1,6 +1,6 @@
 ---
 title: "自适应主题"
-sourceRevision: "8d406fd1f0d213624cc2138082aad25e33bfcc8242da812b4ea7509005c5fec9"
+sourceRevision: "2aa16110af16240f129fbd2578560ebba84cb747d91b6701118c3bdffa98e4f2"
 ---
 
 # 使用 iOS 26、iOS 27 和 MD3 主题
@@ -12,7 +12,7 @@ sourceRevision: "8d406fd1f0d213624cc2138082aad25e33bfcc8242da812b4ea7509005c5fec
 在现有的 Ionic 8 或 9 应用中安装这两个主题（`@ionic/core` 8.8.1 或更高版本）：
 
 ```bash
-npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ## 2. 加载样式
@@ -111,7 +111,7 @@ setConfig({ radius });
 安装这三个主题，以便在支持的Safari版本上使用iOS 27，在之前的Safari版本中回退到iOS 26，并且当Ionic以Material Design模式运行时使用MD3。这三个主题都需要`@ionic/core` 8.8.1或更高版本：
 
 ```bash
-npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @erkamyaman/capacitor-foldable@9
 ```
 
 保持这两个iOS主题遵循与步骤2中使用的相同浏览器特性检查，然后无条件加载MD3。在整个代码中使用`meta.load-css()`也能确保在生成的CSS中，条件性iOS样式之后仍然保留MD3样式。

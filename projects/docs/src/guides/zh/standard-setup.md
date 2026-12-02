@@ -1,6 +1,6 @@
 ---
 title: '配置 Ionic 应用'
-sourceRevision: '0f7ac7488f279863b3275b28b2f09c33b88ebf3da88638006620d3a9472ac324'
+sourceRevision: '9f0692fe0ed7874b9517a6aaff288b14285f52c0d2bf8a2288a22a3a80d01581'
 ---
 
 # 配置 Ionic 应用
@@ -9,11 +9,11 @@ sourceRevision: '0f7ac7488f279863b3275b28b2f09c33b88ebf3da88638006620d3a9472ac32
 
 ## 1. 安装软件包
 
-请使用 Node.js 24 或更高版本，并准备一个面向 iOS 16 及以上或 Android API 26 及以上（compileSdk 37）的 [Capacitor 9 应用](https://capacitorjs.com/docs/updating/9-0)。从 `next` 安装 iOS 27 主题。已有应用还需替换旧插件包并更新 import。
+请使用 Node.js 24 或更高版本，并准备一个面向 iOS 16 及以上或 Android API 26 及以上（compileSdk 37）的 [Capacitor 9 应用](https://capacitorjs.com/docs/updating/9-0)。已有应用还需替换旧插件包并更新 import。
 
 ```sh
 npm install @webview-native-ui/capacitor-plugin@9 @rdlabo/ionic-theme-ios26 \
-  @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 \
+  @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 \
   @erkamyaman/capacitor-foldable@9
 ```
 

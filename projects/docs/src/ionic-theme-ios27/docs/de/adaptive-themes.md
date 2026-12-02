@@ -1,6 +1,6 @@
 ---
 title: "iOS-26-, iOS-27- und MD3-Themes verwenden"
-sourceRevision: "8d406fd1f0d213624cc2138082aad25e33bfcc8242da812b4ea7509005c5fec9"
+sourceRevision: "2aa16110af16240f129fbd2578560ebba84cb747d91b6701118c3bdffa98e4f2"
 ---
 # iOS-26-, iOS-27- und MD3-Themes verwenden
 
@@ -11,7 +11,7 @@ Verwenden Sie diese optionale Einrichtung, wenn Browserfunktionen die iOS-Stile 
 Installieren Sie beide Themes in einer bestehenden Ionic-8- oder Ionic-9-Anwendung (`@ionic/core` ab 8.8.1):
 
 ```bash
-npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @erkamyaman/capacitor-foldable@9
 ```
 
 ## 2. Stylesheets laden
@@ -110,7 +110,7 @@ Mit diesem Markup können Sie die Darstellung eingerückter, gruppierter Listen 
 Installieren Sie alle drei Themes, um iOS 27 auf unterstützten Safari-Versionen, iOS 26 als Rückfalloption auf der vorherigen Safari-Generation und MD3 im Material-Design-Modus von Ionic zu verwenden. Alle drei Themes benötigen `@ionic/core` ab 8.8.1:
 
 ```bash
-npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27@next @rdlabo/ionic-theme-md3 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios26 @rdlabo/ionic-theme-ios27 @rdlabo/ionic-theme-md3 @erkamyaman/capacitor-foldable@9
 ```
 
 Laden Sie die beiden iOS-Themes weiterhin unter denselben Browserfunktionsprüfungen wie in Schritt 2 und MD3 anschließend ohne Bedingung. Die durchgehende Verwendung von `meta.load-css()` stellt außerdem sicher, dass die MD3-Stile im erzeugten CSS nach den bedingten iOS-Stilen stehen:

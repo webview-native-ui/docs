@@ -1,6 +1,6 @@
 ---
 title: "Vertical Bars con tu tema actual"
-sourceRevision: "ded0f1d356357bd09dd1370e1be96325cf6dea4ade9f27eef6e833ddfa5416e2"
+sourceRevision: "786e190c3a622d45a7599e4eeaf1ddf6c23081b24059e67ae26ad2e394af5637"
 ---
 
 Vertical Bars forma parte de la configuración predeterminada Native UI. Utilice esta guía para mantener el tema web existente de su aplicación, en lugar de adoptar el preestablecido de tema iOS 27. Elija la configuración adecuada para los componentes de su aplicación, independientemente de si utiliza Angular, React, Vue o otro framework.
@@ -28,7 +28,7 @@ El soporte para iPhone Duo y Vertical Bars es estable, a partir de la versión 2
 Comienza con tu aplicación Ionic existente (Ionic `>=9 <10`, Capacitor 9). Las instalaciones Foldable existentes deben cumplir con el [requisito de la API de dispositivos](https://webview-native-ui.com/projects/capacitor-native-ui/docs/vertical-bars#use-with-capacitor-foldable): versión 9.x. Instala Native UI, el paquete de estilos de diseño y el complemento necesario para el estado del dispositivo.
 
 ```bash
-npm install @rdlabo/ionic-theme-ios27@next @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable@9
 ```
 
 Mantenga sus importaciones de temas existentes. Añándele a su archivo Sass global:
