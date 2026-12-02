@@ -1,6 +1,8 @@
-# Migrate to the recommended setup
+# Recommended setup
 
 Earlier versions required apps to configure each package separately. This guide shows how to replace those settings with the recommended setup for the themes and native features your Ionic app already uses.
+
+For the upgrade from Capacitor 8, start with [Migrations](/guides/migrations).
 
 ## 1. Record the installed packages
 

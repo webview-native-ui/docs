@@ -1,11 +1,13 @@
 ---
-title: 'Migrer vers la configuration recommandée'
-sourceRevision: 'e5c845f7ebcc22e7470a0e804bc3143fb9cd20ccf1cf81691bd28478d4e5132e'
+title: 'Configuration recommandée'
+sourceRevision: '73f5c91d77893e7cdb46a9448e970d48829ac376534132fcaa88be5926cf3eca'
 ---
 
-# Migrer vers la configuration recommandée
+# Configuration recommandée
 
 Les versions précédentes demandaient de configurer chaque paquet séparément dans l’application. Ce guide explique comment remplacer ces réglages par la configuration recommandée pour les thèmes et les fonctions natives que votre application Ionic utilise déjà.
+
+Pour passer de Capacitor 8 à 9, commencez par les [migrations](/guides/migrations).
 
 ## 1. Relever les paquets installés
 

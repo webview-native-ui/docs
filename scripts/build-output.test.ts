@@ -565,13 +565,19 @@ test('shared guides lead from the complete setup to localized package details', 
     assert.equal(home.querySelectorAll('.guide-chapters a[href$="/migration"]').length, 0);
     assert.ok(
       home.querySelector(
-        `section[aria-labelledby="migration-navigation-title"] a[href="${prefix}/projects/cordova-native-ui/docs/readme"]`,
+        `section[aria-labelledby="installation-navigation-title"] a[href="${prefix}/projects/cordova-native-ui/docs/readme"]`,
       ),
     );
     assert.ok(
       home.querySelector(
         'section[aria-labelledby="migration-navigation-title"] a[href$="/migration"]',
       ),
+    );
+    assert.deepEqual(
+      [...home.querySelectorAll('section[aria-labelledby="migration-navigation-title"] a')].map(
+        (link) => link.getAttribute('href'),
+      ),
+      [`${prefix}/guides/migrations`, `${prefix}/guides/migration`],
     );
     assert.ok(home.querySelector('#installation-navigation-title'));
     assert.ok(home.querySelector('#task-navigation-title'));

@@ -123,7 +123,7 @@ export class App {
   protected readonly guideCopy = guideCopyForLocale(this.#locale);
   protected readonly guideChapters = guideChaptersForLocale(this.#locale);
   protected readonly taskGuides = this.guideChapters.filter((chapter) => chapter.kind === 'task');
-  protected readonly migrationGuide = this.guideChapters.find(
+  protected readonly migrationGuides = this.guideChapters.filter(
     (chapter) => chapter.kind === 'migration',
   );
   protected guideHref(path: string): string {

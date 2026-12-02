@@ -50,13 +50,29 @@ export const GUIDE_CHAPTERS = [
     },
   },
   {
+    id: 'migrations',
+    kind: 'migration',
+    title: {
+      en: 'Migrations',
+      ja: 'バージョン別の移行手順',
+      fr: 'Migrations',
+      de: 'Migrationen',
+    },
+    description: {
+      en: 'Version-specific steps for upgrading an existing Native UI app.',
+      ja: '既存の Native UI アプリを更新するためのバージョン別の手順です。',
+      fr: 'Procédures de mise à niveau par version pour les applications Native UI existantes.',
+      de: 'Versionsspezifische Anleitungen zur Aktualisierung bestehender Native-UI-Apps.',
+    },
+  },
+  {
     id: 'migration',
     kind: 'migration',
     title: {
-      en: 'Migrate to the recommended setup',
-      ja: '推奨構成に移行する',
-      fr: 'Migrer vers la configuration recommandée',
-      de: 'Zur empfohlenen Konfiguration wechseln',
+      en: 'Recommended setup',
+      ja: '推奨構成',
+      fr: 'Configuration recommandée',
+      de: 'Empfohlene Konfiguration',
     },
     description: {
       en: 'Move to the current setup while keeping your application’s responsibilities clear.',
@@ -140,11 +156,11 @@ export const GUIDE_COPY = {
     fr: 'Installation',
     de: 'Einrichtung',
   },
-  otherGuides: {
-    en: 'Other',
-    ja: 'その他',
-    fr: 'Autres',
-    de: 'Sonstiges',
+  migrationGroup: {
+    en: 'Migration',
+    ja: '移行',
+    fr: 'Migration',
+    de: 'Migration',
   },
   standardAudience: {
     en: 'For Ionic 9 + Capacitor 9',

@@ -1,11 +1,13 @@
 ---
-title: 'Zur empfohlenen Konfiguration wechseln'
-sourceRevision: 'e5c845f7ebcc22e7470a0e804bc3143fb9cd20ccf1cf81691bd28478d4e5132e'
+title: 'Empfohlene Konfiguration'
+sourceRevision: '73f5c91d77893e7cdb46a9448e970d48829ac376534132fcaa88be5926cf3eca'
 ---
 
-# Zur empfohlenen Konfiguration wechseln
+# Empfohlene Konfiguration
 
 Bisher mussten Apps jedes Paket einzeln konfigurieren. Diese Anleitung zeigt, wie Sie die bisherigen Einstellungen für die bereits verwendeten Themes und nativen Funktionen Ihrer Ionic-App durch die empfohlene Konfiguration ersetzen.
+
+Für den Wechsel von Capacitor 8 beginnen Sie mit den [Migrationen](/guides/migrations).
 
 ## 1. Die installierten Pakete erfassen
 
