@@ -1,6 +1,6 @@
 ---
 title: "Besonderes Markup"
-sourceRevision: "f1b82fd450564bbd66dda7b769a435dd9277fada395ee64951366b826b34a162"
+sourceRevision: "25c89a278484b7da79db4fe59f9af4761ba95738ebe06d22073a69a4bbb294a6"
 ---
 
 # Besonderes Markup
@@ -17,6 +17,26 @@ Verwenden Sie `type="submit"` für eine echte Formularübermittlung. Ist eine Ü
 ```
 
 Explizite Ionic-Farben, der deaktivierte Zustand und `fill="clear"` / `fill="outline"` behalten ihre normale Bedeutung. Die Klasse erzwingt keine andere Füllung.
+
+## Verbundene Schaltflächen
+
+Mit `.segment-group` auf einem `ion-segment` lassen sich Optionen als verbundene Material-3-Schaltflächen darstellen. Ionic verwaltet den Wert, die Tastaturnavigation und den deaktivierten Zustand. Beim Drücken werden die inneren Ecken weniger stark abgerundet, und vom Berührungspunkt breitet sich ein Welleneffekt aus. Nach dem Loslassen erhält die ausgewählte Schaltfläche eine Kapselform. Wie bei der Lautstärkeauswahl im Transit-Modus von Android 17 bleiben Breite und Abstand der Schaltflächen während der Bedienung konstant.
+
+Standardmäßig ist der Hintergrund jeder Schaltfläche 40 px hoch, die Berührungsfläche 48 px. Mit `.segment-group-large` zusätzlich zu `.segment-group` sind die Schaltflächen 56 px hoch. Beide Größen lassen sich in der Toolbar und im Seiteninhalt verwenden.
+
+Im Seiteninhalt steht die Gruppe mittig. Jede Schaltfläche richtet sich nach ihrer Beschriftung und ist mindestens 88 px breit. In einer Toolbar passt die Gruppe zwischen die Aktionen am Anfang und am Ende. Bei ausreichend Platz sind die Schaltflächen gleich breit. Mit `class="segment-group segment-expand"` nutzt die Gruppe die gesamte Breite.
+
+Reicht der Platz nicht aus, lässt sich die Gruppe horizontal scrollen. Mit `scrollable="true"` an `ion-segment` aktiviert Ionic sein scrollbares Layout und bringt die ausgewählte Schaltfläche bereits beim ersten Anzeigen in den sichtbaren Bereich.
+
+```html preview
+<ion-segment class="segment-group" value="week" aria-label="Calendar view">
+  <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+  <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  <ion-segment-button value="month"><ion-label>Month</ion-label></ion-segment-button>
+</ion-segment>
+```
+
+[Material-3-Schaltflächengruppen](https://m3.material.io/components/button-groups/overview)
 
 ## Badges für Toolbar-Schaltflächen
 

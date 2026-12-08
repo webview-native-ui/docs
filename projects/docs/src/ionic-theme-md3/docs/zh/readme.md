@@ -1,6 +1,6 @@
 ---
 title: "快速入门"
-sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b29"
+sourceRevision: "5c612bfeb9e9e8383925222ba1bf0660ee882b2b1b10166ba916ed0294079e19"
 ---
 
 # Ionic主题 Material Design 3
@@ -13,7 +13,7 @@ sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b2
 
 <!-- rdlabo-docs-pick -->
 
-![Ionic MD3主题，在Android 17上使用默认的Ionic调色板](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.0/screenshots/md3.png)
+![Ionic MD3主题，在Android 17上使用默认的Ionic调色板](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.1/screenshots/md3.png)
 
 <!-- /rdlabo-docs-pick -->
 
@@ -39,7 +39,7 @@ sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b2
 - [颜色系统](https://webview-native-ui.com/projects/ionic-theme-md3/docs/color-system) — Ionic调色板默认值，可选的Material角色和组件颜色分配。
 - [Android 设置外观](https://webview-native-ui.com/projects/ionic-theme-md3/docs/android-settings) — 默认几何尺寸、CSS 字体默认设置以及 Ionic 的自定义设置。
 - [使用 ion-item-group](https://webview-native-ui.com/projects/ionic-theme-md3/docs/using-ion-item-group) — 适用于 iOS 27 和 MD3 的共享 inset-list 标记。
-- [特殊标记](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — 演示中使用的可选组件组合。
+- [特殊标记](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — 使用 `ion-segment.segment-group` 等可选标记创建相连按钮组。
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-md3/docs/eslint) — 使用 ESLint 规则检查列表结构。
 - [迁移](https://webview-native-ui.com/projects/ionic-theme-md3/docs/migration) — 可选的设置简化和特定版本的升级步骤。
 

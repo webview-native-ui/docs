@@ -1,6 +1,6 @@
 ---
 title: "Erste Schritte"
-sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b29"
+sourceRevision: "5c612bfeb9e9e8383925222ba1bf0660ee882b2b1b10166ba916ed0294079e19"
 ---
 
 # Ionic Theme Material Design 3
@@ -13,7 +13,7 @@ Die Beispiele verwenden Ionic 9. Importieren Sie unter Ionic 8 mit Angular `prov
 
 <!-- rdlabo-docs-pick -->
 
-![Ionic-MD3-Theme mit der standardmäßigen Ionic-Palette unter Android 17](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.0/screenshots/md3.png)
+![Ionic-MD3-Theme mit der standardmäßigen Ionic-Palette unter Android 17](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.1/screenshots/md3.png)
 
 <!-- /rdlabo-docs-pick -->
 
@@ -36,7 +36,7 @@ Folgen Sie für bestehende Apps der [optionalen Vereinfachung der Einrichtung](/
 - [Farbsystem](/docs/color-system) — Ionic-Palettenstandards, optionale Material-Rollen und Farbzuordnungen für Komponenten.
 - [Android Settings-Darstellung](/docs/android-settings) — Standardgeometrie, CSS-Standardschriften und Ionic-Anpassungen.
 - [ion-item-group verwenden](https://webview-native-ui.com/projects/ionic-theme-md3/docs/using-ion-item-group) — gemeinsames Markup für eingerückte Listen in iOS 27 und MD3.
-- [Besonderes Markup](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — optionale Komponentenkombinationen der Demo.
+- [Besonderes Markup](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — optionale Muster wie verbundene Schaltflächen mit `ion-segment.segment-group`.
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-md3/docs/eslint) — Listenstruktur mit ESLint-Regeln prüfen.
 - [Migration](/docs/migration) — optionale Vereinfachung der Einrichtung und versionsspezifische Aktualisierungsschritte.
 

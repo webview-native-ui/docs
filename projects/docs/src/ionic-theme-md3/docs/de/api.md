@@ -1,9 +1,9 @@
 ---
 title: API
-sourceRevision: "8b90aa3e684fdc511bdebd5cb5d359937b9e33a762e950c7cbca34010fae8df6"
+sourceRevision: "8868c3791565f6f13ccf4b4e622f4e8493fcccb751d251e3a2745d3725d93dee"
 ---
 
-Referenz der von `@rdlabo/ionic-theme-md3` v9.3.0 exportierten JavaScript-API. Die CSS-Einstiegspunkte sind weiterhin in der README dokumentiert.
+Referenz der von `@rdlabo/ionic-theme-md3` v9.3.1 exportierten JavaScript-API. Die CSS-Einstiegspunkte sind weiterhin in der README dokumentiert.
 
 ## Animation
 

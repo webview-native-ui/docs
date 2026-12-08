@@ -1,6 +1,6 @@
 ---
 title: "色彩系统"
-sourceRevision: "ec66c1ae2be4c001b4ea3fd74f64025bf08e35ecd03c04f1497e9e8f46e9cd90"
+sourceRevision: "d39fb0fbc018f29cbbf61f556a599708f576db10acfbe58f144eb0add8c017ab"
 ---
 
 # 色彩系统
@@ -92,9 +92,9 @@ Ionic 的 `color="..."` 属性仍可显式选择调色板，其优先级高于�
 主题的颜色和尺寸无需可选的 JavaScript 辅助函数或 Capacitor 插件即可生效。在自定义 HTML 表面上使用范围滑块时，请将 `--md3-range-gap-color` 设为该表面的颜色。标准 Ionic 容器会自动提供背景色。
 
 针对测量后的平板电脑对话框尺寸、角落位置、键盘行为以及历史数据
-原生引用请参见[Android 17平板电脑评测](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-tablet-2026-11-07.md)。
+原生引用请参见[Android 17平板电脑评测](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-tablet-2026-11-07.md)。
 关于后续的Ionic-default颜色校正及其浏览器验证，请参见
-[Ionic颜色继承审查](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/ionic-color-inheritance-2026-11-07.md)
+[Ionic颜色继承审查](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/ionic-color-inheritance-2026-11-07.md)
 
 <a id="tablet-alert-sizing"></a>
 

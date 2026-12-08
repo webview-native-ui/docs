@@ -1,6 +1,6 @@
 ---
 title: "Premiers pas"
-sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b29"
+sourceRevision: "5c612bfeb9e9e8383925222ba1bf0660ee882b2b1b10166ba916ed0294079e19"
 ---
 
 # Ionic Theme Material Design 3
@@ -13,7 +13,7 @@ Les exemples utilisent Ionic 9. Avec Ionic 8 et Angular, importez `provideIonicA
 
 <!-- rdlabo-docs-pick -->
 
-![Thème Ionic MD3 avec la palette Ionic par défaut sur Android 17](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.0/screenshots/md3.png)
+![Thème Ionic MD3 avec la palette Ionic par défaut sur Android 17](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.1/screenshots/md3.png)
 
 <!-- /rdlabo-docs-pick -->
 
@@ -36,7 +36,7 @@ Pour les applications existantes, suivez la [simplification facultative de la co
 - [Système de couleurs](/docs/color-system) — palette Ionic par défaut, rôles Material facultatifs et attribution des couleurs aux composants.
 - [Apparence Android Settings](/docs/android-settings) — géométrie et polices CSS par défaut, personnalisation Ionic.
 - [Utiliser ion-item-group](https://webview-native-ui.com/projects/ionic-theme-md3/docs/using-ion-item-group) — balisage commun des listes en retrait pour iOS 27 et MD3.
-- [Balisage particulier](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — combinaisons facultatives de composants utilisées par la démo.
+- [Balisage particulier](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — modèles facultatifs, dont les boutons connectés avec `ion-segment.segment-group`.
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-md3/docs/eslint) — vérifier la structure des listes avec les règles ESLint.
 - [Migration](/docs/migration) — simplification facultative de la configuration et étapes de mise à niveau propres à chaque version.
 

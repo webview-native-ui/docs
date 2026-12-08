@@ -1,6 +1,6 @@
 ---
 title: "Sistema de colores"
-sourceRevision: "ec66c1ae2be4c001b4ea3fd74f64025bf08e35ecd03c04f1497e9e8f46e9cd90"
+sourceRevision: "d39fb0fbc018f29cbbf61f556a599708f576db10acfbe58f144eb0add8c017ab"
 ---
 
 # Sistema de colores
@@ -92,9 +92,9 @@ Consulta [Apariencia de Ajustes de Android](android-settings.md) para la tipogra
 El color y la geometría del tema funcionan sin los helpers opcionales de JavaScript ni un plugin de Capacitor. Si usas un control de rango sobre una superficie HTML personalizada, asigna el color de esa superficie a `--md3-range-gap-color`. Los contenedores estándar de Ionic proporcionan su fondo automáticamente.
 
 Para el dimensionamiento del diálogo de la tableta medida, los rincones, el comportamiento del teclado y la historia
-Consulte la [revisión del tableta Android 17](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-tablet-2026-11-07.md) para obtener información sobre la captura de referencias nativas.
+Consulte la [revisión del tableta Android 17](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-tablet-2026-11-07.md) para obtener información sobre la captura de referencias nativas.
 Para la corrección de color de Ionic-default y su verificación en el navegador, vea
-[Revisión de la herencia de colores en Ionic](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/ionic-color-inheritance-2026-11-07.md).
+[Revisión de la herencia de colores en Ionic](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/ionic-color-inheritance-2026-11-07.md).
 
 <a id="tablet-alert-sizing"></a>
 

@@ -7,9 +7,10 @@ iosOnlyHeadings:
     'Recherche sous un grand titre repliable',
   ]
 ios26OnlyHeadings: ['Barre d’outils avec recherche']
-md3OnlyHeadings: ['Boutons carrés', 'Interrupteurs des paramètres Android']
+md3OnlyHeadings:
+  ['Groupes de boutons connectés', 'Boutons carrés', 'Interrupteurs des paramètres Android']
 title: 'Balisage et classes spécifiques'
-sourceRevision: 'bcabd77a20589bfe71b552a3b3a0ee4f4a26b1126ba780711b1a938703337e30'
+sourceRevision: 'a671ddff331fc28d509a79797073474f1e2cd7e8918d953f16ee2953959cc3f6'
 ---
 
 # Balisage et classes spécifiques
@@ -114,6 +115,20 @@ Utilisez `segment-expand` pour donner la même largeur aux boutons. Sous iOS 27,
   <ion-segment-button value="photos">Photos</ion-segment-button>
   <ion-segment-button value="albums">Albums</ion-segment-button>
 </ion-segment>
+```
+
+## Groupes de boutons connectés
+
+Ajoutez `segment-group` à un `ion-segment` pour afficher des boutons connectés Material 3. Dans la barre d’outils, le groupe se place entre les actions. Dans le contenu de la page, il est centré et sa largeur dépend des libellés. Pour des boutons plus hauts, ajoutez `segment-group-large`. Voir [les tailles et les options de largeur de MD3](/projects/ionic-theme-md3/docs/special-markup#connected-button-groups).
+
+<!-- prettier-ignore -->
+```html
+<ion-toolbar>
+  <ion-segment class="segment-group" value="week" aria-label="Calendar view">
+    <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+    <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 ```
 
 ## Boutons carrés

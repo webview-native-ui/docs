@@ -1,6 +1,6 @@
 ---
 title: "Balisage particulier"
-sourceRevision: "f1b82fd450564bbd66dda7b769a435dd9277fada395ee64951366b826b34a162"
+sourceRevision: "25c89a278484b7da79db4fe59f9af4761ba95738ebe06d22073a69a4bbb294a6"
 ---
 
 # Balisage particulier
@@ -17,6 +17,26 @@ Utilisez `type="submit"` pour un véritable envoi de formulaire. Si l’envoi pa
 ```
 
 Les couleurs Ionic explicites, l’état désactivé et `fill="clear"` / `fill="outline"` conservent leur sens habituel. La classe n’impose pas un autre remplissage.
+
+## Groupes de boutons connectés
+
+Ajoutez `.segment-group` à un `ion-segment` pour présenter des choix sous forme de boutons connectés Material 3. Ionic gère la valeur, la navigation au clavier et l’état désactivé. À la pression, les angles intérieurs du bouton se resserrent et une onde part du point de contact. Au relâchement, le bouton sélectionné prend la forme d’une pilule. Comme dans les réglages du volume du mode Transit d’Android 17, la largeur des boutons et leur espacement restent fixes.
+
+Par défaut, le fond du bouton mesure 40 px de haut et sa zone tactile 48 px. Ajoutez `.segment-group-large` à `.segment-group` pour obtenir des boutons de 56 px de haut. Les deux tailles fonctionnent dans une barre d’outils comme dans le contenu de la page.
+
+Dans la page, le groupe est centré et chaque bouton s’adapte à son libellé, avec une largeur minimale de 88 px. Dans une barre d’outils, le groupe se place entre les actions de début et de fin. Si l’espace le permet, les boutons ont la même largeur. Utilisez `class="segment-group segment-expand"` pour occuper toute la largeur.
+
+Si les boutons dépassent la largeur disponible, le groupe défile horizontalement. Activez la disposition défilante d’Ionic avec `scrollable="true"` sur `ion-segment` pour rendre le bouton sélectionné visible dès le premier affichage.
+
+```html preview
+<ion-segment class="segment-group" value="week" aria-label="Calendar view">
+  <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+  <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  <ion-segment-button value="month"><ion-label>Month</ion-label></ion-segment-button>
+</ion-segment>
+```
+
+[Groupes de boutons Material 3](https://m3.material.io/components/button-groups/overview)
 
 ## Badges des boutons de barre d’outils
 

@@ -921,10 +921,9 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     shortName: 'Ionic Theme MD3',
     packageName: '@rdlabo/ionic-theme-md3',
     repositoryUrl: 'https://github.com/webview-native-ui/ionic-theme-md3',
-    // Reviewed documentation from main, independently of the npm release.
-    englishDocsRef: '81b168ea2a6df5ebfbcb0c7efa763eddf11b63f0',
+    englishDocsRef: 'v9.3.1',
     demoUrl: 'https://ionic-theme-md3.rdlabo.dev/',
-    releaseNotesUrl: 'https://github.com/webview-native-ui/ionic-theme-md3/releases/tag/v9.3.0',
+    releaseNotesUrl: 'https://github.com/webview-native-ui/ionic-theme-md3/releases/tag/v9.3.1',
     category: 'frontend-tools',
     icon: 'theme',
     adapter: 'markdown',
@@ -966,7 +965,14 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     ],
     pages: [
       page('Getting Started', 'はじめに', 'readme', 'readme.md', sections.start, {
-        updatedAt: { en: '2026-11-11', ja: '2026-11-11', fr: '2026-11-11', de: '2026-11-11' },
+        updatedAt: {
+          en: '2026-12-08',
+          ja: '2026-12-08',
+          fr: '2026-12-08',
+          de: '2026-12-08',
+          es: '2026-12-08',
+          zh: '2026-12-08',
+        },
       }),
       {
         title: {
@@ -1054,7 +1060,16 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
         'special-markup',
         'special-markup.md',
         sections.usage,
-        { updatedAt: { en: '2026-11-17', ja: '2026-11-17', fr: '2026-11-17', de: '2026-11-17' } },
+        {
+          updatedAt: {
+            en: '2026-12-08',
+            ja: '2026-12-08',
+            fr: '2026-12-08',
+            de: '2026-12-08',
+            es: '2026-12-08',
+            zh: '2026-12-08',
+          },
+        },
       ),
       page(
         'Keep lists consistent with ESLint',
@@ -1094,7 +1109,14 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
       ),
       page('API', 'API', 'api', 'api.md', sections.reference, {
         localEnglishSource: true,
-        updatedAt: { en: '2026-11-17', ja: '2026-11-17', fr: '2026-11-17', de: '2026-11-17' },
+        updatedAt: {
+          en: '2026-12-08',
+          ja: '2026-12-08',
+          fr: '2026-12-08',
+          de: '2026-12-08',
+          es: '2026-12-08',
+          zh: '2026-12-08',
+        },
       }),
     ],
   },

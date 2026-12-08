@@ -1,9 +1,9 @@
 ---
 iosOnlyHeadings: ['提交按钮', '全宽段落', '标签栏位置', '折叠式标题中的经典搜索栏']
 ios26OnlyHeadings: ['搜索栏工具栏']
-md3OnlyHeadings: ['方形按钮', 'Android 设置控制']
+md3OnlyHeadings: ['相连按钮组', '方形按钮', 'Android 设置控制']
 title: '特殊标记与类名'
-sourceRevision: 'bcabd77a20589bfe71b552a3b3a0ee4f4a26b1126ba780711b1a938703337e30'
+sourceRevision: 'a671ddff331fc28d509a79797073474f1e2cd7e8918d953f16ee2953959cc3f6'
 ---
 
 # 特殊标记与类名
@@ -108,6 +108,20 @@ sourceRevision: 'bcabd77a20589bfe71b552a3b3a0ee4f4a26b1126ba780711b1a938703337e3
   <ion-segment-button value="photos">Photos</ion-segment-button>
   <ion-segment-button value="albums">Albums</ion-segment-button>
 </ion-segment>
+```
+
+## 相连按钮组
+
+给 `ion-segment` 添加 `segment-group`，即可显示 Material 3 相连按钮组。在工具栏中，按钮组位于两端的操作按钮之间。在页面正文中，按钮组居中显示，宽度随标签文字调整。添加 `segment-group-large` 可增大按钮高度。参见 [MD3 按钮尺寸与宽度选项](/projects/ionic-theme-md3/docs/special-markup#connected-button-groups)。
+
+<!-- prettier-ignore -->
+```html
+<ion-toolbar>
+  <ion-segment class="segment-group" value="week" aria-label="Calendar view">
+    <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+    <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 ```
 
 ## 方形按钮

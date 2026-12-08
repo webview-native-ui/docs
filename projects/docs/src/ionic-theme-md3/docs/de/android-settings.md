@@ -1,6 +1,6 @@
 ---
 title: "Android Settings-Darstellung"
-sourceRevision: "33b555b0e7274259d03606af6961c7544bc7bdb7b627bfad770bb27971da641c"
+sourceRevision: "a6ffa76a4e83d4e598ea96271a14decde8585cbf0c6166a6f157d119136c70e5"
 ---
 
 # Android Settings-Darstellung
@@ -95,4 +95,4 @@ Inline-Style-Bindings funktionieren ebenfalls. Normale CSS-Minimal-/Maximalbesch
 
 ## Aktualisierung und Überprüfung
 
-Lesen Sie zu Abmessungsänderungen die [Migrationshinweise](migration.md#migrating-to-9.2.0%3A-android-settings-alignment) und zu Größen das [Markup gruppierter Listen](using-ion-item-group.md). Explizites Ionic-`color`, deaktivierter Zustand, Interaktion und lokale Anpassungen behalten ihre Bedeutung. Der [Messbericht](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-pixel-pass1-2026-11-09.md) trennt physische Gerätenachweise von Browser-Regressionstests; er behauptet weder vollständige Rastergleichheit noch native Tablet-Abnahme.
+Lesen Sie zu Abmessungsänderungen die [Migrationshinweise](migration.md#migrating-to-9.2.0%3A-android-settings-alignment) und zu Größen das [Markup gruppierter Listen](using-ion-item-group.md). Explizites Ionic-`color`, deaktivierter Zustand, Interaktion und lokale Anpassungen behalten ihre Bedeutung. Der [Messbericht](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-pixel-pass1-2026-11-09.md) trennt physische Gerätenachweise von Browser-Regressionstests; er behauptet weder vollständige Rastergleichheit noch native Tablet-Abnahme.

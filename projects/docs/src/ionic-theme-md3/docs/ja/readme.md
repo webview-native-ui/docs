@@ -12,7 +12,7 @@ iOSテーマと同じマークアップで、IonicコンポーネントにMateri
 
 <!-- rdlabo-docs-pick -->
 
-![Android 17 で Ionic 標準パレットを使った MD3 テーマ](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.0/screenshots/md3.png)
+![Android 17 で Ionic 標準パレットを使った MD3 テーマ](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.1/screenshots/md3.png)
 
 <!-- /rdlabo-docs-pick -->
 
@@ -34,7 +34,7 @@ iOSテーマと同じマークアップで、IonicコンポーネントにMateri
 - [カラーシステム](/docs/color-system): Ionic パレットの既定値、Material ロール、コンポーネントの色。
 - [Android Settings の外観](/docs/android-settings): 標準寸法、フォント、Ionic のカスタマイズ。
 - [ion-item-group](https://webview-native-ui.com/projects/ionic-theme-md3/docs/using-ion-item-group): iOS 27 と共有する inset リスト構造。
-- [特殊なマークアップ](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup): デモで使う明示的な組み合わせ。
+- [特殊なマークアップ](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup): 連結ボタングループ（`ion-segment.segment-group`）などの使い方。
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-md3/docs/eslint): リスト構造の検査。
 - [移行](/docs/migration): 任意の設定簡略化とバージョン別の手順。
 

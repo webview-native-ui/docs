@@ -7,9 +7,10 @@ iosOnlyHeadings:
     'Suchleiste unter einem einklappbaren Titel',
   ]
 ios26OnlyHeadings: ['Werkzeugleiste mit Suchfeld']
-md3OnlyHeadings: ['Eckige Schaltflächen', 'Schalter in den Android-Einstellungen']
+md3OnlyHeadings:
+  ['Verbundene Schaltflächen', 'Eckige Schaltflächen', 'Schalter in den Android-Einstellungen']
 title: 'Spezielles Markup und Klassen'
-sourceRevision: 'bcabd77a20589bfe71b552a3b3a0ee4f4a26b1126ba780711b1a938703337e30'
+sourceRevision: 'a671ddff331fc28d509a79797073474f1e2cd7e8918d953f16ee2953959cc3f6'
 ---
 
 # Spezielles Markup und Klassen
@@ -114,6 +115,20 @@ Mit `segment-expand` werden die Schaltflächen gleich breit. Unter iOS 27 bleibt
   <ion-segment-button value="photos">Photos</ion-segment-button>
   <ion-segment-button value="albums">Albums</ion-segment-button>
 </ion-segment>
+```
+
+## Verbundene Schaltflächen
+
+Mit `segment-group` auf einem `ion-segment` erhalten Sie verbundene Schaltflächen im Material-3-Stil. In der Toolbar passt die Gruppe zwischen die Aktionen. Im Seiteninhalt ist sie zentriert und richtet sich nach der Breite der Beschriftungen. Mit `segment-group-large` werden die Schaltflächen höher. Siehe [Größen und Breiten für MD3](/projects/ionic-theme-md3/docs/special-markup#connected-button-groups).
+
+<!-- prettier-ignore -->
+```html
+<ion-toolbar>
+  <ion-segment class="segment-group" value="week" aria-label="Calendar view">
+    <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+    <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 ```
 
 ## Eckige Schaltflächen

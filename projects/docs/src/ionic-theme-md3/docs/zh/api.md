@@ -1,13 +1,13 @@
 ---
 title: "API"
-sourceRevision: "8b90aa3e684fdc511bdebd5cb5d359937b9e33a762e950c7cbca34010fae8df6"
+sourceRevision: "8868c3791565f6f13ccf4b4e622f4e8493fcccb751d251e3a2745d3725d93dee"
 headingAliases:
   "%E5%8A%A8%E6%80%81%E9%A2%9C%E8%89%B2": "android-dynamic-color"
   "%E5%85%AC%E5%BC%80%E9%A2%9C%E8%89%B2%E5%90%88%E5%90%8C": "%E5%85%AC%E5%85%B1%E9%A2%9C%E8%89%B2%E7%B1%BB%E5%9E%8B"
   "%E5%88%87%E6%8D%A2%E7%8A%B6%E6%80%81%E5%9B%BE%E6%A0%87": "%E5%BC%80%E5%85%B3%E7%9A%84%E7%8A%B6%E6%80%81%E5%9B%BE%E6%A0%87"
 ---
 
-参考 `@rdlabo/ionic-theme-md3` v9.3.0 导出的 JavaScript API。CSS 相关入口点已在 README 文档中详细说明。
+参考 `@rdlabo/ionic-theme-md3` v9.3.1 导出的 JavaScript API。CSS 相关入口点已在 README 文档中详细说明。
 
 ## 动画
 

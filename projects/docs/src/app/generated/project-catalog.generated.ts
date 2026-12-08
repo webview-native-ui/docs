@@ -520,7 +520,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.3.0",
+    "version": "9.3.1",
     "description": "Material Design 3 styling for Ionic applications.",
     "path": "/projects/ionic-theme-md3",
     "pages": [
@@ -1154,7 +1154,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.3.0",
+    "version": "9.3.1",
     "description": "Ionicアプリ向けのMaterial Design 3スタイル。",
     "path": "/projects/ionic-theme-md3",
     "pages": [
@@ -1788,7 +1788,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.3.0",
+    "version": "9.3.1",
     "description": "Styles Material Design 3 pour les applications Ionic.",
     "path": "/projects/ionic-theme-md3",
     "pages": [
@@ -2422,7 +2422,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.3.0",
+    "version": "9.3.1",
     "description": "Material-Design-3-Gestaltung für Ionic-Anwendungen.",
     "path": "/projects/ionic-theme-md3",
     "pages": [
@@ -3056,7 +3056,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.3.0",
+    "version": "9.3.1",
     "description": "Estilo de Material Design 3 para aplicaciones Ionic.",
     "path": "/projects/ionic-theme-md3",
     "pages": [
@@ -3690,7 +3690,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-md3",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.3.0",
+    "version": "9.3.1",
     "description": "适用于Ionic应用程序的Material Design 3风格设计。",
     "path": "/projects/ionic-theme-md3",
     "pages": [

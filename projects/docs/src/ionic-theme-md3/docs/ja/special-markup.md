@@ -15,6 +15,26 @@ title: 特別なマークアップ
 
 明示した Ionic の色、disabled 状態、`fill="clear"` / `fill="outline"` の意味は通常どおりです。このクラスは別の fill を強制しません。
 
+## 連結ボタングループ
+
+`ion-segment` に `.segment-group` を付けると、複数の選択肢を Material 3 の連結ボタングループとして表示できます。値、キーボード操作、無効状態は Ionic が管理します。ボタンを押すと内側の角丸が小さくなり、タップ位置からリップルが広がります。離すと選択したボタンがピル形になります。Android 17 の Transit の音量設定と同様に、操作中も各ボタンの幅と間隔は一定です。
+
+標準のボタンは背景の高さが 40px、タッチ領域の高さが 48px です。`.segment-group` に `.segment-group-large` を追加すると、高さは 56px になります。どちらのサイズもツールバー内とページ本文で使えます。
+
+ページ本文ではグループが中央に配置され、各ボタンの幅はラベルに合わせて決まります。最小幅は 88px です。ツールバーでは start と end の操作ボタンの間に収まり、十分な幅があれば各ボタンは等幅になります。全幅に広げるには `class="segment-group segment-expand"` を指定します。
+
+選択肢が収まりきらない場合は横にスクロールできます。`ion-segment` に Ionic の `scrollable="true"` を指定すると、初期表示時に選択中のボタンが見える位置までスクロールします。
+
+```html preview
+<ion-segment class="segment-group" value="week" aria-label="Calendar view">
+  <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+  <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  <ion-segment-button value="month"><ion-label>Month</ion-label></ion-segment-button>
+</ion-segment>
+```
+
+[Material 3 のボタングループ](https://m3.material.io/components/button-groups/overview)
+
 ## ツールバーボタンのバッジ
 
 `ion-toolbar`内の`ion-button`の直下に`ion-badge`を配置します。単独のボタンと`ion-buttons`内のボタンの両方で使えます。空のバッジは未読インジケーター、`3`や`99+`のテキストは件数を表示します。インジケーターには、タグの間に空白や改行を入れず、完全に空の`<ion-badge></ion-badge>`を使います。

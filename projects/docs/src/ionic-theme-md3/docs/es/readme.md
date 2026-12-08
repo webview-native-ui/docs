@@ -1,6 +1,6 @@
 ---
 title: "Primeros pasos"
-sourceRevision: "2b0b4fa387f8d9ab5df77a621f1011bb3f9559dc7a44037fdb5886cee9bd6b29"
+sourceRevision: "5c612bfeb9e9e8383925222ba1bf0660ee882b2b1b10166ba916ed0294079e19"
 ---
 
 # Ionic Theme Material Design 3
@@ -13,7 +13,7 @@ La guía de configuración muestra Ionic 9. En Ionic 8 (8.8.0 o posterior), las 
 
 <!-- rdlabo-docs-pick -->
 
-![Tema Ionic MD3 con la paleta predeterminada de Ionic en Android 17](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.0/screenshots/md3.png)
+![Tema Ionic MD3 con la paleta predeterminada de Ionic en Android 17](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-md3/v9.3.1/screenshots/md3.png)
 
 <!-- /rdlabo-docs-pick -->
 
@@ -39,7 +39,7 @@ Para archivos CSS individuales y configuraciones de animación, utilice [configu
 - [Sistema de colores](https://webview-native-ui.com/projects/ionic-theme-md3/docs/color-system) — Valores predeterminados de la paleta de colores de Ionic, roles opcionales de Material y asignaciones de colores para componentes.
 - [Configuración de Android: apariencia](https://webview-native-ui.com/projects/ionic-theme-md3/docs/android-settings) — Geometría predeterminada, configuraciones de fuentes CSS y personalización con Ionic.
 - [Uso de ion-item-group](https://webview-native-ui.com/projects/ionic-theme-md3/docs/using-ion-item-group) — Marca de lista compartida para iOS 27 y MD3.
-- [Marcado especial](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — combinaciones de componentes que se utilizan en la demostración y que se activan por opción.
+- [Marcado especial](https://webview-native-ui.com/projects/ionic-theme-md3/docs/special-markup) — patrones opcionales, como los grupos de botones conectados con `ion-segment.segment-group`.
 - [ESLint](https://webview-native-ui.com/projects/ionic-theme-md3/docs/eslint) — utilizado para verificar la estructura de listas con las reglas de ESLint.
 - [Migración](https://webview-native-ui.com/projects/ionic-theme-md3/docs/migration) — pasos opcionales para simplificar la configuración y actualizaciones específicas de la versión.
 

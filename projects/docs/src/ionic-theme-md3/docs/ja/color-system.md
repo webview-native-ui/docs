@@ -89,7 +89,7 @@ Material You の配色を使って、これらの値を設定することもで�
 
 テーマの色と寸法は、任意の JavaScript ヘルパーや Capacitor プラグインなしで動作します。任意の HTML サーフェス上に range を置く場合は、`--md3-range-gap-color` をそのサーフェスの色に設定します。標準の Ionic コンテナは背景を自動で提供します。
 
-計測したタブレットのダイアログ寸法、角、キーボードの動作、過去のネイティブ参照キャプチャは [Android 17 タブレットレビュー](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-tablet-2026-11-07.md)を参照してください。その後の Ionic 既定色への修正とブラウザー検証は [Ionic の色継承レビュー](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/ionic-color-inheritance-2026-11-07.md)を参照してください。
+計測したタブレットのダイアログ寸法、角、キーボードの動作、過去のネイティブ参照キャプチャは [Android 17 タブレットレビュー](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-tablet-2026-11-07.md)を参照してください。その後の Ionic 既定色への修正とブラウザー検証は [Ionic の色継承レビュー](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/ionic-color-inheritance-2026-11-07.md)を参照してください。
 
 <a id="%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88%E3%81%AE-alert-%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA"></a><a id="tablet-alert-sizing"></a>
 

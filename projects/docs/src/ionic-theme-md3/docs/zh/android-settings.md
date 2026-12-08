@@ -1,6 +1,6 @@
 ---
 title: "Android 设置界面外观"
-sourceRevision: "33b555b0e7274259d03606af6961c7544bc7bdb7b627bfad770bb27971da641c"
+sourceRevision: "a6ffa76a4e83d4e598ea96271a14decde8585cbf0c6166a6f157d119136c70e5"
 ---
 
 # Android 设置界面外观
@@ -134,6 +134,6 @@ ion-alert.app-alert {
 请查看[迁移说明](migration.md#migrating-to-920-android-settings-alignment)
 用于尺寸变化，并使用[分组列表标记](using-ion-item-group.md)
 尺寸设置。明确的 Ionic 和 `color` 设置，禁用状态，交互方式及局部覆盖设置。
-保留其含义。[测量报告](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-pixel-pass1-2026-11-09.md)
+保留其含义。[测量报告](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-pixel-pass1-2026-11-09.md)
 将物理设备证据与浏览器回归检查分离；它并不
 声明完整的栅格一致性或原生平板接受性。

@@ -7,9 +7,10 @@ iosOnlyHeadings:
     'Barra de búsqueda clásica en un encabezado colapsable',
   ]
 ios26OnlyHeadings: ['Barras de herramientas de barra de búsqueda']
-md3OnlyHeadings: ['Botones cuadrados', 'Controles de Configuraciones de Android']
+md3OnlyHeadings:
+  ['Grupos de botones conectados', 'Botones cuadrados', 'Controles de Configuraciones de Android']
 title: 'Marcado y clases especiales'
-sourceRevision: 'bcabd77a20589bfe71b552a3b3a0ee4f4a26b1126ba780711b1a938703337e30'
+sourceRevision: 'a671ddff331fc28d509a79797073474f1e2cd7e8918d953f16ee2953959cc3f6'
 ---
 
 # Marcado y clases especiales
@@ -114,6 +115,20 @@ Utilice `segment-expand` para asegurar que los botones tengan anchuras iguales. 
   <ion-segment-button value="photos">Photos</ion-segment-button>
   <ion-segment-button value="albums">Albums</ion-segment-button>
 </ion-segment>
+```
+
+## Grupos de botones conectados
+
+Añade `segment-group` a un `ion-segment` para mostrar botones conectados de Material 3. En la barra de herramientas, el grupo cabe entre las acciones. En el contenido de la página, queda centrado y se ajusta a las etiquetas. Para usar botones más altos, añade `segment-group-large`. Consulta [los tamaños y las opciones de ancho de MD3](/projects/ionic-theme-md3/docs/special-markup#connected-button-groups).
+
+<!-- prettier-ignore -->
+```html
+<ion-toolbar>
+  <ion-segment class="segment-group" value="week" aria-label="Calendar view">
+    <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+    <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 ```
 
 ## Botones cuadrados

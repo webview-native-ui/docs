@@ -1,6 +1,6 @@
 ---
 title: "特殊标记"
-sourceRevision: "f1b82fd450564bbd66dda7b769a435dd9277fada395ee64951366b826b34a162"
+sourceRevision: "25c89a278484b7da79db4fe59f9af4761ba95738ebe06d22073a69a4bbb294a6"
 ---
 
 # 特殊标记
@@ -26,6 +26,26 @@ Android上的玻璃外观。
 
 显式的Ionic颜色、禁用状态，以及`fill="clear"`/`fill="outline"`属性会保持它们的状态。
 正常含义。该类别并不强制使用不同的填充方式。
+
+## 相连按钮组
+
+给 `ion-segment` 添加 `.segment-group`，即可用 Material 3 相连按钮组呈现一组相关选项。Ionic 负责管理选中的值、键盘导航和禁用状态。按下按钮时，内侧圆角变小，Ionic 从触点绘制涟漪。松开后，选中的按钮呈胶囊形。与 Android 17 的 Transit 音量设置一样，在整个交互过程中，按钮宽度和间距保持不变。
+
+默认按钮的背景高度为 40px，触控区域高度为 48px。在 `.segment-group` 的基础上添加 `.segment-group-large` 即可使用 56px 高的按钮。两种尺寸都适用于工具栏和页面正文。
+
+在正文中，按钮组居中显示，每个按钮的宽度随标签文字调整，最小宽度为 88px。在工具栏中，按钮组占用起始端与末端操作按钮之间的可用空间，空间充足时各按钮等宽。设置 `class="segment-group segment-expand"` 可让按钮组占满可用宽度。
+
+如果选项超出可用宽度，可以横向滚动。给 `ion-segment` 设置 `scrollable="true"` 可启用 Ionic 的滚动布局，让已选按钮在首次显示时出现在可视区域内。
+
+```html preview
+<ion-segment class="segment-group" value="week" aria-label="Calendar view">
+  <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+  <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  <ion-segment-button value="month"><ion-label>Month</ion-label></ion-segment-button>
+</ion-segment>
+```
+
+[Material 3 按钮组](https://m3.material.io/components/button-groups/overview)
 
 ## 工具栏按钮徽章
 

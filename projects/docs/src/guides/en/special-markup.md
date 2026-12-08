@@ -7,7 +7,7 @@ iosOnlyHeadings:
     'Classic search bar in a collapsing header',
   ]
 ios26OnlyHeadings: ['Search-bar toolbars']
-md3OnlyHeadings: ['Square buttons', 'Android Settings controls']
+md3OnlyHeadings: ['Connected button groups', 'Square buttons', 'Android Settings controls']
 title: 'Special markup and classes'
 ---
 
@@ -113,6 +113,20 @@ Use `segment-expand` to give the buttons equal widths. On iOS 27 this also keeps
   <ion-segment-button value="photos">Photos</ion-segment-button>
   <ion-segment-button value="albums">Albums</ion-segment-button>
 </ion-segment>
+```
+
+## Connected button groups
+
+Add `segment-group` to an `ion-segment` for Material 3 connected buttons. The group fits between toolbar actions. In page content it is centered and sized to its labels. For taller buttons, add `segment-group-large`. See [MD3 sizes and width options](/projects/ionic-theme-md3/docs/special-markup#connected-button-groups).
+
+<!-- prettier-ignore -->
+```html
+<ion-toolbar>
+  <ion-segment class="segment-group" value="week" aria-label="Calendar view">
+    <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+    <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 ```
 
 ## Square buttons

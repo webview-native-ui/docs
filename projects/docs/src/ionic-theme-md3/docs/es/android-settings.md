@@ -1,6 +1,6 @@
 ---
 title: "Apariencia de los ajustes de Android"
-sourceRevision: "33b555b0e7274259d03606af6961c7544bc7bdb7b627bfad770bb27971da641c"
+sourceRevision: "a6ffa76a4e83d4e598ea96271a14decde8585cbf0c6166a6f157d119136c70e5"
 ---
 
 # Apariencia de los ajustes de Android
@@ -136,6 +136,6 @@ Se sigue aplicando, y `md3-disabled` restaura los valores predeterminados de tam
 Revisar la documentación del desarrollador. [Notas de migración](migration.md#migrating-to-920-android-settings-alignment)
 Para cambios de dimensión y [markup de lista agrupada](using-ion-item-group.md) para
 Dimensionamiento. Ionic y `color` explícitos, estado deshabilitado, interacción y sobreescrituras locales.
-Mantener su significado. El [Informe de medición](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-pixel-pass1-2026-11-09.md)
+Mantener su significado. El [Informe de medición](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-pixel-pass1-2026-11-09.md)
 Separa la evidencia de dispositivos físicos de las comprobaciones de regresión en el navegador; no lo hace.
 Reclama la igualdad completa entre los rásteres o la aceptación nativa de las tabletas.

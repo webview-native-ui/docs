@@ -1,6 +1,6 @@
 ---
 title: "Colores dinámicos en Android"
-sourceRevision: "f4b5a663586215c0a8d88085468b8b0036f2c0fd260d6e6583837fca5fcaa5ed"
+sourceRevision: "b19e326ae87918a6139fc30bd5939f56e7d704a746603873b80f10f362f8ec0f"
 ---
 
 # Android Dynamic Color
@@ -180,7 +180,7 @@ verificación, no la aceptación de un dispositivo completo UI o cambio de papel
 
 ## Notas de validación
 
-Medición de integración histórica (no aceptación completa del tema; véase [evidencia de revisión de Android 16](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android16-2026-11-07.md)). Verificado en un emulador de Android 15 (API 35): ambos esquemas nativos coinciden con los aplicados.
+Medición de integración histórica (no aceptación completa del tema; véase [evidencia de revisión de Android 16](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android16-2026-11-07.md)). Verificado en un emulador de Android 15 (API 35): ambos esquemas nativos coinciden con los aplicados.
 Tokenes Ionic; el aspecto del sistema sigue las especificaciones de Android; los modos claro/oscuro permanecen.
 Se arregló en todas las cambios realizados en OS. El escaneo E2E del navegador cubre la misma política de apariencia. Pruebas unitarias.
 Cambio de paletas de cobertura, notificaciones de resumen/configuración, invalidación en vuelo.
@@ -192,7 +192,7 @@ fallback, override opcionales, paletas de colores explícitas y opciones de excl
 Un test separado desactiva el JavaScript de la aplicación.
 [Actualización de captura de pantalla del 2026-11-07 en el CI](https://github.com/webview-native-ui/ionic-theme-md3/actions/runs/42332891975)
 Se han verificado 141 pruebas en cada una de las versiones de Ionic 8 y 9, incluyendo 84 capturas de pantalla en modo claro/oscuro.
-Véase [Revisión de la herencia de colores en Ionic](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/ionic-color-inheritance-2026-11-07.md)
+Véase [Revisión de la herencia de colores en Ionic](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/ionic-color-inheritance-2026-11-07.md)
 Para esa corrección histórica de la política de colores y su alcance de verificación únicamente en el navegador.
 
 Una medición local de WebView de la API expandida (30 lecturas nativas secuenciales,

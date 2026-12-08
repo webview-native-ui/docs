@@ -1,6 +1,6 @@
 ---
 title: "Android 动态配色"
-sourceRevision: "f4b5a663586215c0a8d88085468b8b0036f2c0fd260d6e6583837fca5fcaa5ed"
+sourceRevision: "b19e326ae87918a6139fc30bd5939f56e7d704a746603873b80f10f362f8ec0f"
 ---
 
 # Android Dynamic Color
@@ -179,7 +179,7 @@ CI 通过了 34 个单元测试和 265 个端到端测试，没有出现异常�
 
 ## 验证说明
 
-历史集成测量（非完整主题接受度；参见[Android 16评估证据](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android16-2026-11-07.md)）。在Android 15（API 35）模拟器上验证：两种原生方案与应用方案一致。
+历史集成测量（非完整主题接受度；参见[Android 16评估证据](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android16-2026-11-07.md)）。在Android 15（API 35）模拟器上验证：两种原生方案与应用方案一致。
 Ionic令牌；系统外观遵循Android风格；明确支持明暗模式
 在 OS 的变更中进行了修复。浏览器 E2E 测试验证同一套外观策略。单元测试覆盖调色板变化、应用恢复运行和配置变化的通知、请求执行期间失效、跳过无变化的更新、错误处理和资源清理。
 
@@ -189,7 +189,7 @@ Ionic令牌；系统外观遵循Android风格；明确支持明暗模式
 一个单独的测试会禁用应用程序的JavaScript。
 [2026-11-07 截图更新 CI](https://github.com/webview-native-ui/ionic-theme-md3/actions/runs/42332891975)
 在 Ionic 8 和 9 版本上分别进行了 141 次测试，其中包括 84 张明暗背景的截图。
-请参阅[Ionic颜色继承审查](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/ionic-color-inheritance-2026-11-07.md)
+请参阅[Ionic颜色继承审查](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/ionic-color-inheritance-2026-11-07.md)
 针对该历史性的颜色策略修正，以及其仅限浏览器验证的范围。
 
 本地 WebView 对扩展 API 的测量结果（连续 30 次原生读取）

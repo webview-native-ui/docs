@@ -2,9 +2,9 @@
 iosOnlyHeadings:
   ['送信ボタン', '全幅のセグメント', 'タブバーの配置', '大見出しと一緒に折りたたむ検索バー']
 ios26OnlyHeadings: ['検索バーとツールバーボタン']
-md3OnlyHeadings: ['角を立てたボタン', 'Android 設定画面のトグル']
+md3OnlyHeadings: ['連結ボタングループ', '角を立てたボタン', 'Android 設定画面のトグル']
 title: '特別なマークアップとクラス'
-sourceRevision: 'bcabd77a20589bfe71b552a3b3a0ee4f4a26b1126ba780711b1a938703337e30'
+sourceRevision: 'a671ddff331fc28d509a79797073474f1e2cd7e8918d953f16ee2953959cc3f6'
 ---
 
 # 特別なマークアップとクラス
@@ -109,6 +109,20 @@ iOS ではどちらも推奨ボタンが塗りつぶされます。MD3 ではア
   <ion-segment-button value="photos">Photos</ion-segment-button>
   <ion-segment-button value="albums">Albums</ion-segment-button>
 </ion-segment>
+```
+
+## 連結ボタングループ
+
+`ion-segment` に `segment-group` を付けると、Material 3 の連結ボタングループになります。ツールバーでは左右の操作ボタンの間に収まり、ページ本文ではラベルに合った幅で中央に配置されます。高さを大きくするには `segment-group-large` を追加します。[MD3 のサイズと幅の指定方法](/projects/ionic-theme-md3/docs/special-markup#connected-button-groups)。
+
+<!-- prettier-ignore -->
+```html
+<ion-toolbar>
+  <ion-segment class="segment-group" value="week" aria-label="Calendar view">
+    <ion-segment-button value="day"><ion-label>Day</ion-label></ion-segment-button>
+    <ion-segment-button value="week"><ion-label>Week</ion-label></ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
 ```
 
 ## 角を立てたボタン

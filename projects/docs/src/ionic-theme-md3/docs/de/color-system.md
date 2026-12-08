@@ -1,6 +1,6 @@
 ---
 title: "Farbsystem"
-sourceRevision: "ec66c1ae2be4c001b4ea3fd74f64025bf08e35ecd03c04f1497e9e8f46e9cd90"
+sourceRevision: "d39fb0fbc018f29cbbf61f556a599708f576db10acfbe58f144eb0add8c017ab"
 ---
 
 # Farbsystem
@@ -89,7 +89,7 @@ Typografie, Ionics Zuständigkeiten für Zurück-Buttons und Schalter-Zustandssy
 
 Farben und Geometrie des Themes funktionieren ohne optionale JavaScript-Helfer oder Capacitor-Plugin. Setzen Sie für einen Range auf einer beliebigen HTML-Fläche `--md3-range-gap-color` auf deren Farbe; normale Ionic-Container stellen ihren Hintergrund automatisch bereit.
 
-Gemessene Tablet-Dialoggrößen, Ecken, Tastaturverhalten und historische native Referenzaufnahmen finden Sie im [Android-17-Tablet-Review](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/android17-tablet-2026-11-07.md). Die anschließende Korrektur der Ionic-Standardfarben und ihre Browserprüfung beschreibt der [Review der Ionic-Farbvererbung](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.0/docs/validation/ionic-color-inheritance-2026-11-07.md).
+Gemessene Tablet-Dialoggrößen, Ecken, Tastaturverhalten und historische native Referenzaufnahmen finden Sie im [Android-17-Tablet-Review](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/android17-tablet-2026-11-07.md). Die anschließende Korrektur der Ionic-Standardfarben und ihre Browserprüfung beschreibt der [Review der Ionic-Farbvererbung](https://github.com/webview-native-ui/ionic-theme-md3/blob/v9.3.1/docs/validation/ionic-color-inheritance-2026-11-07.md).
 
 <a id="alert-gr%C3%B6%C3%9Fen-auf-tablets"></a><a id="tablet-alert-sizing"></a>
 
