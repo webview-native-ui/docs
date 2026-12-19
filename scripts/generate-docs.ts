@@ -1,3 +1,4 @@
+import { catalog as ionicComponents } from '../projects/docs/src/app/generated/ionic-components/catalog';
 import { repairDisplayDiffSpacing } from './documented-diffs';
 import { GUIDE_CHAPTERS } from '../shared/guide-navigation';
 import { generateStandardSetup } from './standard-setup';
@@ -881,6 +882,8 @@ async function main(): Promise<void> {
     '/',
     '/support',
     '/standard-setup',
+    '/components',
+    ...ionicComponents.map(({ slug }) => `/components/${slug}`),
     ...GUIDE_CHAPTERS.map((chapter) => `/guides/${chapter.id}`),
     ...catalogs.en
       .filter((project) => !project.hostedUrl)

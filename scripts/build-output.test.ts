@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { JSDOM } from 'jsdom';
-import { DOCS_LOCALES, PUBLISHED_DOCS_LOCALES } from '../shared/docs-locales';
+import { DOCS_LOCALES, PUBLISHED_DOCS_LOCALES, docsLocalePrefix } from '../shared/docs-locales';
 import { projectDefinitions } from './project-manifest';
 import { catalog as ionicComponents } from '../projects/docs/src/app/generated/ionic-components/catalog';
 import { PROJECTS_EN } from '../projects/docs/src/app/generated/project-catalog.generated';
@@ -359,6 +359,18 @@ test('prerenders the official Japanese component article with its shared live de
     );
   } finally {
     window.close();
+  }
+});
+
+test('includes the Ionic directory and every component in each localized sitemap section', async () => {
+  const xml = await readFile('dist/docs/browser/sitemap.xml', 'utf8');
+  const urls = new Set(Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]));
+  for (const { code } of PUBLISHED_DOCS_LOCALES) {
+    const root = 'https://webview-native-ui.com' + docsLocalePrefix(code) + '/components';
+    assert.ok(urls.has(root), root);
+    for (const { slug } of ionicComponents) {
+      assert.ok(urls.has(root + '/' + slug), code + ': ' + slug);
+    }
   }
 });
 
