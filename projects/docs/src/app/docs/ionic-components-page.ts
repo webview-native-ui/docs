@@ -8,6 +8,7 @@ import directory from '../generated/ionic-components/directory.json';
 import japaneseDirectory from '../generated/ionic-components/ja/directory.json';
 import { localizedPublicPath } from '../locale-path';
 import { IonicComponentDemo, type IonicDemo } from './ionic-component-demo';
+import { docsBreadcrumbStructuredData } from './seo-json-ld';
 import { SeoService } from './seo.service';
 
 import { IonicArticleTabs, type ArticleTabs } from './ionic-article-tabs';
@@ -110,6 +111,26 @@ export class IonicComponentsPage {
   });
   readonly #seo = inject(SeoService);
   constructor() {
-    effect(()=>this.#seo.setPage({title:this.entry()?.title ?? this.directory.title,description:this.entry()?.description ?? 'Ionic components with iOS and Material Design theme previews.',path:'/components'+(this.entry()?'/'+this.entry()!.slug:'')}));
+    effect(() => {
+      const entry = this.entry();
+      const path = entry ? '/components/' + entry.slug : '/components';
+      const ja = this.articleLocale === 'ja';
+      const section = ja ? 'Ionic コンポーネント' : 'Ionic Components';
+      const title = entry
+        ? entry.title + (ja ? ' の使い方と API | Ionic コンポーネント' : ' API and Usage | Ionic Components')
+        : section + (ja ? '一覧とテーマプレビュー' : ' Directory and Theme Previews');
+      const description = entry
+        ? entry.description.trim() || (ja ? entry.title + ' の使い方と API を確認できます。' : 'Explore the ' + entry.title + ' API and usage in Ionic apps.')
+        : ja ? 'Ionic コンポーネントを探して、API と使用例を確認し、iOS と Material Design のテーマをブラウザーで比較できます。'
+        : 'Find Ionic components, explore API references and usage examples, and compare iOS and Material Design themes in browser previews.';
+      this.#seo.setPage({
+        title, description, path,
+        structuredData: docsBreadcrumbStructuredData(this.#locale, [
+          { name: 'WebView Native UI', path: '/' },
+          { name: section, path: '/components' },
+          ...(entry ? [{ name: entry.title, path }] : []),
+        ]),
+      });
+    });
   }
 }

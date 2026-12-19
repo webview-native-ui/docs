@@ -342,6 +342,8 @@ export function expectedJsonLdTypes(pageUrl: string, siteName: string): readonly
     const localPath = unlocalizedDocsPath(path);
     if (localPath === '/') return ['WebPage'];
     if (
+      localPath === '/components' ||
+      localPath.startsWith('/components/') ||
       localPath === '/support' ||
       localPath === '/standard-setup' ||
       localPath.startsWith('/guides/')
