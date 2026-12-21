@@ -21,6 +21,7 @@ const packagePins = {
   '@rdlabo/ionic-theme-ios27': '2.1.1',
   ...JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).devDependencies,
 } as Record<string, string>;
+const engineRef = `v${packagePins['@webview-native-ui/engine']}`;
 const ios27Ref = `ios27-v${packagePins['@rdlabo/ionic-theme-ios27']}`;
 
 test('pins English docs to the installed package tag unless an immutable ref is explicit', async () => {
@@ -102,10 +103,10 @@ test('pins only source links that belong to the package repository', async () =>
   assert.equal(
     await pinPackageSourceLinks(project, markdown),
     [
-      '[fork](https://github.com/webview-native-ui/engine/tree/v1.2.0/src) [upstream](https://github.com/ionic-team/capacitor-docgen/tree/v0.3.1/src)',
-      '[blob](https://github.com/webview-native-ui/engine/blob/v1.2.0/docs/api.md)',
-      '![raw](https://raw.githubusercontent.com/webview-native-ui/engine/v1.2.0/image.png)',
-      '[pinned](https://github.com/webview-native-ui/engine/blob/v1.2.0/README.md)',
+      `[fork](https://github.com/webview-native-ui/engine/tree/${engineRef}/src) [upstream](https://github.com/ionic-team/capacitor-docgen/tree/v0.3.1/src)`,
+      `[blob](https://github.com/webview-native-ui/engine/blob/${engineRef}/docs/api.md)`,
+      `![raw](https://raw.githubusercontent.com/webview-native-ui/engine/${engineRef}/image.png)`,
+      `[pinned](https://github.com/webview-native-ui/engine/blob/${engineRef}/README.md)`,
     ].join('\n'),
   );
 });
