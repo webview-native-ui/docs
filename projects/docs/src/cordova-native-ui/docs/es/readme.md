@@ -1,11 +1,11 @@
 ---
 title: "Empezar a usar Cordova"
-sourceRevision: "55d276c960fcb2656787871e306b1fe9e82df2a1a4481c0912a900d5df439950"
+sourceRevision: "7fa804a0f51fc23cdc9ad6610971576e8bb733615ffa0bbd4653c69645037a44"
 ---
 
 # Empezar a usar Cordova
 
-Utilice la versión publicada `@webview-native-ui/cordova-plugin` v0.1.7 para agregar Native UI a una aplicación Cordova. El adaptador comparte el núcleo Native UI con el plugin Capacitor; no requiere el entorno de ejecución Capacitor ni JavaScript. El estándar HTML está soportado a través de `/core`, mientras que el paquete root añade la integración Ionic.
+Utilice la versión publicada `@webview-native-ui/cordova-plugin` v0.1.9 para agregar Native UI a una aplicación Cordova. El adaptador comparte el núcleo Native UI con el plugin Capacitor; no requiere el entorno de ejecución Capacitor ni JavaScript. El estándar HTML está soportado a través de `/core`, mientras que el paquete root añade la integración Ionic.
 
 En iOS, las acciones de la barra vertical con una `color` explícita de Ionic mantienen el fondo de vidrio del sistema y utilizan el color seleccionado para el icono.
 
@@ -23,13 +23,13 @@ Cuando una lista virtual se actualiza continuamente después de un cambio de pes
 Ejecute esta orden en el proyecto Cordova:
 
 ```sh
-cordova plugin add @webview-native-ui/cordova-plugin@0.1.7
+cordova plugin add @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 Para una aplicación web empaquetada, también ejecute esta orden en el proyecto npm que genera los activos web:
 
 ```sh
-npm install --save-exact @webview-native-ui/cordova-plugin@0.1.7
+npm install --save-exact @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 La ordenación Cordova instala el complemento nativo. La dependencia npm proporciona importaciones al compilador web. Asegúrese de que las versiones sean consistentes. Mantenga `<script src="cordova.js"></script>` en el archivo HTML de entrada de Cordova. Luego, compile los activos web en `www`, y ejecute `cordova prepare` para reconstruir la aplicación nativa. Recarga los activos web, pero esto no actualiza el código nativo. La instalación directa a través de una URL de Git no es compatible.
@@ -97,5 +97,5 @@ En los dispositivos iOS nativos compatibles con Vertical Bars, el badge sigue el
 ## Pasos siguientes
 
 - [Conceptos y límites del motor](/webview-native-ui-engine/docs/concepts) explican el modelo de presentación compartido.
-- El [archivo README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.7/README.md) cubre temas como archivos locales, solución de problemas, fuentes compartidas y verificaciones de desarrollo.
+- El [archivo README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.9/README.md) cubre temas como archivos locales, solución de problemas, fuentes compartidas y verificaciones de desarrollo.
 - Informe sobre problemas de instalación de Cordova, llamadas a callback y ciclo de vida en el repositorio de Cordova: [Cordova repository](https://github.com/webview-native-ui/cordova-plugin/issues).

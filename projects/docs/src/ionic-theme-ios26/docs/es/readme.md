@@ -1,6 +1,6 @@
 ---
 title: "Primeros pasos"
-sourceRevision: "fe28a70dd3e5a307f1c8f967dd9abf34ad160f8ca54335f6c4913e5ef295d72c"
+sourceRevision: "1c81c71a0b8f533fe35826c4d70e0a0d1a0227fe21e513001c2fe27a974b8df4"
 ---
 
 # Ionic Theme iOS26
@@ -13,7 +13,7 @@ La guía de configuración muestra Ionic 9. En Ionic 8 (8.8.1 o posterior), las 
 
 <!-- rdlabo-docs-pick -->
 
-![Pantallas Ionic con tema iOS 26, con barra de tabuladores Liquid Glass, listas y controles](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/ios26.png)
+![Pantallas Ionic con tema iOS 26, con barra de tabuladores Liquid Glass, listas y controles](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/ios26.png)
 
 <!-- /rdlabo-docs-pick -->
 

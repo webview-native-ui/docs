@@ -1,6 +1,6 @@
 ---
 title: "快速入门"
-sourceRevision: "fe28a70dd3e5a307f1c8f967dd9abf34ad160f8ca54335f6c4913e5ef295d72c"
+sourceRevision: "1c81c71a0b8f533fe35826c4d70e0a0d1a0227fe21e513001c2fe27a974b8df4"
 ---
 
 # Ionic主题iOS26
@@ -13,7 +13,7 @@ sourceRevision: "fe28a70dd3e5a307f1c8f967dd9abf34ad160f8ca54335f6c4913e5ef295d72
 
 <!-- rdlabo-docs-pick -->
 
-![以iOS 26为主题的Ionic屏幕，包含Liquid Glass标签栏、列表和控件](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/ios26.png)
+![以iOS 26为主题的Ionic屏幕，包含Liquid Glass标签栏、列表和控件](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/ios26.png)
 
 <!-- /rdlabo-docs-pick -->
 

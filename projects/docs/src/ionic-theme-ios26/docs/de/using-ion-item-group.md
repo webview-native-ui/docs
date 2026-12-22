@@ -1,6 +1,6 @@
 ---
 title: "ion-item-group verwenden"
-sourceRevision: "d39cfa1e477a2252908fbbbc5ee53263268f38421ee8e7c158490dc2302bc002"
+sourceRevision: "9ace83495b1875d1a7876ea2b8fd1175a8d41ef0c3e7415096b33d5814fb4514"
 ---
 
 # `ion-item-group` in eingerückten Listen verwenden
@@ -27,7 +27,7 @@ Für Listen ohne `inset="true"` ist kein Wrapper erforderlich.
 
 Ionic weist normalerweise `ion-list` den Hintergrund zu. Dadurch erscheint `ion-list-header` auf derselben Fläche wie die Listenelemente. Das iOS-26-Layout behandelt die Überschrift und die Elementfläche getrennt.
 
-![Vergleich der Hintergründe eingerückter Listen zur Erklärung des erforderlichen ion-item-group-Wrappers](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/why-ion-list-inset.png)
+![Vergleich der Hintergründe eingerückter Listen zur Erklärung des erforderlichen ion-item-group-Wrappers](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/why-ion-list-inset.png)
 
 Das Theme führt deshalb folgende Änderungen durch:
 

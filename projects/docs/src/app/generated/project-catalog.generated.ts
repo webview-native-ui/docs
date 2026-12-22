@@ -29,7 +29,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.2.0",
+    "version": "1.2.3",
     "description": "Native UI placement, scroll tracking, and Web projection for Capacitor and Cordova plugin authors.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -211,7 +211,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0",
+    "version": "2.3.2",
     "description": "iOS 27 styling, motion, and Web layout for Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -316,7 +316,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0",
+    "version": "9.0.2",
     "description": "Native UI, Android Dynamic Color and custom native content for WebView apps.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -422,7 +422,7 @@ export const PROJECTS_EN = [
     "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.5.0",
+    "version": "9.5.2",
     "description": "iOS 26 design styling for Ionic applications.",
     "path": "/projects/ionic-theme-ios26",
     "pages": [
@@ -618,7 +618,7 @@ export const PROJECTS_EN = [
     "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "0.1.7",
+    "version": "0.1.9",
     "description": "Native UI for Cordova, with standard HTML and optional Ionic theme integration.",
     "path": "/projects/cordova-native-ui",
     "pages": [
@@ -663,7 +663,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.2.0",
+    "version": "1.2.3",
     "description": "Capacitor・Cordovaプラグイン開発者向けの、ネイティブUI配置・スクロール追従・Web投影ライブラリ。",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -845,7 +845,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0",
+    "version": "2.3.2",
     "description": "Ionic向けのiOS 27スタイル、アニメーション、Webレイアウト。",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -950,7 +950,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0",
+    "version": "9.0.2",
     "description": "WebViewアプリ向けのNative UI、Android Dynamic Color、独自ネイティブコンテンツ。",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -1056,7 +1056,7 @@ export const PROJECTS_JA = [
     "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.5.0",
+    "version": "9.5.2",
     "description": "Ionicアプリ向けのiOS 26デザインスタイル。",
     "path": "/projects/ionic-theme-ios26",
     "pages": [
@@ -1252,7 +1252,7 @@ export const PROJECTS_JA = [
     "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "0.1.7",
+    "version": "0.1.9",
     "description": "標準HTMLと任意のIonicテーマ連携に対応するCordova向けNative UI。",
     "path": "/projects/cordova-native-ui",
     "pages": [
@@ -1297,7 +1297,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.2.0",
+    "version": "1.2.3",
     "description": "Placement natif, suivi du défilement et projection Web pour les auteurs de plugins Capacitor et Cordova.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -1479,7 +1479,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0",
+    "version": "2.3.2",
     "description": "Styles, animations et disposition Web iOS 27 pour Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -1584,7 +1584,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0",
+    "version": "9.0.2",
     "description": "Native UI, Dynamic Color Android et contenu natif personnalisé pour les applications WebView.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -1690,7 +1690,7 @@ export const PROJECTS_FR = [
     "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.5.0",
+    "version": "9.5.2",
     "description": "Styles de design iOS 26 pour les applications Ionic.",
     "path": "/projects/ionic-theme-ios26",
     "pages": [
@@ -1886,7 +1886,7 @@ export const PROJECTS_FR = [
     "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "0.1.7",
+    "version": "0.1.9",
     "description": "Native UI pour Cordova, avec HTML standard et intégration facultative du thème Ionic.",
     "path": "/projects/cordova-native-ui",
     "pages": [
@@ -1931,7 +1931,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.2.0",
+    "version": "1.2.3",
     "description": "Native UI-Platzierung, Scroll-Verfolgung und Web-Projektion für Autoren von Capacitor- und Cordova-Plugins.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -2113,7 +2113,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0",
+    "version": "2.3.2",
     "description": "iOS-27-Stile, Animationen und Web-Layout für Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -2218,7 +2218,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0",
+    "version": "9.0.2",
     "description": "Native UI, Android Dynamic Color und eigene native Inhalte für WebView-Apps.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -2324,7 +2324,7 @@ export const PROJECTS_DE = [
     "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.5.0",
+    "version": "9.5.2",
     "description": "iOS-26-Design für Ionic-Anwendungen.",
     "path": "/projects/ionic-theme-ios26",
     "pages": [
@@ -2520,7 +2520,7 @@ export const PROJECTS_DE = [
     "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "0.1.7",
+    "version": "0.1.9",
     "description": "Native UI für Cordova mit Standard-HTML und optionaler Ionic-Theme-Integration.",
     "path": "/projects/cordova-native-ui",
     "pages": [
@@ -2565,7 +2565,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.2.0",
+    "version": "1.2.3",
     "description": "Posicionamiento de Native UI, seguimiento del desplazamiento y proyección web para los autores de plugins Capacitor y Cordova.",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -2747,7 +2747,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0",
+    "version": "2.3.2",
     "description": "Estilo, movimiento y diseño web para iOS 27 en Ionic.",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -2852,7 +2852,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0",
+    "version": "9.0.2",
     "description": "Native UI, Android Dynamic Color y contenido nativo personalizado para aplicaciones WebView.",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -2958,7 +2958,7 @@ export const PROJECTS_ES = [
     "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.5.0",
+    "version": "9.5.2",
     "description": "Estilo de diseño para aplicaciones Ionic en iOS 26.",
     "path": "/projects/ionic-theme-ios26",
     "pages": [
@@ -3154,7 +3154,7 @@ export const PROJECTS_ES = [
     "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "0.1.7",
+    "version": "0.1.9",
     "description": "Native UI para Cordova, con integración de tema estándar HTML y opcional Ionic.",
     "path": "/projects/cordova-native-ui",
     "pages": [
@@ -3199,7 +3199,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/engine",
     "category": "developer-tools",
     "icon": "app",
-    "version": "1.2.0",
+    "version": "1.2.3",
     "description": "Native UI 用于以下目的的 Capacitor 和 Cordova 插件作者 。",
     "path": "/projects/webview-native-ui-engine",
     "pages": [
@@ -3381,7 +3381,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/ionic-theme-ios27",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "2.3.0",
+    "version": "2.3.2",
     "description": "适用于Ionic的iOS 27风格设计、动画效果以及网页布局。",
     "path": "/projects/ionic-theme-ios27",
     "pages": [
@@ -3486,7 +3486,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/capacitor-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "9.0.0",
+    "version": "9.0.2",
     "description": "适用于 WebView 应用的 Native UI、Android Dynamic Color 和自定义原生内容。",
     "path": "/projects/capacitor-native-ui",
     "pages": [
@@ -3592,7 +3592,7 @@ export const PROJECTS_ZH = [
     "repositoryBrowseUrl": "https://github.com/webview-native-ui/ionic-theme-ios27/tree/ios26",
     "category": "frontend-tools",
     "icon": "theme",
-    "version": "9.5.0",
+    "version": "9.5.2",
     "description": "Ionic应用程序的iOS 26设计风格。",
     "path": "/projects/ionic-theme-ios26",
     "pages": [
@@ -3788,7 +3788,7 @@ export const PROJECTS_ZH = [
     "repositoryUrl": "https://github.com/webview-native-ui/cordova-plugin",
     "category": "plugins",
     "icon": "app",
-    "version": "0.1.7",
+    "version": "0.1.9",
     "description": "适用于 Cordova 的 Native UI 功能，同时支持标准 HTML 和可选的 Ionic 主题集成。",
     "path": "/projects/cordova-native-ui",
     "pages": [

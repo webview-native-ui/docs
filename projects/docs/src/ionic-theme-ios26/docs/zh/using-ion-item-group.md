@@ -1,6 +1,6 @@
 ---
 title: "使用 ion-item-group"
-sourceRevision: "d39cfa1e477a2252908fbbbc5ee53263268f38421ee8e7c158490dc2302bc002"
+sourceRevision: "9ace83495b1875d1a7876ea2b8fd1175a8d41ef0c3e7415096b33d5814fb4514"
 ---
 
 # 在内嵌列表中使用`ion-item-group`
@@ -27,7 +27,7 @@ sourceRevision: "d39cfa1e477a2252908fbbbc5ee53263268f38421ee8e7c158490dc2302bc00
 
 Ionic通常会给`ion-list`设置背景色，这使得`ion-list-header`能够出现在与列表项相同的界面内。而iOS 26的布局则将标题和列表项分别进行展示。
 
-![插图列表背景对比，展示了为什么需要 ion-item-group](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/why-ion-list-inset.png)
+![插图列表背景对比，展示了为什么需要 ion-item-group](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/why-ion-list-inset.png)
 
 因此，这个主题就是：
 

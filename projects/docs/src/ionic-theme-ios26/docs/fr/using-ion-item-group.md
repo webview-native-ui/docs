@@ -1,6 +1,6 @@
 ---
 title: "Utiliser ion-item-group"
-sourceRevision: "d39cfa1e477a2252908fbbbc5ee53263268f38421ee8e7c158490dc2302bc002"
+sourceRevision: "9ace83495b1875d1a7876ea2b8fd1175a8d41ef0c3e7415096b33d5814fb4514"
 ---
 
 # Utiliser `ion-item-group` dans les listes en retrait
@@ -27,7 +27,7 @@ Aucun conteneur supplémentaire n’est nécessaire pour les listes qui n’util
 
 Ionic attribue normalement son arrière-plan à `ion-list`, ce qui place visuellement `ion-list-header` dans la même surface que les éléments. La disposition iOS 26 traite séparément l’en-tête et la surface des éléments.
 
-![Comparaison des arrière-plans de listes en retrait montrant pourquoi ion-item-group est requis](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/why-ion-list-inset.png)
+![Comparaison des arrière-plans de listes en retrait montrant pourquoi ion-item-group est requis](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/why-ion-list-inset.png)
 
 Le thème procède donc ainsi :
 

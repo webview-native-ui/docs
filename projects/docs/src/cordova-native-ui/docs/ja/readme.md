@@ -4,7 +4,7 @@ title: Cordova ではじめる
 
 # Cordova ではじめる
 
-`@webview-native-ui/cordova-plugin` v0.1.7 は、CordovaアプリのHTMLコントロールをネイティブ表示するプラグインです。標準HTMLでは `/core`、Ionicアプリではパッケージルートからインポートします。Capacitor版とNative UI Coreを共有し、Cordovaのランタイムで動作します。
+`@webview-native-ui/cordova-plugin` v0.1.9 は、CordovaアプリのHTMLコントロールをネイティブ表示するプラグインです。標準HTMLでは `/core`、Ionicアプリではパッケージルートからインポートします。Capacitor版とNative UI Coreを共有し、Cordovaのランタイムで動作します。
 
 iOS の縦レールでは、ボタンに Ionic の `color` を指定すると、システムのガラス背景を保ったままアイコンに指定色が反映されます。
 
@@ -22,13 +22,13 @@ iOS の縦レールでは、ボタンに Ionic の `color` を指定すると、
 Cordova プロジェクトで実行します。
 
 ```sh
-cordova plugin add @webview-native-ui/cordova-plugin@0.1.7
+cordova plugin add @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 Web アセットをバンドルする場合は、その npm プロジェクトでも実行します。
 
 ```sh
-npm install --save-exact @webview-native-ui/cordova-plugin@0.1.7
+npm install --save-exact @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 Cordova のコマンドはネイティブプラグイン、npm 依存は Web バンドラー向けの import を導入します。両方のバージョンを揃えてください。Cordova の HTML に `<script src="cordova.js"></script>` を残し、Web アセットを `www` へビルドしてから `cordova prepare` を実行し、ネイティブアプリを再ビルドします。Web アセットの再読み込みではネイティブコードは更新されません。Git URL からの直接インストールは未対応です。
@@ -96,5 +96,5 @@ iOS テーマを使うアプリは、テーマを別途インストールしま�
 ## 次の手順
 
 - [Engine の概念と制約](/webview-native-ui-engine/docs/concepts)では、共有する表示モデルを説明しています。
-- [パッケージの README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.7/README.md)には、ローカルアーカイブ、問題の調査、共有ソース、開発時の検証手順があります。
+- [パッケージの README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.9/README.md)には、ローカルアーカイブ、問題の調査、共有ソース、開発時の検証手順があります。
 - Cordova のインストール・コールバック・ライフサイクルの問題は [Cordova リポジトリ](https://github.com/webview-native-ui/cordova-plugin/issues)へ報告してください。

@@ -1,6 +1,6 @@
 ---
 title: "Uso de ion-item-group"
-sourceRevision: "d39cfa1e477a2252908fbbbc5ee53263268f38421ee8e7c158490dc2302bc002"
+sourceRevision: "9ace83495b1875d1a7876ea2b8fd1175a8d41ef0c3e7415096b33d5814fb4514"
 ---
 
 # Uso de `ion-item-group` en listas inscritas
@@ -27,7 +27,7 @@ No se requiere un envoltorio para las listas que no utilizan `inset="true"`.
 
 Ionic normalmente le da al `ion-list` un fondo especial, lo que hace que el `ion-list-header` aparezca dentro de la misma superficie que los elementos. El diseño de iOS 26 trata el encabezado y la superficie de los elementos de forma separada.
 
-![Comparación de fondos de listas incrustadas que explica por qué es necesario usar ion-item-group](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/why-ion-list-inset.png)
+![Comparación de fondos de listas incrustadas que explica por qué es necesario usar ion-item-group](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/why-ion-list-inset.png)
 
 Por lo tanto, el tema es:
 

@@ -1,6 +1,6 @@
 ---
 title: "不使用 Ionic 的 Native UI"
-sourceRevision: "dc30bb3022795155b5ec675ebe5b1dbe3fd8e1cd0295633e44749f1f2e005e7f"
+sourceRevision: "9d058d3c5089400633017cf94eac82b6ae63b4810d39e07f9f032fca6e9c2fc6"
 ---
 
 # 不使用 Ionic 的 Native UI
@@ -136,4 +136,4 @@ const shell = await enableNativeUI({
 
 ## 示例
 
-[简单的 HTML 示例](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.0/examples/native-ui-html)展示了添加无路由器首页/详情/返回导航功能，以及可选的 Web 栏投影和清理效果。该示例不使用 Ionic 或主题 CSS。
+[简单的 HTML 示例](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.2/examples/native-ui-html)展示了添加无路由器首页/详情/返回导航功能，以及可选的 Web 栏投影和清理效果。该示例不使用 Ionic 或主题 CSS。
