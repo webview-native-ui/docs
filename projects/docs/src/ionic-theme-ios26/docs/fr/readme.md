@@ -1,6 +1,6 @@
 ---
 title: "Premiers pas"
-sourceRevision: "fe28a70dd3e5a307f1c8f967dd9abf34ad160f8ca54335f6c4913e5ef295d72c"
+sourceRevision: "1c81c71a0b8f533fe35826c4d70e0a0d1a0227fe21e513001c2fe27a974b8df4"
 ---
 
 # Ionic Theme iOS26
@@ -13,7 +13,7 @@ Les exemples utilisent Ionic 9. Avec Ionic 8 et Angular, importez `provideIonicA
 
 <!-- rdlabo-docs-pick -->
 
-![Écrans Ionic au thème iOS 26 avec barre d’onglets Liquid Glass, listes et contrôles](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/ios26.png)
+![Écrans Ionic au thème iOS 26 avec barre d’onglets Liquid Glass, listes et contrôles](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/ios26.png)
 
 <!-- /rdlabo-docs-pick -->
 

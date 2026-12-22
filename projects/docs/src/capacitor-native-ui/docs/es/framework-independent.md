@@ -1,6 +1,6 @@
 ---
 title: "Native UI sin Ionic"
-sourceRevision: "dc30bb3022795155b5ec675ebe5b1dbe3fd8e1cd0295633e44749f1f2e005e7f"
+sourceRevision: "9d058d3c5089400633017cf94eac82b6ae63b4810d39e07f9f032fca6e9c2fc6"
 ---
 
 # Native UI sin Ionic
@@ -136,4 +136,4 @@ Actualmente, el adaptador HTML soporta botones y botones de retroceso. Las etiqu
 
 ## Ejemplo:
 
-El [ejemplo en HTML simple](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.0/examples/native-ui-html) demuestra cómo se realizan las navegaciones Home/Details/Back sin un router, la proyección opcional del Web rail y la limpieza del código. En este ejemplo no se utilizan Ionic ni estilos CSS.
+El [ejemplo en HTML simple](https://github.com/webview-native-ui/capacitor-plugin/tree/v9.0.2/examples/native-ui-html) demuestra cómo se realizan las navegaciones Home/Details/Back sin un router, la proyección opcional del Web rail y la limpieza del código. En este ejemplo no se utilizan Ionic ni estilos CSS.

@@ -1,6 +1,6 @@
 ---
 title: "Intégration dans un plugin Cordova"
-sourceRevision: "bbc4bae0104e1aeb76ac12e0df1b35f5a108a9107f83cc90c9f2ea81a319f038"
+sourceRevision: "03ee6f6321ad68d90e735944eaae579e39867c47cec999a4e69718160ad2b596"
 ---
 
 # Intégration dans un plugin Cordova
@@ -71,7 +71,7 @@ Dans la section de plateforme iOS de `plugin.xml`, enregistrez le plugin pour le
 </platform>
 ```
 
-Fusionnez ces entrées dans les sections de plateforme existantes au lieu d’ajouter des sections en double. La [fixture d’intégration](https://github.com/webview-native-ui/engine/tree/v1.2.0/tests/cordova/plugin) inclut le raccordement complet de plugin.xml, SwiftPM et Gradle.
+Fusionnez ces entrées dans les sections de plateforme existantes au lieu d’ajouter des sections en double. La [fixture d’intégration](https://github.com/webview-native-ui/engine/tree/v1.2.3/tests/cordova/plugin) inclut le raccordement complet de plugin.xml, SwiftPM et Gradle.
 
 Les exemples étendent un moteur de rendu existant : `nativeView` est sa vue attachée et positionnée, pas une vue créée par l’Engine.
 

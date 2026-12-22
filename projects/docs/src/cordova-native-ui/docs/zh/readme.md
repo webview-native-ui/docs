@@ -1,11 +1,11 @@
 ---
 title: "开始使用 Cordova"
-sourceRevision: "55d276c960fcb2656787871e306b1fe9e82df2a1a4481c0912a900d5df439950"
+sourceRevision: "7fa804a0f51fc23cdc9ad6610971576e8bb733615ffa0bbd4653c69645037a44"
 ---
 
 # 开始使用 Cordova
 
-使用已发布的`@webview-native-ui/cordova-plugin` v0.1.7版本，将Native UI添加到Cordova应用程序中。该适配器与Capacitor插件共享Native UI核心功能；它不需要使用Capacitor或JavaScript运行环境。标准HTML功能可通过`/core`实现，而包根部分则添加了Ionic集成功能。
+使用已发布的`@webview-native-ui/cordova-plugin` v0.1.9版本，将Native UI添加到Cordova应用程序中。该适配器与Capacitor插件共享Native UI核心功能；它不需要使用Capacitor或JavaScript运行环境。标准HTML功能可通过`/core`实现，而包根部分则添加了Ionic集成功能。
 
 在 iOS 上，带有明确 Ionic `color` 属性的垂直栏操作会保持系统玻璃背景，并使用所选颜色作为图标颜色。
 
@@ -23,13 +23,13 @@ sourceRevision: "55d276c960fcb2656787871e306b1fe9e82df2a1a4481c0912a900d5df43995
 在 Cordova 项目中执行此命令：
 
 ```sh
-cordova plugin add @webview-native-ui/cordova-plugin@0.1.7
+cordova plugin add @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 对于打包的Web应用程序，还需要在构建Web资产的npm项目中运行此命令：
 
 ```sh
-npm install --save-exact @webview-native-ui/cordova-plugin@0.1.7
+npm install --save-exact @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 Cordova命令用于安装原生插件。npm依赖项会为Web打包器提供导入功能。请确保它们的版本保持一致。在Cordova入口HTML文件中保留`<script src="cordova.js"></script>`，然后将Web资源构建到`www`目录下，最后运行`cordova prepare`以重新构建原生应用程序。重新加载Web资源不会更新原生代码。直接通过Git URL进行安装是不被支持的。
@@ -97,5 +97,5 @@ const scheme = await getDynamicColorScheme();
 ## 下一步操作
 
 - [引擎概念与限制](/webview-native-ui-engine/docs/concepts)解释了共享的展示模型。
-- [包 README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.7/README.md) 涵盖了本地归档、故障排除、共享源代码以及开发检查等内容。
+- [包 README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.9/README.md) 涵盖了本地归档、故障排除、共享源代码以及开发检查等内容。
 - 在[Cordova仓库](https://github.com/webview-native-ui/cordova-plugin/issues)中报告Cordova安装、回调和生命周期问题。

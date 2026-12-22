@@ -1,6 +1,6 @@
 ---
 title: "Fonctionnalités"
-sourceRevision: "32202243b31dd709b70ccffb8055fd0059e18e7213a5a6255ac63792ccb7752f"
+sourceRevision: "a9aa6d5f093777f29c7259aec3211752f436887479e398e5a73740174008b002"
 ---
 
 # Fonctionnalités
@@ -10,7 +10,7 @@ Personnalisez le thème avec des variables CSS et des mixins Sass, ou adoptez-le
 ## Variables CSS
 
 Plusieurs variables CSS permettent d’adapter les styles par défaut de la bibliothèque à votre design. Consultez ce fichier pour en savoir plus :
-https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.0/src/styles/default-variables.scss
+https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.2/src/styles/default-variables.scss
 
 ## Mixin Liquid Glass
 

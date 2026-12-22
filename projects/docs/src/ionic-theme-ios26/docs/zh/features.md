@@ -1,6 +1,6 @@
 ---
 title: "功能"
-sourceRevision: "32202243b31dd709b70ccffb8055fd0059e18e7213a5a6255ac63792ccb7752f"
+sourceRevision: "a9aa6d5f093777f29c7259aec3211752f436887479e398e5a73740174008b002"
 ---
 
 # 功能
@@ -10,7 +10,7 @@ sourceRevision: "32202243b31dd709b70ccffb8055fd0059e18e7213a5a6255ac63792ccb7752
 ## CSS变量
 
 要自定义库的默认样式以匹配您的设计，提供了一些CSS变量。详情请参阅此文件：
-https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.0/src/styles/default-variables.scss
+https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.2/src/styles/default-variables.scss
 
 ## Liquid Glass 插件
 

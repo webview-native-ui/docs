@@ -1,6 +1,6 @@
 ---
 title: "集成 Cordova 插件"
-sourceRevision: "bbc4bae0104e1aeb76ac12e0df1b35f5a108a9107f83cc90c9f2ea81a319f038"
+sourceRevision: "03ee6f6321ad68d90e735944eaae579e39867c47cec999a4e69718160ad2b596"
 ---
 
 # 集成 Cordova 插件
@@ -83,7 +83,7 @@ dependencies {
 </platform>
 ```
 
-请将这些条目合并到现有平台部分中，而不是添加重复的部分。[集成插件](https://github.com/webview-native-ui/engine/tree/v1.2.0/tests/cordova/plugin)包含了完整的plugin.xml、SwiftPM和Gradle配置。
+请将这些条目合并到现有平台部分中，而不是添加重复的部分。[集成插件](https://github.com/webview-native-ui/engine/tree/v1.2.3/tests/cordova/plugin)包含了完整的plugin.xml、SwiftPM和Gradle配置。
 
 这些示例是对现有渲染器进行扩展：`nativeView` 是其附加的、定位的视图，而不是由 Engine 创建的视图。
 

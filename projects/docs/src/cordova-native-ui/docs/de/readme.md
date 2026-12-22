@@ -1,11 +1,11 @@
 ---
 title: "Erste Schritte mit Cordova"
-sourceRevision: "55d276c960fcb2656787871e306b1fe9e82df2a1a4481c0912a900d5df439950"
+sourceRevision: "7fa804a0f51fc23cdc9ad6610971576e8bb733615ffa0bbd4653c69645037a44"
 ---
 
 # Erste Schritte mit Cordova
 
-Verwenden Sie das veröffentlichte Paket `@webview-native-ui/cordova-plugin` v0.1.7, um Native UI in eine Cordova-Anwendung einzubinden. Der Adapter verwendet denselben Native UI Core wie das Capacitor-Plugin; die JavaScript-Laufzeit von Capacitor ist nicht erforderlich. Standard-HTML wird über `/core` unterstützt, während der Paketeinstieg die Ionic-Integration ergänzt.
+Verwenden Sie das veröffentlichte Paket `@webview-native-ui/cordova-plugin` v0.1.9, um Native UI in eine Cordova-Anwendung einzubinden. Der Adapter verwendet denselben Native UI Core wie das Capacitor-Plugin; die JavaScript-Laufzeit von Capacitor ist nicht erforderlich. Standard-HTML wird über `/core` unterstützt, während der Paketeinstieg die Ionic-Integration ergänzt.
 
 Unter iOS behalten Aktionen in der vertikalen Leiste den Glashintergrund des Systems. Mit der Ionic-Eigenschaft `color` legen Sie die Symbolfarbe fest.
 
@@ -23,13 +23,13 @@ Wenn eine virtuelle Liste nach einem Tabwechsel weiter aktualisiert wird, bereit
 Führen Sie diesen Befehl im Cordova-Projekt aus:
 
 ```sh
-cordova plugin add @webview-native-ui/cordova-plugin@0.1.7
+cordova plugin add @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 Bei einer gebündelten Web-Anwendung führen Sie außerdem diesen Befehl in dem npm-Projekt aus, das die Web-Assets erstellt:
 
 ```sh
-npm install --save-exact @webview-native-ui/cordova-plugin@0.1.7
+npm install --save-exact @webview-native-ui/cordova-plugin@0.1.9
 ```
 
 Der Cordova-Befehl installiert das native Plugin. Die npm-Abhängigkeit stellt die Importe für den Web-Bundler bereit. Halten Sie beide Versionen gleich. Behalten Sie `<script src="cordova.js"></script>` im HTML-Einstiegspunkt von Cordova bei, erstellen Sie die Web-Assets unter `www`, führen Sie anschließend `cordova prepare` aus und bauen Sie die native Anwendung neu. Das Neuladen der Web-Assets aktualisiert keinen nativen Code. Die direkte Installation über eine Git-URL wird nicht unterstützt.
@@ -97,5 +97,5 @@ Auf unterstützten nativen iOS Vertical Bars übernimmt das Badge den Quelltext 
 ## Nächste Schritte
 
 - [Engine-Konzepte und Grenzen](/webview-native-ui-engine/docs/concepts) erläutern das gemeinsame Darstellungsmodell.
-- Das [Paket-README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.7/README.md) behandelt lokale Archive, Fehlerbehebung, gemeinsam genutzten Quellcode und Entwicklungsprüfungen.
+- Das [Paket-README](https://github.com/webview-native-ui/cordova-plugin/blob/v0.1.9/README.md) behandelt lokale Archive, Fehlerbehebung, gemeinsam genutzten Quellcode und Entwicklungsprüfungen.
 - Melden Sie Probleme mit Cordova-Installation, Callbacks und Lebenszyklus im [Cordova-Repository](https://github.com/webview-native-ui/cordova-plugin/issues).

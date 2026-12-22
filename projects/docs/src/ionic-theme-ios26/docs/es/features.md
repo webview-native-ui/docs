@@ -1,6 +1,6 @@
 ---
 title: "Funciones"
-sourceRevision: "32202243b31dd709b70ccffb8055fd0059e18e7213a5a6255ac63792ccb7752f"
+sourceRevision: "a9aa6d5f093777f29c7259aec3211752f436887479e398e5a73740174008b002"
 ---
 
 # Funciones
@@ -10,7 +10,7 @@ Personalice el tema con variables CSS y mixins de Sass, o adopte uno de ellos co
 ## Variables CSS
 
 Para personalizar los estilos predeterminados de la biblioteca para que se adapten a tu diseño, se proporcionan varias variables CSS. Consulta este archivo para obtener más detalles:
-https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.0/src/styles/default-variables.scss
+https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.2/src/styles/default-variables.scss
 
 ## Mixin de Liquid Glass
 

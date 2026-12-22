@@ -1,6 +1,6 @@
 ---
 title: "Erste Schritte"
-sourceRevision: "fe28a70dd3e5a307f1c8f967dd9abf34ad160f8ca54335f6c4913e5ef295d72c"
+sourceRevision: "1c81c71a0b8f533fe35826c4d70e0a0d1a0227fe21e513001c2fe27a974b8df4"
 ---
 
 # Ionic Theme iOS26
@@ -13,7 +13,7 @@ Die Beispiele verwenden Ionic 9. Importieren Sie unter Ionic 8 mit Angular `prov
 
 <!-- rdlabo-docs-pick -->
 
-![Ionic-Oberflächen im iOS-26-Design mit Liquid-Glass-Tab-Leiste, Listen und Bedienelementen](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/ios26.png)
+![Ionic-Oberflächen im iOS-26-Design mit Liquid-Glass-Tab-Leiste, Listen und Bedienelementen](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/ios26.png)
 
 <!-- /rdlabo-docs-pick -->
 

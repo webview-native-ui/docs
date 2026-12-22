@@ -102,10 +102,10 @@ test('pins only source links that belong to the package repository', async () =>
   assert.equal(
     await pinPackageSourceLinks(project, markdown),
     [
-      '[fork](https://github.com/webview-native-ui/engine/tree/v1.2.0/src) [upstream](https://github.com/ionic-team/capacitor-docgen/tree/v0.3.1/src)',
-      '[blob](https://github.com/webview-native-ui/engine/blob/v1.2.0/docs/api.md)',
-      '![raw](https://raw.githubusercontent.com/webview-native-ui/engine/v1.2.0/image.png)',
-      '[pinned](https://github.com/webview-native-ui/engine/blob/v1.2.0/README.md)',
+      '[fork](https://github.com/webview-native-ui/engine/tree/v1.2.3/src) [upstream](https://github.com/ionic-team/capacitor-docgen/tree/v0.3.1/src)',
+      '[blob](https://github.com/webview-native-ui/engine/blob/v1.2.3/docs/api.md)',
+      '![raw](https://raw.githubusercontent.com/webview-native-ui/engine/v1.2.3/image.png)',
+      '[pinned](https://github.com/webview-native-ui/engine/blob/v1.2.3/README.md)',
     ].join('\n'),
   );
 });
@@ -198,7 +198,7 @@ test('canonicalizes renamed iOS 26 source and image links without losing its rel
       project,
       '[source](https://github.com/rdlabo-dev/ionic-theme-ios26/blob/main/src/index.ts) ![image](https://raw.githubusercontent.com/rdlabo-dev/ionic-theme-ios26/ios26-v9.2.0/screenshots/ios26.png)',
     ),
-    '[source](https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.0/src/index.ts) ![image](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.0/screenshots/ios26.png)',
+    '[source](https://github.com/webview-native-ui/ionic-theme-ios27/blob/ios26-v9.5.2/src/index.ts) ![image](https://raw.githubusercontent.com/webview-native-ui/ionic-theme-ios27/ios26-v9.5.2/screenshots/ios26.png)',
   );
   assert.equal(
     await pinPackageSourceLinks(

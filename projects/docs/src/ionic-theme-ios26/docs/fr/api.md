@@ -1,8 +1,8 @@
 ---
 title: "API"
-sourceRevision: "20698e514a301ae6b7cdb44964a1f1a1fb6b1f4898ac452f64ec8f44c17da4e7"
+sourceRevision: "01c48a9b8917e66851c3519563ef78f2001e9f6a96c1f309d4d7b64fb9b367fa"
 ---
-Référence de l’API JavaScript exportée par `@rdlabo/ionic-theme-ios26` v9.5.0. Les points d’entrée CSS et Sass restent décrits dans le README.
+Référence de l’API JavaScript exportée par `@rdlabo/ionic-theme-ios26` v9.5.2. Les points d’entrée CSS et Sass restent décrits dans le README.
 
 ## Effets
 
